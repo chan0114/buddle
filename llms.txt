@@ -132,7 +132,7 @@ Settings go after `#`, URL-encoded, the same way as for the label printer:
 - `data`: a list as CSV or tab-separated text, first row holding column titles, one row per envelope. Use `data` or `to`, not both.
 - `return`: the sender's address for the top left corner, lines separated by `%0A`.
 - `template`, `header`, `font` (sans, serif, mono), `align` (left, center), `textsize` (points): optional.
-- `fold`: `a4` or `letter`. Prints the envelope on that paper as a shape to cut out, fold and glue, with the address on it, for when the user has no envelopes. Small sizes only (`a2`, `a6`, `c6`, `number-6-3-4`). Guide: https://yomokit.com/envelopes/printable-envelope-template/
+- `fold`: the paper, one of `letter`, `a4`, `tabloid`, `a3`, `b4`. Prints the envelope on that paper as a shape to cut out, fold and glue, with the address on it, for when the user has no envelopes. Letter and A4 make small sizes only (`a2`, `a6`, `c6`, `number-6-3-4`); Tabloid and A3 also make `number-10`, `dl`, `a7`, `c5`. Guide: https://yomokit.com/envelopes/printable-envelope-template/
 
 Example: https://yomokit.com/envelopes/#size=number-10&to=Ada%20Lovelace%0A12%20Analytical%20Way%0ASpringfield%2C%20IL%2062704&return=Grace%20Hopper%0A1%20Navy%20Yard%20Rd%0AArlington%2C%20VA%2022202
 

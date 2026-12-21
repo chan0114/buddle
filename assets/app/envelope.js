@@ -1,11 +1,11 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=67065ecf';
-import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=67065ecf';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=67065ecf';
-import { readXlsx, decodeText } from './xlsx.js?v=67065ecf';
-import { grayPixels } from './render.js?v=67065ecf';
-import { PdfWriter } from './pdf.js?v=67065ecf';
-import { parseLink, buildLink } from './link.js?v=67065ecf';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=96b4a529';
+import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=96b4a529';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=96b4a529';
+import { readXlsx, decodeText } from './xlsx.js?v=96b4a529';
+import { grayPixels } from './render.js?v=96b4a529';
+import { PdfWriter } from './pdf.js?v=96b4a529';
+import { parseLink, buildLink } from './link.js?v=96b4a529';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -35,6 +35,8 @@ const state = {
   fold: root.dataset.fold ? true : !!saved.fold,
   foldGiven: !!root.dataset.fold, // switched on by the page or a link, not by the visitor
   foldTouched: false,
+  paperGiven: false, // the paper came from a link
+  paperTouched: false,
   paper: PAPERS[saved.paper] ? saved.paper : boot.place.paper,
   mode: root.dataset.mode === 'list' ? 'list' : 'one',
   // each address is typed either into separate boxes (name, address, postal code) or as free text
@@ -63,7 +65,8 @@ function persist() {
       sizes: { ...(saved.sizes || {}), ...(root.dataset.lock ? {} : { [boot.locale]: state.sizeId }) },
       custom: state.custom, orient: state.orient, style, nudge: state.nudge,
       // a page or a link that switches folding on does not switch it on for later visits
-      fold: state.foldGiven && !state.foldTouched ? !!saved.fold : state.fold, paper: state.paper,
+      fold: state.foldGiven && !state.foldTouched ? !!saved.fold : state.fold,
+      paper: state.paperGiven && !state.paperTouched ? saved.paper : state.paper,
       sizeTouched: state.sizeTouched && !transient.has('maxSize'),
       useReturn: $('use-return').checked,
       remember: state.keepSaved ? saved.remember !== false : state.remember,
@@ -298,20 +301,52 @@ function scene() {
   return { spec, env, problems, style, ret, sheet: sheet && sheet.fits ? sheet : null, tooBig: sheet && !sheet.fits ? sheet : null };
 }
 
-const paperName = () => (state.paper === 'letter' ? 'Letter' : 'A4');
+const paperName = () => PAPERS[state.paper].name;
 const labels = () => ({
   to: t('envGuideTo'), from: t('envGuideFrom'), stamp: t('envGuideStamp'), strip: t('envGuideStrip'), read: t('envGuideRead'),
   glue: t('envFoldGlue'), steps: [t('envFoldSteps1'), t('envFoldSteps2')],
 });
 // one envelope: on the sheet to fold when that is chosen, otherwise at its own size
 function paint(ctx, s, item, scale, opts) {
-  if (s.sheet) return drawFoldSheet(ctx, s.env, item, s.style, { scale, sheet: s.sheet, labels: labels() });
+  if (s.sheet) return drawFoldSheet(ctx, s.env, item, s.style, { scale, sheet: s.sheet, labels: labels(), turn: !!opts.print && s.sheet.turned });
   return drawEnvelope(ctx, s.env, item, s.style, { scale, labels: labels(), ...opts });
 }
 function largestFold(tooBig) {
-  const mm = `${Math.floor(tooBig.maxW / MM)} × ${Math.floor(tooBig.maxH / MM)} mm`;
-  const inch = (v) => Math.floor((v / 72) * 10) / 10;
-  return boot.locale === 'en' ? `${inch(tooBig.maxH)} × ${inch(tooBig.maxW)} in (${mm})` : mm;
+  const one = (m) => {
+    const mm = `${Math.floor(m.maxW / MM + 0.01)} × ${Math.floor(m.maxH / MM + 0.01)} mm`;
+    const inch = (v) => Math.floor((v / 72) * 10 + 0.001) / 10;
+    return boot.locale === 'en' ? `${inch(m.maxH)} × ${inch(m.maxW)} in (${mm})` : mm;
+  };
+  return [tooBig, tooBig.wide].map(one).join(t('envFoldOr'));
+}
+
+// buttons for the envelopes that can be made from the chosen paper
+let sizesFor = '';
+function renderFoldSizes() {
+  if (sizesFor === state.paper) return;
+  sizesFor = state.paper;
+  const paper = PAPERS[state.paper];
+  const box = $('fold-sizes');
+  box.textContent = '';
+  const add = (label, title, pick) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = label;
+    b.title = title;
+    b.addEventListener('click', () => { pick(); $('size').value = state.sizeId; syncCustom(); update(); });
+    box.append(b);
+  };
+  for (const region of boot.regions) {
+    for (const e of catalog.filter((x) => x.region === region)) {
+      if (foldSheet(envelopePoints(e), paper).fits) add(boot.locale === 'ko' || !e.nameEn ? e.name : e.nameEn, describe(e), () => { state.sizeId = e.id; });
+    }
+  }
+  // sizes that are not sold as envelopes but suit this paper
+  for (const x of (boot.place.foldExtras || {})[state.paper] || []) {
+    add(x.name, describe({ id: 'custom', ...x }), () => { state.sizeId = 'custom'; state.custom = { unit: x.unit, w: x.w, h: x.h }; });
+  }
+  $('fold-sizes-row').hidden = !box.children.length;
 }
 
 // redraws on the next frame; the timer covers browsers that hold frames back (a window that is covered, for example)
@@ -331,11 +366,13 @@ function draw() {
   $('spec-line').classList.toggle('bad', s.problems.length > 0);
   $('wide-note').hidden = !(envelopePoints(s.spec).H > 8.5 * 72 + 0.01) || s.problems.length > 0 || state.fold;
   $('fold-options').hidden = !state.fold;
+  if (state.fold) renderFoldSizes();
   $('orient-block').hidden = state.fold;
   $('fold-note').hidden = !s.tooBig;
   if (s.tooBig) {
     const to = catalog.find((e) => e.id === boot.place.foldSize);
-    $('fold-note-text').textContent = t('envFoldTooBig', { paper: paperName(), max: largestFold(s.tooBig) });
+    const others = Object.values(PAPERS).filter((p) => foldSheet(s.env, p).fits).map((p) => p.name);
+    $('fold-note-text').textContent = t('envFoldTooBig', { paper: paperName(), max: largestFold(s.tooBig) }) + (others.length ? ' ' + t('envFoldOtherPaper', { papers: others.join(', ') }) : '');
     $('fold-switch').textContent = t('envFoldSwitch', { name: boot.locale === 'ko' || !to.nameEn ? to.name : to.nameEn });
   }
   $('print-tip').textContent = state.fold ? t('envFoldPrintTip', { paper: paperName() }) : t('envPrintTip');
@@ -346,8 +383,8 @@ function draw() {
 
   const canvas = $('preview');
   // the preview shows the envelope the way it is read, or the whole sheet when it is to be folded
-  const box = s.sheet ? s.sheet.paper : { w: s.env.W, h: s.env.H };
-  const widest = s.sheet ? 440 : 640;
+  const box = s.sheet ? s.sheet.page : { w: s.env.W, h: s.env.H };
+  const widest = s.sheet && !s.sheet.turned ? 440 : 640;
   canvas.style.maxWidth = `${widest}px`;
   const cssW = Math.min(canvas.parentElement.clientWidth || 560, widest);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -395,7 +432,7 @@ function renderPage(index, s) {
   canvas.width = Math.round(page.w * scale);
   canvas.height = Math.round(page.h * scale);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  paint(ctx, s, { rec: state.items[index], ret: s.ret }, scale, { orient: state.orient });
+  paint(ctx, s, { rec: state.items[index], ret: s.ret }, scale, { orient: state.orient, print: true }); // a sideways sheet is turned onto an upright page
   return { canvas, ctx, page };
 }
 
@@ -505,7 +542,7 @@ function applyLink() {
   if (p.align === 'left' || p.align === 'center') { state.style.align = p.align; transient.add('align'); later.used = true; }
   if (has('textsize') && Number.isFinite(parseFloat(p.textsize))) { state.style.maxSize = Math.min(Math.max(parseFloat(p.textsize), 6), 48); state.sizeTouched = true; transient.add('maxSize'); }
   if (['landscape', 'right', 'left'].includes(p.orient)) state.orient = p.orient;
-  if (PAPERS[p.fold]) { state.fold = true; state.foldGiven = true; state.paper = p.fold; later.used = true; }
+  if (PAPERS[p.fold]) { state.fold = true; state.foldGiven = true; state.paper = p.fold; state.paperGiven = true; later.used = true; }
   return later;
 }
 
@@ -546,7 +583,7 @@ function init() {
   $('custom-fields').addEventListener('input', () => { readCustom(); update(); });
   $('orient').addEventListener('change', (e) => { state.orient = e.target.value; update(); });
   $('fold').addEventListener('change', (e) => { state.fold = e.target.checked; state.foldTouched = true; update(); });
-  $('paper').addEventListener('change', (e) => { state.paper = e.target.value; update(); });
+  $('paper').addEventListener('change', (e) => { state.paper = e.target.value; state.paperTouched = true; update(); });
   $('fold-switch').addEventListener('click', () => { state.sizeId = boot.place.foldSize; $('size').value = state.sizeId; syncCustom(); update(); });
 
   for (const b of document.querySelectorAll('[data-mode-tab]')) b.addEventListener('click', () => setMode(b.dataset.modeTab));

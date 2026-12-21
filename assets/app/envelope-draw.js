@@ -1,7 +1,7 @@
 // Draws one envelope on a canvas. The same drawing is used for the preview, for printing and for the PDF.
-import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=67065ecf';
-import { fitText } from './text.js?v=67065ecf';
-import { FONTS } from './render.js?v=67065ecf';
+import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=96b4a529';
+import { fitText } from './text.js?v=96b4a529';
+import { FONTS } from './render.js?v=96b4a529';
 
 /**
  * @param ctx    2D canvas context; the canvas must already have the size of pageSize() times scale
@@ -129,16 +129,18 @@ function paintFace(ctx, env, item, style, opts) {
 /**
  * Draws the sheet that is cut and folded into an envelope: the outline, the fold lines, the word "glue" on the tabs,
  * the steps under the shape, and the addresses on the part that becomes the front.
- * @param opts { scale, sheet: from foldSheet(), labels: { glue, steps: [lines] } }
+ * @param opts { scale, sheet: from foldSheet(), labels: { glue, steps: [lines] },
+ *               turn: draw a sideways sheet on an upright page, which is how it goes through the printer }
  * @returns true when the recipient's text had to be cut off
  */
 export function drawFoldSheet(ctx, env, item, style, opts) {
-  const { scale, sheet, labels = {} } = opts;
+  const { scale, sheet, labels = {}, turn = false } = opts;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  if (turn) { ctx.translate(sheet.paper.w, 0); ctx.rotate(Math.PI / 2); }
   // fold lines first, so the cut line stays whole where they meet
   ctx.lineWidth = 0.5;
   ctx.strokeStyle = '#9aa3b2';

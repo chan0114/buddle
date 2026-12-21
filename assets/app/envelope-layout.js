@@ -148,28 +148,30 @@ export function pageSize(env, orient) {
 
 // ---------- an envelope cut and folded from a sheet of plain paper ----------
 
-export const PAPERS = { a4: { id: 'a4', w: 210 * MM, h: 297 * MM }, letter: { id: 'letter', w: 612, h: 792 } };
+export const PAPERS = {
+  a4: { id: 'a4', name: 'A4', w: 210 * MM, h: 297 * MM },
+  letter: { id: 'letter', name: 'Letter', w: 612, h: 792 },
+  b4: { id: 'b4', name: 'B4', w: 257 * MM, h: 364 * MM },
+  a3: { id: 'a3', name: 'A3', w: 297 * MM, h: 420 * MM },
+  tabloid: { id: 'tabloid', name: 'Tabloid', w: 792, h: 1224 },
+};
 // edge: kept clear because printers cannot reach the rim of the paper. gap: how far the back stops below the top fold.
 const FOLD = { edge: 6 * MM, tab: 12 * MM, tabMin: 9 * MM, gap: 8 * MM, flapMin: 22 * MM, note: 11 * MM };
 
-/**
- * The sheet for making an envelope out of plain paper: the front of the envelope in the middle, the closing flap
- * above it, the back below it and a glue tab on each side. The print stays on the outside; the tabs fold in first
- * and the back folds up onto them. Returns { fits: false, maxW, maxH } when the envelope is too large for the paper.
- */
-export function foldSheet(env, paper) {
+// The shape laid out on a page pw wide and ph high, or the largest envelope that page can hold.
+function netOn(env, pw, ph) {
   const { W, H } = env;
-  const availW = paper.w - 2 * FOLD.edge;
-  const availH = paper.h - 2 * FOLD.edge;
+  const availW = pw - 2 * FOLD.edge;
+  const availH = ph - 2 * FOLD.edge;
   const maxW = availW - 2 * FOLD.tabMin;
   const maxH = (availH - FOLD.flapMin + FOLD.gap) / 2;
-  if (W > maxW + 0.01 || H > maxH + 0.01) return { fits: false, paper, maxW, maxH };
+  if (W > maxW + 0.01 || H > maxH + 0.01) return { fits: false, maxW, maxH };
   const tab = Math.min(FOLD.tab, (availW - W) / 2);
   const back = H - FOLD.gap;
   const flap = Math.min(H * 0.4, availH - H - back); // always overlaps the back by 14 mm or more
   const total = flap + H + back;
   const note = availH - total >= FOLD.note ? FOLD.note : 0; // room under the shape for the steps
-  const x = (paper.w - W) / 2;
+  const x = (pw - W) / 2;
   const y0 = FOLD.edge + (availH - note - total) / 2;
   const yF = y0 + flap; // top fold
   const yB = yF + H; // bottom fold
@@ -185,10 +187,26 @@ export function foldSheet(env, paper) {
     [x, yB - c], [x - tab, yB - c - ts], [x - tab, yF + c + ts], [x, yF + c], [x, yF],
   ];
   return {
-    fits: true, paper, cut, flap, back, tab,
+    fits: true, cut, flap, back, tab,
     front: { x, y: yF, w: W, h: H },
     folds: [[x, yF, x + W, yF], [x, yB, x + W, yB], [x, yF + c, x, yB - c], [x + W, yF + c, x + W, yB - c]],
     tabs: [{ x: x - tab, y: yF + c, w: tab, h: H - 2 * c }, { x: x + W, y: yF + c, w: tab, h: H - 2 * c }],
-    note: note ? { x: FOLD.edge, y: paper.h - FOLD.edge - note, w: availW, h: note } : null,
+    note: note ? { x: FOLD.edge, y: ph - FOLD.edge - note, w: availW, h: note } : null,
   };
+}
+
+/**
+ * The sheet for making an envelope out of plain paper: the front of the envelope in the middle, the closing flap
+ * above it, the back below it and a glue tab on each side. The print stays on the outside; the tabs fold in first
+ * and the back folds up onto them.
+ * The shape is laid out on the paper upright, or sideways when only that fits (a long, low envelope): `page` is the
+ * paper the way the shape is laid out, and `turned` says it is sideways.
+ * Returns { fits: false, maxW, maxH, wide: { maxW, maxH } } when the envelope is too large for the paper either way.
+ */
+export function foldSheet(env, paper) {
+  const upright = netOn(env, paper.w, paper.h);
+  if (upright.fits) return { ...upright, paper, turned: false, page: { w: paper.w, h: paper.h } };
+  const sideways = netOn(env, paper.h, paper.w);
+  if (sideways.fits) return { ...sideways, paper, turned: true, page: { w: paper.h, h: paper.w } };
+  return { fits: false, paper, maxW: upright.maxW, maxH: upright.maxH, wide: { maxW: sideways.maxW, maxH: sideways.maxH } };
 }

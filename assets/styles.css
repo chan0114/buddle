@@ -160,3 +160,10 @@ details.more summary { cursor: pointer; font-size: 14.5px; font-weight: 600; }
 .fields input, .fields select { width: 100%; }
 .fields .s1 input { padding-left: 6px; padding-right: 6px; text-align: center; }
 .fields label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* links between the pages of one tool, under the page title */
+.subnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.subnav a { border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 14px; font-size: 14.5px; font-weight: 600; text-decoration: none; color: var(--ink); background: var(--surface); }
+.subnav a:hover { border-color: var(--brand); color: var(--brand); }
+.subnav a[aria-current="page"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+#fold-sizes-row { margin-top: 10px; }

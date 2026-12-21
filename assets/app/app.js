@@ -1,11 +1,11 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=67065ecf';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows } from './data.js?v=67065ecf';
-import { defaultMaxSize } from './text.js?v=67065ecf';
-import { readXlsx, decodeText } from './xlsx.js?v=67065ecf';
-import { drawSheet, grayPixels } from './render.js?v=67065ecf';
-import { PdfWriter } from './pdf.js?v=67065ecf';
-import { resolveSheet, parseLink, buildLink } from './link.js?v=67065ecf';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=96b4a529';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows } from './data.js?v=96b4a529';
+import { defaultMaxSize } from './text.js?v=96b4a529';
+import { readXlsx, decodeText } from './xlsx.js?v=96b4a529';
+import { drawSheet, grayPixels } from './render.js?v=96b4a529';
+import { PdfWriter } from './pdf.js?v=96b4a529';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=96b4a529';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
