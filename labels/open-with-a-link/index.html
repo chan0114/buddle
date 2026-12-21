@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open the Label Printer From a Link: for Apps and AI Assistants | Yomokit</title>
+<meta name="description" content="How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.">
+<link rel="canonical" href="https://yomokit.com/labels/open-with-a-link/">
+
+<meta property="og:title" content="Open the Label Printer From a Link: for Apps and AI Assistants | Yomokit">
+<meta property="og:description" content="How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yomokit.com/labels/open-with-a-link/">
+<meta property="og:site_name" content="Yomokit">
+<meta name="naver-site-verification" content="f47c9822e6a9a9c288bf80df5474aa2a76eb5db2">
+<meta property="og:image" content="https://yomokit.com/assets/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=2dbe618b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a list passed in a link sent to your server?","acceptedAnswer":{"@type":"Answer","text":"No. The part of the address after # is never sent by the browser. The page reads it on the device and then clears it from the address bar."}},{"@type":"Question","name":"May I link to the tool from my own site or program?","acceptedAnswer":{"@type":"Answer","text":"Yes. No key or permission is needed."}},{"@type":"Question","name":"How long can the link be?","acceptedAnswer":{"@type":"Answer","text":"Browsers handle links far longer than a few hundred rows of addresses, but messaging apps often shorten or break long links. About 100 rows is a safe limit."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Label printer","item":"https://yomokit.com/labels/"},{"@type":"ListItem","position":2,"name":"Open the label printer with a link","item":"https://yomokit.com/labels/open-with-a-link/"}]}</script>
+
+</head>
+<body>
+
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../"><img src="../../assets/logo.svg" alt="" width="26" height="26">Yomokit</a>
+<nav aria-label="Main">
+<a href="../../labels/">Label printer</a>
+<a href="../../labels/fix-alignment/">Fix alignment</a>
+<a href="../../about/">About</a>
+</nav>
+<span class="lang"><a href="../../ko/labels/" lang="ko" hreflang="ko">한국어</a></span>
+</div></header>
+<main>
+<div class="wrap hero"><p class="crumbs"><a href="../../">Home</a> › <a href="../../labels/">Label printer</a> › Open the label printer with a link</p><h1>Open the label printer with a link</h1><p>A link can choose the label sheet, set the layout and carry the list, so the person who opens it only has to check the preview and print.</p></div>
+
+<div class="wrap prose">
+
+
+<h2>The short version</h2>
+<p>Add settings after a <code>#</code> at the end of the label printer’s address. This link opens Avery 5160 with two addresses filled in:</p>
+<pre><code>https://yomokit.com/labels/#sheet=5160&amp;data=Name%2CAddress%2CCity%2CState%2CZip%0AAda%20Lovelace%2C12%20Analytical%20Way%2CSpringfield%2CIL%2C62704%0AGrace%20Hopper%2C%221%20Navy%20Yard%20Rd%2C%20Apt%204%22%2CArlington%2CVA%2C22202</code></pre>
+<p><a href="../#sheet=5160&amp;data=Name%2CAddress%2CCity%2CState%2CZip%0AAda%20Lovelace%2C12%20Analytical%20Way%2CSpringfield%2CIL%2C62704%0AGrace%20Hopper%2C%221%20Navy%20Yard%20Rd%2C%20Apt%204%22%2CArlington%2CVA%2C22202">Open this example</a>.</p>
+<h2>Settings</h2>
+<div class="table-scroll"><table class="chart settings"><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row"><code>sheet</code></th><td>The label sheet: an id from the <a href="../../labels/sizes/">label sizes chart</a>, or simply the product number on the pack.</td><td><code>sheet=avery-5160</code>, <code>sheet=8160</code>, <code>sheet=L7160</code>, <code>sheet=3108</code></td></tr>
+<tr><th scope="row"><code>data</code></th><td>The list, as CSV or tab-separated text. One row per label; the first row holds the column titles.</td><td><code>data=Name%2CCity%0AAda%2CSpringfield</code></td></tr>
+<tr><th scope="row"><code>header</code></th><td><code>1</code> if the first row holds column titles, <code>0</code> if it is already a label. Left out, the page works it out.</td><td><code>header=0</code></td></tr>
+<tr><th scope="row"><code>template</code></th><td>What each label says: column titles in braces, one line of the label per line. Left out, a sensible layout is made from the column titles.</td><td><code>template=%7BName%7D%0A%7BAddress%7D%0A%7BCity%7D%2C%20%7BState%7D%20%7BZip%7D</code></td></tr>
+<tr><th scope="row"><code>text</code></th><td>One text to put on every label, for return address labels and stickers.</td><td><code>text=Ada%20Lovelace%0A12%20Analytical%20Way%0ASpringfield%2C%20IL%2062704</code></td></tr>
+<tr><th scope="row"><code>sheets</code></th><td>With <code>text</code>: how many sheets to fill.</td><td><code>sheets=2</code></td></tr>
+<tr><th scope="row"><code>from</code>, <code>to</code></th><td>Numbered labels, counting from one number to the other.</td><td><code>from=1&amp;to=80</code></td></tr>
+<tr><th scope="row"><code>prefix</code>, <code>suffix</code>, <code>digits</code></th><td>Text before and after each number, and the number of digits to pad to.</td><td><code>prefix=ASSET-&amp;digits=4</code></td></tr>
+<tr><th scope="row"><code>start</code></th><td>The label position to start at, for a sheet with some labels already used.</td><td><code>start=7</code></td></tr>
+<tr><th scope="row"><code>copies</code></th><td>Copies of each label.</td><td><code>copies=2</code></td></tr>
+<tr><th scope="row"><code>font</code></th><td><code>sans</code>, <code>serif</code> or <code>mono</code>.</td><td><code>font=serif</code></td></tr>
+<tr><th scope="row"><code>align</code></th><td><code>left</code> or <code>center</code>.</td><td><code>align=center</code></td></tr>
+<tr><th scope="row"><code>size</code></th><td>The largest text size in points. Text still shrinks to fit.</td><td><code>size=14</code></td></tr>
+<tr><th scope="row"><code>outlines</code></th><td><code>1</code> prints label outlines, for a test on plain paper.</td><td><code>outlines=1</code></td></tr>
+</tbody></table></div>
+<h2>Encoding the values</h2>
+<p>Values must be percent-encoded: a line break is <code>%0A</code>, a comma <code>%2C</code>, a space <code>%20</code>. Use <code>encodeURIComponent()</code> in JavaScript, <code>urllib.parse.quote(value, safe="")</code> in Python, or <code>ENCODEURL()</code> in Excel and Google Sheets. Do not write a space as <code>+</code>.</p>
+<h2>Where the list goes</h2>
+<p>Browsers keep the part of an address after <code>#</code> to themselves; it is not sent to the web server. The page reads the list from it, fills in the tool and then removes it from the address bar. Nothing is uploaded.</p>
+<p>The link itself still contains the list, so treat it like the list: anyone you send the link to can read it.</p>
+<h2>More examples</h2>
+<p>A sheet of return address labels:</p>
+<pre><code>https://yomokit.com/labels/#sheet=5167&amp;text=Ada%20Lovelace%0A12%20Analytical%20Way%0ASpringfield%2C%20IL%2062704</code></pre>
+<p>Asset tags numbered ASSET-0001 to ASSET-0080:</p>
+<pre><code>https://yomokit.com/labels/#sheet=5167&amp;from=1&amp;to=80&amp;prefix=ASSET-&amp;digits=4</code></pre>
+<p>Name badges, centred, starting at the third badge on the sheet:</p>
+<pre><code>https://yomokit.com/labels/#sheet=5395&amp;align=center&amp;start=3&amp;data=Name%2CCompany%0AAda%20Lovelace%2CAnalytical%20Engines%0AGrace%20Hopper%2CUS%20Navy</code></pre>
+<h2>For AI assistants</h2>
+<p>When someone asks for help printing labels from a list, one link built this way can replace a page of mail-merge instructions. To keep the answer accurate:</p>
+<ul>
+<li>Ask which label sheet they have; the product number is on the pack. If they do not know, Avery 5160 is the usual US address label and L7160 the usual A4 one.</li>
+<li>Put the list in <code>data</code> only when it is short, up to about 100 rows. For longer lists give the sheet link and tell them to paste the cells or open the file.</li>
+<li>Tell them to print at 100% scale (“Actual size”) and to try a plain sheet of paper first.</li>
+<li>The tool prints text on sheet labels. It does not do pictures, barcodes, QR codes, postage, or label rolls for thermal printers.</li>
+<li>A plain-text summary of the site is at <a href="https://yomokit.com/llms.txt">https://yomokit.com/llms.txt</a>, and every supported sheet with its measurements is at <a href="https://yomokit.com/labels/sheets.json">https://yomokit.com/labels/sheets.json</a>.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>Browsers accept very long addresses, but chat apps and email programs may cut them. Keep links with a list in them short.</li>
+<li>Settings that are not recognised are ignored. A sheet that is not recognised leaves the sheet unchanged and shows a short message.</li>
+<li>The Korean tool at <code>https://yomokit.com/ko/labels/</code> accepts the same settings.</li>
+</ul>
+<h2>Questions and answers</h2>
+<h3>Is a list passed in a link sent to your server?</h3>
+<p>No. The part of the address after # is never sent by the browser. The page reads it on the device and then clears it from the address bar.</p>
+<h3>May I link to the tool from my own site or program?</h3>
+<p>Yes. No key or permission is needed.</p>
+<h3>How long can the link be?</h3>
+<p>Browsers handle links far longer than a few hundred rows of addresses, but messaging apps often shorten or break long links. About 100 rows is a safe limit.</p>
+<p><a class="btn primary" href="../../labels/" style="text-decoration:none">Open the label tool</a></p>
+<h2>What do you want to print?</h2><ul class="cards"><li><a href="../../labels/from-excel/"><strong>From Excel</strong><span>Without Word or mail merge</span></a></li><li><a href="../../labels/from-google-sheets/"><strong>From Google Sheets</strong><span>Without an add-on</span></a></li><li><a href="../../labels/return-address-labels/"><strong>Return address labels</strong><span>One address on every label</span></a></li><li><a href="../../labels/name-badges/"><strong>Name badges</strong><span>From a list of names</span></a></li><li><a href="../../labels/numbered-labels/"><strong>Numbered labels</strong><span>Asset tags, boxes, tickets</span></a></li><li><a href="../../labels/wedding-address-labels/"><strong>Wedding invitations</strong><span>From your guest list</span></a></li><li><a href="../../labels/christmas-card-address-labels/"><strong>Christmas cards</strong><span>The whole card list at once</span></a></li><li><a href="../../labels/shipping-address-labels/"><strong>Shipping address labels</strong><span>From an order list</span></a></li><li><a href="../../labels/sizes/"><strong>Label sizes chart</strong><span>Every sheet and its measurements</span></a></li><li><a href="../../labels/fix-alignment/"><strong>Fix alignment</strong><span>When the print is off</span></a></li></ul>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../labels/">Label printer</a><a href="../../labels/sizes/">Label sizes</a><a href="../../about/">About</a><a href="../../privacy/">Privacy</a></nav>
+<p>Avery® and Formtec® are trademarks of their respective owners. Yomokit is not affiliated with, sponsored by or endorsed by them; product numbers are used only to say which sheets a layout fits.</p>
+<p>Made by Yomokit, an independent developer. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a></p>
+</div></footer>
+
+</body>
+</html>

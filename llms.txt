@@ -1,0 +1,122 @@
+# Yomokit
+
+> Yomokit (https://yomokit.com) is a free label printer that runs in the web browser. It places a spreadsheet, a CSV file or a typed list onto standard label sheets, then prints them or saves a PDF. There is no account, no installation, no limit on the number of labels and no watermark. The list is processed on the visitor's own device and is never uploaded.
+
+## What it is for
+
+- Printing address, mailing, shipping, return-address, name-badge, file-folder and numbered labels from a list.
+- Printing labels from Excel or Google Sheets without Word mail merge and without a Google add-on: the person copies the cells and pastes them, or opens the .xlsx or .csv file.
+- Filling a whole sheet with one text (return address labels, name stickers) or with a run of numbers (asset tags, tickets).
+- Reusing a partly used sheet: printing can start at any label position.
+- Label sheets it knows (54): Avery-compatible US Letter sheets such as 5160, 5163 and 5167, Avery A4 sheets such as L7160 and L7163, plain A4 sheets divided edge to edge, and Formtec sheets sold in Korea. Any other sheet works by typing its measurements.
+- Languages: English (https://yomokit.com/labels/) and Korean (https://yomokit.com/ko/labels/).
+
+## What it does not do
+
+- Text only: no pictures, logos, barcodes or QR codes.
+- Sheet labels on US Letter or A4 paper only: not label rolls for thermal printers (Dymo, Brother QL, Zebra).
+- It does not buy or print postage.
+- Old .xls files are not read; .xlsx, .csv and pasted cells are.
+
+## Opening the tool with a link
+
+A link can open the tool already set up, so the person only has to check the preview and press Print. Settings go after "#" and are percent-encoded. Browsers do not send the part after "#" to any server, so a list passed this way stays on the person's device.
+
+- Choose a sheet: https://yomokit.com/labels/#sheet=avery-5160 (an id from the list below, or just a product number such as 5160, 8160, L7160 or 3108)
+- Pass a list as CSV with a header row: https://yomokit.com/labels/#sheet=5160&data=Name%2CAddress%2CCity%2CState%2CZip%0AAda%20Lovelace%2C12%20Analytical%20Way%2CSpringfield%2CIL%2C62704%0AGrace%20Hopper%2C%221%20Navy%20Yard%20Rd%2C%20Apt%204%22%2CArlington%2CVA%2C22202
+- One text on every label: https://yomokit.com/labels/#sheet=5167&text=Ada%20Lovelace%0A12%20Analytical%20Way%0ASpringfield%2C%20IL%2062704
+- Numbered labels: https://yomokit.com/labels/#sheet=5167&from=1&to=80&prefix=ASSET-&digits=4
+- Other settings: template, header, sheets, suffix, start, copies, font, align, size, outlines. Full description: https://yomokit.com/labels/open-with-a-link/
+- Keep links that carry a list to about 100 rows. For longer lists give the sheet link and let the person paste the cells or open their file.
+- Advise printing at 100% scale ("Actual size") and testing on plain paper first.
+
+## Main pages
+
+- [Label printer](https://yomokit.com/labels/): the tool itself.
+- [Label sizes chart](https://yomokit.com/labels/sizes/): size, count and margins of every supported sheet.
+- [Fix label alignment](https://yomokit.com/labels/fix-alignment/): what to check when printed labels do not line up.
+- [Open the tool with a link](https://yomokit.com/labels/open-with-a-link/): the link format in full.
+- [Supported sheets as JSON](https://yomokit.com/labels/sheets.json): the same measurements as data.
+- [Privacy](https://yomokit.com/privacy/): what is and is not stored.
+- [라벨 인쇄, the Korean tool](https://yomokit.com/ko/labels/) and [라벨지 규격표, the Korean size chart](https://yomokit.com/ko/labels/sizes/).
+
+## Pages for one job
+
+- [Print labels from Excel, without mail merge](https://yomokit.com/labels/from-excel/): Copy the rows in Excel, paste them here and print. No Word document, no merge fields, no “Next Record”.
+- [Print labels from Google Sheets, without an add-on](https://yomokit.com/labels/from-google-sheets/): Copy the rows from your sheet, paste them here and print. Nothing to install, and no access to your Google account.
+- [Make a sheet of return address labels](https://yomokit.com/labels/return-address-labels/): Type your address once and every label on the sheet gets it. Choose the sheet, type, print.
+- [Print name badges from a list of names](https://yomokit.com/labels/name-badges/): Paste the attendee list and print badge labels, eight to a sheet. Names are sized as large as fits.
+- [Print numbered labels in sequence](https://yomokit.com/labels/numbered-labels/): Set the first and last number, add a prefix if you need one, and print a run of labels.
+- [Print wedding address labels from your guest list](https://yomokit.com/labels/wedding-address-labels/): Paste the guest list you already keep in a spreadsheet and print the envelope labels in one go.
+- [Print Christmas card address labels](https://yomokit.com/labels/christmas-card-address-labels/): Keep one list, update it each year, and print the whole stack of labels in a minute.
+- [Print shipping address labels from a spreadsheet](https://yomokit.com/labels/shipping-address-labels/): Paste your orders or open the export file, and print large address labels ten to a sheet.
+
+## Supported label sheets
+
+Each page opens the tool set to that sheet and lists its exact measurements.
+
+### US Letter sheets
+- [Avery 5160](https://yomokit.com/labels/avery-5160/): 2.625 × 1 in, 30 per sheet, US Letter; also sold as 8160, 5260, 5960, 8460, 5520, 18160, 5660, 8660, 18660, 6460. Link value: `avery-5160`
+- [Avery 5163](https://yomokit.com/labels/avery-5163/): 4 × 2 in, 10 per sheet, US Letter; also sold as 8163, 5263, 5963, 8463, 18163. Link value: `avery-5163`
+- [Avery 5167](https://yomokit.com/labels/avery-5167/): 1.75 × 0.5 in, 80 per sheet, US Letter; also sold as 8167, 5267, 18167, 5667, 8667, 18667. Link value: `avery-5167`
+- [Avery 5164](https://yomokit.com/labels/avery-5164/): 4 × 3.333 in, 6 per sheet, US Letter; also sold as 8164, 5264, 5664, 8464. Link value: `avery-5164`
+- [Avery 5161](https://yomokit.com/labels/avery-5161/): 4 × 1 in, 20 per sheet, US Letter; also sold as 8161, 5261, 5961, 5661, 8661, 18661. Link value: `avery-5161`
+- [Avery 5162](https://yomokit.com/labels/avery-5162/): 4 × 1.333 in, 14 per sheet, US Letter; also sold as 8162, 5262, 5962, 5662, 8662, 18662. Link value: `avery-5162`
+- [Avery 5159](https://yomokit.com/labels/avery-5159/): 4 × 1.5 in, 14 per sheet, US Letter. Link value: `avery-5159`
+- [Avery 5168](https://yomokit.com/labels/avery-5168/): 3.5 × 5 in, 4 per sheet, US Letter; also sold as 8168. Link value: `avery-5168`
+- [Avery 5366](https://yomokit.com/labels/avery-5366/): 3.438 × 0.667 in, 30 per sheet, US Letter; also sold as 8366, 5266, 5066, 5766, 5866, 5966, 8066. Link value: `avery-5366`
+- [Avery 5395](https://yomokit.com/labels/avery-5395/): 3.375 × 2.333 in, 8 per sheet, US Letter; also sold as 8395. Link value: `avery-5395`
+- [Avery 5165](https://yomokit.com/labels/avery-5165/): 8.5 × 11 in, 1 per sheet, US Letter; also sold as 8165. Link value: `avery-5165`
+- [Avery 5195](https://yomokit.com/labels/avery-5195/): 1.75 × 0.667 in, 60 per sheet, US Letter; also sold as 8195, 18195. Link value: `avery-5195`
+- [Avery 5126](https://yomokit.com/labels/avery-5126/): 8.5 × 5.5 in, 2 per sheet, US Letter; also sold as 8126, 5526, 18126, 15516. Link value: `avery-5126`
+- [Avery 5663](https://yomokit.com/labels/avery-5663/): 4.25 × 2 in, 10 per sheet, US Letter. Link value: `avery-5663`
+- [Avery 5371](https://yomokit.com/labels/avery-5371/): 3.5 × 2 in, 10 per sheet, US Letter; also sold as 8371, 5871, 8871, 5376, 8376. Link value: `avery-5371`
+- [Avery 5390](https://yomokit.com/labels/avery-5390/): 3.5 × 2.25 in, 8 per sheet, US Letter. Link value: `avery-5390`
+- [Avery 5392](https://yomokit.com/labels/avery-5392/): 4 × 3 in, 6 per sheet, US Letter; also sold as 5384. Link value: `avery-5392`
+- [Avery 5295](https://yomokit.com/labels/avery-5295/): 3.333 × 3.333 in round, 6 per sheet, US Letter. Link value: `avery-5295`
+
+### A4 sheets (Avery)
+- [Avery L7160](https://yomokit.com/labels/avery-l7160/): 63.5 × 38.1 mm, 21 per sheet, A4; also sold as J8160. Link value: `avery-l7160`
+- [Avery L7163](https://yomokit.com/labels/avery-l7163/): 99.1 × 38.1 mm, 14 per sheet, A4; also sold as J8163. Link value: `avery-l7163`
+- [Avery L7162](https://yomokit.com/labels/avery-l7162/): 99.1 × 33.9 mm, 16 per sheet, A4; also sold as J8162. Link value: `avery-l7162`
+- [Avery L7161](https://yomokit.com/labels/avery-l7161/): 63.5 × 46.6 mm, 18 per sheet, A4; also sold as J8161. Link value: `avery-l7161`
+- [Avery L7159](https://yomokit.com/labels/avery-l7159/): 63.5 × 33.9 mm, 24 per sheet, A4; also sold as J8159. Link value: `avery-l7159`
+- [Avery L7651](https://yomokit.com/labels/avery-l7651/): 38.1 × 21.2 mm, 65 per sheet, A4; also sold as J8651, L7551. Link value: `avery-l7651`
+- [Avery L7165](https://yomokit.com/labels/avery-l7165/): 99.1 × 67.7 mm, 8 per sheet, A4; also sold as J8165. Link value: `avery-l7165`
+- [Avery L7173](https://yomokit.com/labels/avery-l7173/): 99.1 × 57 mm, 10 per sheet, A4; also sold as J8173. Link value: `avery-l7173`
+- [Avery L7166](https://yomokit.com/labels/avery-l7166/): 99.1 × 93.1 mm, 6 per sheet, A4; also sold as J8166. Link value: `avery-l7166`
+- [Avery L7169](https://yomokit.com/labels/avery-l7169/): 99.1 × 139 mm, 4 per sheet, A4; also sold as J8169. Link value: `avery-l7169`
+- [Avery L7168](https://yomokit.com/labels/avery-l7168/): 199.6 × 143.5 mm, 2 per sheet, A4; also sold as J8168. Link value: `avery-l7168`
+- [Avery L7167](https://yomokit.com/labels/avery-l7167/): 199.6 × 289.1 mm, 1 per sheet, A4; also sold as J8167. Link value: `avery-l7167`
+- [Avery L7164](https://yomokit.com/labels/avery-l7164/): 63.5 × 72 mm, 12 per sheet, A4; also sold as J8164. Link value: `avery-l7164`
+- [Avery L7177](https://yomokit.com/labels/avery-l7177/): 99.1 × 42.3 mm, 12 per sheet, A4; also sold as J8177. Link value: `avery-l7177`
+
+### A4 sheets divided edge to edge, sold by many brands
+- [A4 70 × 42.3 mm, 21 per sheet](https://yomokit.com/labels/a4-70x42-21/): 70 × 42.3 mm, 21 per sheet, A4; also sold as Zweckform 3652. Link value: `a4-70x42-21`
+- [A4 70 × 37 mm, 24 per sheet](https://yomokit.com/labels/a4-70x37-24/): 70 × 37 mm, 24 per sheet, A4; also sold as Zweckform 3474. Link value: `a4-70x37-24`
+- [A4 70 × 29.7 mm, 30 per sheet](https://yomokit.com/labels/a4-70x29-30/): 70 × 29.7 mm, 30 per sheet, A4; also sold as Zweckform 3489. Link value: `a4-70x29-30`
+- [A4 52.5 × 29.7 mm, 40 per sheet](https://yomokit.com/labels/a4-52x29-40/): 52.5 × 29.7 mm, 40 per sheet, A4; also sold as Zweckform 3651. Link value: `a4-52x29-40`
+- [A4 105 × 37 mm, 16 per sheet](https://yomokit.com/labels/a4-105x37-16/): 105 × 37 mm, 16 per sheet, A4; also sold as Zweckform 3484. Link value: `a4-105x37-16`
+- [A4 105 × 42.3 mm, 14 per sheet](https://yomokit.com/labels/a4-105x42-14/): 105 × 42.3 mm, 14 per sheet, A4; also sold as Zweckform 3653. Link value: `a4-105x42-14`
+- [A4 105 × 57 mm, 10 per sheet](https://yomokit.com/labels/a4-105x57-10/): 105 × 57 mm, 10 per sheet, A4; also sold as Zweckform 3425. Link value: `a4-105x57-10`
+- [A4 105 × 74 mm, 8 per sheet](https://yomokit.com/labels/a4-105x74-8/): 105 × 74.25 mm, 8 per sheet, A4; also sold as Zweckform 3427. Link value: `a4-105x74-8`
+- [A4 105 × 99 mm, 6 per sheet](https://yomokit.com/labels/a4-105x99-6/): 105 × 99 mm, 6 per sheet, A4. Link value: `a4-105x99-6`
+- [A4 105 × 148.5 mm, 4 per sheet](https://yomokit.com/labels/a4-105x148-4/): 105 × 148.5 mm, 4 per sheet, A4; also sold as Zweckform 3483. Link value: `a4-105x148-4`
+- [A4 210 × 148.5 mm, 2 per sheet](https://yomokit.com/labels/a4-210x148-2/): 210 × 148.5 mm, 2 per sheet, A4; also sold as Zweckform 3655. Link value: `a4-210x148-2`
+
+### A4 sheets sold in Korea (Formtec)
+- [Formtec 3108](https://yomokit.com/ko/labels/formtec-3108/): 99.1 × 38.1 mm, 14 per sheet, A4; also sold as LS-3108, LQ-3108. Link value: `formtec-3108`
+- [Formtec 3107](https://yomokit.com/ko/labels/formtec-3107/): 99.1 × 33.9 mm, 16 per sheet, A4; also sold as LS-3107, LQ-3107. Link value: `formtec-3107`
+- [Formtec 3105](https://yomokit.com/ko/labels/formtec-3105/): 63.5 × 38.1 mm, 21 per sheet, A4; also sold as LS-3105, LQ-3105. Link value: `formtec-3105`
+- [Formtec 3114](https://yomokit.com/ko/labels/formtec-3114/): 99.1 × 67.7 mm, 8 per sheet, A4; also sold as LS-3114, LQ-3114. Link value: `formtec-3114`
+- [Formtec 3116](https://yomokit.com/ko/labels/formtec-3116/): 99.1 × 93.1 mm, 6 per sheet, A4; also sold as LS-3116. Link value: `formtec-3116`
+- [Formtec 3118](https://yomokit.com/ko/labels/formtec-3118/): 99.1 × 140 mm, 4 per sheet, A4; also sold as LS-3118. Link value: `formtec-3118`
+- [Formtec 3100](https://yomokit.com/ko/labels/formtec-3100/): 38.1 × 21.2 mm, 65 per sheet, A4; also sold as LS-3100. Link value: `formtec-3100`
+- [Formtec 3130](https://yomokit.com/ko/labels/formtec-3130/): 210 × 297 mm, 1 per sheet, A4; also sold as LS-3130. Link value: `formtec-3130`
+- [Formtec 3112](https://yomokit.com/ko/labels/formtec-3112/): 63.5 × 70 mm, 12 per sheet, A4; also sold as LS-3112. Link value: `formtec-3112`
+- [Formtec 3120](https://yomokit.com/ko/labels/formtec-3120/): 200 × 140 mm, 2 per sheet, A4; also sold as LS-3120. Link value: `formtec-3120`
+- [Formtec 3203](https://yomokit.com/ko/labels/formtec-3203/): 200 × 93 mm, 3 per sheet, A4; also sold as LS-3203. Link value: `formtec-3203`
+
+## About
+
+Yomokit is made by one independent developer. Contact: agent0114chan@gmail.com. Avery and Formtec are trademarks of their owners; Yomokit is not affiliated with them, and product numbers only say which sheets a layout fits.

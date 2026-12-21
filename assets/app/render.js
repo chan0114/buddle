@@ -1,13 +1,15 @@
 // Draws one sheet of labels on a canvas. The same drawing is used for the on-screen preview,
 // for printing and for the PDF, so what you see is what gets printed.
-import { labelRect, perSheet } from './layout.js?v=129c3b6e';
-import { fitText } from './text.js?v=129c3b6e';
+import { labelRect, perSheet } from './layout.js?v=f0a5c8f5';
+import { fitText } from './text.js?v=f0a5c8f5';
 
 export const FONTS = {
   sans: 'Arial, "Helvetica Neue", Helvetica, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans", sans-serif',
   serif: 'Georgia, "Times New Roman", Times, "Noto Serif", "Batang", serif',
   mono: '"Courier New", Courier, "Noto Sans Mono", monospace',
 };
+
+const SAFE = 12; // points (about 4 mm): most printers cannot print closer than this to the paper's edge
 
 function outline(ctx, r, round) {
   ctx.beginPath();
@@ -52,8 +54,14 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
 
     const pad = Math.min(style.pad, r.w / 4, r.h / 4);
     const inset = sheet.round ? Math.min(r.w, r.h) * 0.146 : 0; // keeps text inside the circle
-    const boxW = r.w - 2 * (pad + inset);
-    const boxH = r.h - 2 * (pad + inset);
+    // labels that touch the paper's edge get extra room on that side, so nothing lands where the printer cannot print
+    const base = pad + inset;
+    const li = Math.max(base, SAFE - r.x);
+    const ri = Math.max(base, SAFE - (sheet.pageW - r.x - r.w));
+    const ti = Math.max(base, SAFE - r.y);
+    const bi = Math.max(base, SAFE - (sheet.pageH - r.y - r.h));
+    const boxW = r.w - li - ri;
+    const boxH = r.h - ti - bi;
     const fit = fitText({ lines, boxW, boxH, maxSize: style.maxSize, minSize: 4, lineHeight, measure });
     if (fit.overflow) overflow++;
 
@@ -65,8 +73,8 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
     ctx.textAlign = style.align === 'center' ? 'center' : 'left';
     const step = fit.size * lineHeight;
     const blockH = fit.lines.length * step;
-    const x = style.align === 'center' ? r.x + r.w / 2 : r.x + pad + inset;
-    let y = r.y + Math.max(pad + inset, (r.h - blockH) / 2) + fit.size * 0.92;
+    const x = style.align === 'center' ? r.x + li + boxW / 2 : r.x + li;
+    let y = r.y + ti + Math.max(0, (boxH - blockH) / 2) + fit.size * 0.92;
     for (const l of fit.lines) {
       ctx.font = fontOf(fit.size, l.bold);
       ctx.fillText(l.text, x, y);

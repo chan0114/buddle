@@ -1,10 +1,11 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec } from './layout.js?v=129c3b6e';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows } from './data.js?v=129c3b6e';
-import { defaultMaxSize } from './text.js?v=129c3b6e';
-import { readXlsx, decodeText } from './xlsx.js?v=129c3b6e';
-import { drawSheet, grayPixels } from './render.js?v=129c3b6e';
-import { PdfWriter } from './pdf.js?v=129c3b6e';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=f0a5c8f5';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows } from './data.js?v=f0a5c8f5';
+import { defaultMaxSize } from './text.js?v=f0a5c8f5';
+import { readXlsx, decodeText } from './xlsx.js?v=f0a5c8f5';
+import { drawSheet, grayPixels } from './render.js?v=f0a5c8f5';
+import { PdfWriter } from './pdf.js?v=f0a5c8f5';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=f0a5c8f5';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -19,7 +20,7 @@ const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) 
 const persist = () => {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      products: { ...(saved.products || {}), ...(root.dataset.lock ? {} : { [boot.locale]: state.productId }) }, custom: state.custom, style: styleToSave(), nudge: state.nudge, sizeTouched: state.sizeTouched,
+      products: { ...(saved.products || {}), ...(root.dataset.lock ? {} : { [boot.locale]: state.productId }) }, custom: state.custom, style: styleToSave(), nudge: state.nudge, sizeTouched: state.sizeTouched && !transient.has('maxSize'),
     }));
   } catch { /* storage unavailable: settings simply do not carry over */ }
 };
@@ -46,12 +47,13 @@ const state = {
 
 // A page's own font or alignment (wedding labels, badges) must not follow the visitor to other pages,
 // unless they picked it themselves on that page.
-const presetTouched = { font: false, align: false };
+const presetTouched = { font: false, align: false, maxSize: false };
+const transient = new Set(['font', 'align'].filter((key) => root.dataset[key])); // a link can add to this
 function styleToSave() {
   const out = { ...state.style };
-  for (const key of ['font', 'align']) {
-    if (!root.dataset[key] || presetTouched[key]) continue;
-    if (saved.style && saved.style[key]) out[key] = saved.style[key]; else delete out[key];
+  for (const key of transient) {
+    if (presetTouched[key]) continue;
+    if (saved.style && saved.style[key] != null) out[key] = saved.style[key]; else delete out[key];
   }
   return out;
 }
@@ -70,13 +72,25 @@ function describe(spec) {
   return t('specLine', { w: n(spec.w) + unit, h: n(spec.h) + unit, count: spec.cols * spec.rows, cols: spec.cols, rows: spec.rows, paper: spec.paper === 'letter' ? 'US Letter' : 'A4' });
 }
 
-function fillProductSelect() {
+const flat = (v) => String(v).toLowerCase().replace(/[\s"″-]+/g, '').replace(/×/g, 'x');
+const round3 = (v) => Math.round(v * 1000) / 1000;
+function matchesSearch(l, q) {
+  if (!q) return true;
+  const hay = [l.brand, (T.brandNames && T.brandNames[l.brand]) || '', l.code, ...l.aliases, `${round3(l.w)}x${round3(l.h)}`, `${l.cols * l.rows}${t('perSheetShort')}`, l.id].map(flat).join(' ');
+  return hay.includes(q) || flat(`${l.brand}${l.code}`).includes(q);
+}
+
+function fillProductSelect(query = '') {
   const sel = $('product');
-  const groups = [['us', t('groupUs')], ['a4', t('groupA4')], ['kr', t('groupKr')]];
-  const order = boot.locale === 'ko' ? ['kr', 'a4', 'us'] : ['us', 'a4', 'kr'];
+  const groups = [['us', t('groupUs')], ['a4', t('groupA4')], ['a4g', t('groupGeneric')], ['kr', t('groupKr')]];
+  const order = boot.locale === 'ko' ? ['kr', 'a4g', 'a4', 'us'] : ['us', 'a4', 'a4g', 'kr'];
+  const q = flat(query);
+  const found = q ? catalog.filter((l) => matchesSearch(l, q)) : catalog;
+  const shown = found.length ? found : catalog; // nothing matches: keep the full list rather than an empty one
+  $('search-none').hidden = !(q && !found.length);
   sel.textContent = '';
   for (const region of order) {
-    const items = catalog.filter((l) => l.region === region);
+    const items = shown.filter((l) => l.region === region);
     if (!items.length) continue;
     const og = document.createElement('optgroup');
     og.label = groups.find((g) => g[0] === region)[1];
@@ -85,7 +99,9 @@ function fillProductSelect() {
       o.value = l.id;
       const also = l.aliases.length ? ` / ${l.aliases.slice(0, 3).join(' / ')}` : '';
       const unit = l.unit === 'in' ? '″' : ' mm';
-      o.textContent = `${(T.brandNames && T.brandNames[l.brand]) || l.brand} ${l.code}${also} — ${Math.round(l.w * 1000) / 1000} × ${Math.round(l.h * 1000) / 1000}${unit}, ${l.cols * l.rows}${t('perSheetShort')}`;
+      o.textContent = l.generic
+        ? `${l.code}, ${l.cols * l.rows}${t('perSheetShort')}${also}`
+        : `${(T.brandNames && T.brandNames[l.brand]) || l.brand} ${l.code}${also} — ${round3(l.w)} × ${round3(l.h)}${unit}, ${l.cols * l.rows}${t('perSheetShort')}`;
       og.append(o);
     }
     sel.append(og);
@@ -94,8 +110,65 @@ function fillProductSelect() {
   o.value = 'custom';
   o.textContent = t('customOption');
   sel.append(o);
+  if (q && found.length && !found.some((l) => l.id === state.productId)) state.productId = found[0].id; // jump to the best match
   sel.value = state.productId;
-  if (sel.value !== state.productId) { state.productId = catalog[0].id; sel.value = state.productId; }
+  if (sel.value !== state.productId) { state.productId = (shown[0] || catalog[0]).id; sel.value = state.productId; }
+}
+
+function onProductChange() {
+  const nn = state.nudge[state.productId] || { x: 0, y: 0 };
+  $('nudge-x').value = nn.x || 0;
+  $('nudge-y').value = nn.y || 0;
+  syncCustomFields();
+  refreshData();
+}
+
+// ---------- links ----------
+
+/** Applies settings found in the page address. Returns what still has to be set once the list is read. */
+function applyLink() {
+  const p = parseLink(location.search, location.hash);
+  const later = { used: false, template: null, warn: '' };
+  const has = (k) => typeof p[k] === 'string' && p[k] !== '';
+  const int = (k, min, max) => (has(k) && Number.isFinite(parseInt(p[k], 10)) ? String(Math.min(Math.max(parseInt(p[k], 10), min), max)) : null);
+  if (has('sheet')) {
+    const id = resolveSheet(p.sheet, catalog);
+    if (id) { state.productId = id; later.used = true; } else later.warn = t('linkNoSheet', { name: p.sheet.slice(0, 40) });
+  }
+  if (has('data')) { $('data').value = p.data; state.mode = 'list'; later.used = true; }
+  if (has('text')) { $('same-text').value = p.text; state.mode = 'same'; later.used = true; }
+  if (int('sheets', 1, 200)) $('same-sheets').value = int('sheets', 1, 200);
+  if (has('from') || has('to')) {
+    if (int('from', -1e9, 1e9)) $('seq-from').value = int('from', -1e9, 1e9);
+    if (int('to', -1e9, 1e9)) $('seq-to').value = int('to', -1e9, 1e9);
+    state.mode = 'seq';
+    later.used = true;
+  }
+  if (has('prefix')) $('seq-prefix').value = p.prefix;
+  if (has('suffix')) $('seq-suffix').value = p.suffix;
+  if (int('digits', 0, 12)) $('seq-digits').value = int('digits', 0, 12);
+  const mode = { list: 'list', same: 'same', numbers: 'seq', seq: 'seq' }[p.mode];
+  if (mode) { state.mode = mode; later.used = true; }
+  if (p.header === '1' || p.header === '0') { state.hasHeader = p.header === '1'; state.headerTouched = true; }
+  if (has('template')) { later.template = p.template; later.used = true; }
+  if (int('start', 1, 500)) $('start').value = int('start', 1, 500);
+  if (int('copies', 1, 100)) $('copies').value = int('copies', 1, 100);
+  if (['sans', 'serif', 'mono'].includes(p.font)) { state.style.font = p.font; transient.add('font'); later.used = true; }
+  if (p.align === 'left' || p.align === 'center') { state.style.align = p.align; transient.add('align'); later.used = true; }
+  if (has('size') && Number.isFinite(parseFloat(p.size))) { state.style.maxSize = Math.min(Math.max(parseFloat(p.size), 4), 96); state.sizeTouched = true; transient.add('maxSize'); }
+  if (p.outlines === '1') $('outlines').checked = true;
+  return later;
+}
+
+/** A link that reopens the tool with the current sheet and layout. The list itself is never put in it. */
+function setupLink() {
+  const settings = { sheet: state.productId === 'custom' ? '' : state.productId, mode: { list: '', same: 'same', seq: 'numbers' }[state.mode] };
+  if (state.mode === 'list' && state.templateTouched) settings.template = $('template').value;
+  if (state.mode === 'seq') Object.assign(settings, { from: $('seq-from').value, to: $('seq-to').value, prefix: $('seq-prefix').value, suffix: $('seq-suffix').value, digits: $('seq-digits').value === '0' ? '' : $('seq-digits').value });
+  if (state.style.font !== 'sans') settings.font = state.style.font;
+  if (state.style.align !== 'left') settings.align = state.style.align;
+  if (state.sizeTouched) settings.size = state.style.maxSize;
+  return buildLink(boot.toolUrl, settings);
 }
 
 function syncCustomFields() {
@@ -373,6 +446,7 @@ function toast(message) {
 // ---------- wiring ----------
 
 function init() {
+  const link = applyLink();
   fillProductSelect();
   syncCustomFields();
   $('font').value = state.style.font;
@@ -383,13 +457,11 @@ function init() {
   $('nudge-x').value = n.x || 0;
   $('nudge-y').value = n.y || 0;
 
-  $('product').addEventListener('change', (e) => {
-    state.productId = e.target.value;
-    const nn = state.nudge[state.productId] || { x: 0, y: 0 };
-    $('nudge-x').value = nn.x || 0;
-    $('nudge-y').value = nn.y || 0;
-    syncCustomFields();
-    refreshData();
+  $('product').addEventListener('change', (e) => { state.productId = e.target.value; onProductChange(); });
+  $('product-search').addEventListener('input', (e) => {
+    const before = state.productId;
+    fillProductSelect(e.target.value);
+    if (state.productId !== before) onProductChange();
   });
   $('custom-fields').addEventListener('input', () => { readCustomFields(); refreshData(); });
 
@@ -415,9 +487,9 @@ function init() {
   $('font').addEventListener('change', (e) => { state.style.font = e.target.value; presetTouched.font = true; update(); });
   $('max-size').addEventListener('input', (e) => {
     const v = parseFloat(e.target.value);
-    if (Number.isFinite(v)) { state.style.maxSize = Math.min(Math.max(v, 4), 96); state.sizeTouched = true; update(); }
+    if (Number.isFinite(v)) { state.style.maxSize = Math.min(Math.max(v, 4), 96); state.sizeTouched = true; presetTouched.maxSize = true; update(); }
   });
-  $('auto-size').addEventListener('click', () => { state.sizeTouched = false; update(); });
+  $('auto-size').addEventListener('click', () => { state.sizeTouched = false; presetTouched.maxSize = true; update(); });
   $('bold-first').addEventListener('change', (e) => { state.style.boldFirst = e.target.checked; refreshData(); });
   for (const b of document.querySelectorAll('[data-align]')) {
     b.addEventListener('click', () => {
@@ -442,6 +514,35 @@ function init() {
   $('print').addEventListener('click', printSheets);
   $('pdf').addEventListener('click', downloadPdf);
   window.addEventListener('resize', update);
+
+  // click a label in the preview to start printing there (for sheets with some labels already used)
+  $('preview').addEventListener('click', (e) => {
+    const st = sheetState();
+    if (state.page !== 0 || st.problems.length || st.per < 2) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - box.left) / box.width) * st.sheet.pageW;
+    const y = ((e.clientY - box.top) / box.height) * st.sheet.pageH;
+    for (let i = 0; i < st.per; i++) {
+      const r = labelRect(st.sheet, i);
+      if (x < r.x || x > r.x + r.w || y < r.y || y > r.y + r.h) continue;
+      if (String(i + 1) === $('start').value) return;
+      $('start').value = i + 1;
+      refreshData();
+      toast(t(i === 0 ? 'startReset' : 'startSet', { n: i + 1 }));
+      return;
+    }
+  });
+
+  // Ctrl+P (or ⌘P) prints the labels, not the web page around them
+  document.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 'p') return;
+    e.preventDefault();
+    if ($('print').disabled) toast(t('summaryEmpty')); else printSheets();
+  });
+
+  $('copy-link').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(setupLink()); toast(t('linkCopied')); } catch { toast(setupLink()); }
+  });
   // Ctrl+V anywhere on the page (outside a text box) drops the copied cells straight into the list
   document.addEventListener('paste', (e) => {
     const el = document.activeElement;
@@ -459,6 +560,12 @@ function init() {
   setMode(state.mode);
   if (new URLSearchParams(location.search).has('sample')) $('data').value = boot.sample; // ?sample opens with the example list
   onDataInput();
+  if (link.template != null) { $('template').value = link.template; state.templateTouched = true; refreshData(); }
+  if (link.used || link.warn) {
+    toast(link.warn || t('linkLoaded'));
+    // the list has been read: take it out of the address bar so it is not bookmarked or shared by accident
+    try { history.replaceState(null, '', location.pathname + (new URLSearchParams(location.search).has('sample') ? '?sample' : '')); } catch { /* not allowed here; harmless */ }
+  }
   root.dataset.ready = 'true';
 }
 
