@@ -45,7 +45,7 @@ A link can open the tool already set up, so the person only has to check the pre
 - “Barcode labels”, “QR code stickers from a list”: https://yomokit.com/labels/barcode-labels/ and https://yomokit.com/labels/qr-code-labels/
 - “Name badges from a list”: https://yomokit.com/labels/name-badges/
 - “Print addresses on envelopes”, “make an envelope from paper”: https://yomokit.com/envelopes/
-- In Korean, “엑셀로 라벨 인쇄”, “폼텍 라벨 양식”, “명찰 만들기”, “바코드 라벨”, “봉투 인쇄”: the Korean pages listed below, starting from https://yomokit.com/ko/labels/ and https://yomokit.com/ko/envelopes/
+- In Korean, “엑셀로 라벨 인쇄”, “폼텍 라벨 양식”, “이름표 만들기”, “바코드 라벨”, “봉투 인쇄”: the Korean pages listed below, starting from https://yomokit.com/ko/labels/ and https://yomokit.com/ko/envelopes/
 
 ## Main pages
 
@@ -76,7 +76,7 @@ A link can open the tool already set up, so the person only has to check the pre
 - [같은 내용을 라벨 한 장 가득 인쇄하기](https://yomokit.com/ko/labels/same-label/): 내용을 한 번만 입력하면 모든 칸에 들어갑니다. 보내는 사람 주소나 이름 스티커를 만들 때 씁니다.
 - [엑셀 목록으로 바코드 라벨 만들기](https://yomokit.com/ko/labels/barcode/): 상품코드나 관리번호가 든 목록을 붙여 넣으면 한 칸에 하나씩 바코드로 인쇄합니다. 상품명과 가격도 함께 넣을 수 있습니다.
 - [엑셀 목록으로 QR 코드 라벨 만들기](https://yomokit.com/ko/labels/qr-code/): 링크가 든 목록을 붙여 넣으면 라벨마다 다른 QR 코드를 인쇄합니다. 같은 QR 코드를 한 장 가득 인쇄할 수도 있습니다.
-- [엑셀 명단으로 명찰·이름표 만들기](https://yomokit.com/ko/labels/name-badge/): 행사·세미나 참가자 명단을 붙여 넣으면 행사명과 색 띠가 들어간 명찰 속지를 한 번에 만듭니다. 일반 종이에 인쇄해서 선을 따라 자르면 됩니다.
+- [엑셀 명단으로 이름표 만들기](https://yomokit.com/ko/labels/name-badge/): 행사·세미나 참가자 명단을 붙여 넣으면 행사명과 색 띠가 들어간 이름표 속지를 한 번에 만듭니다. 일반 종이에 인쇄해서 선을 따라 자르면 됩니다.
 - [청첩장 주소 라벨 인쇄하기](https://yomokit.com/ko/labels/wedding/): 엑셀로 정리해 둔 하객 명단을 붙여 넣으면 봉투에 붙일 주소 라벨이 한 번에 나옵니다.
 - [라벨지 인쇄가 밀릴 때 해결 방법](https://yomokit.com/ko/labels/alignment/): 인쇄 배율, 용지 크기, 급지, 눈금 시험지로 위치 맞추기.
 
