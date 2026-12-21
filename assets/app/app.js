@@ -1,0 +1,465 @@
+// The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec } from './layout.js?v=129c3b6e';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows } from './data.js?v=129c3b6e';
+import { defaultMaxSize } from './text.js?v=129c3b6e';
+import { readXlsx, decodeText } from './xlsx.js?v=129c3b6e';
+import { drawSheet, grayPixels } from './render.js?v=129c3b6e';
+import { PdfWriter } from './pdf.js?v=129c3b6e';
+
+const boot = JSON.parse(document.getElementById('boot').textContent);
+const T = boot.strings;
+const catalog = boot.catalog;
+const root = document.getElementById('tool');
+const $ = (id) => document.getElementById(id);
+const t = (key, vars = {}) => (T[key] || key).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
+const PRINT_DPI = 300;
+const STORE_KEY = 'yomokit-labels-v1';
+
+const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } })();
+const persist = () => {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      products: { ...(saved.products || {}), ...(root.dataset.lock ? {} : { [boot.locale]: state.productId }) }, custom: state.custom, style: styleToSave(), nudge: state.nudge, sizeTouched: state.sizeTouched,
+    }));
+  } catch { /* storage unavailable: settings simply do not carry over */ }
+};
+
+const state = {
+  productId: root.dataset.lock ? root.dataset.product : (() => {
+    const id = (saved.products || {})[boot.locale]; // each language remembers its own sheet
+    return id && (id === 'custom' || catalog.some((l) => l.id === id)) ? id : root.dataset.product;
+  })(),
+  custom: saved.custom || { paper: boot.locale === 'en' ? 'letter' : 'a4', unit: boot.locale === 'en' ? 'in' : 'mm', cols: 3, rows: 10, w: 2.625, h: 1, top: 0.5, left: 0.1875, gapX: 0.125, gapY: 0 },
+  mode: root.dataset.mode || 'list',
+  hasHeader: false,
+  headerTouched: false,
+  rows: [],
+  headers: [],
+  templateTouched: false,
+  // a page made for one job (wedding labels, badges) may ask for its own font and alignment
+  style: { font: 'sans', maxSize: 11, align: 'left', pad: 6, boldFirst: true, ...(saved.style || {}), ...(root.dataset.font ? { font: root.dataset.font } : {}), ...(root.dataset.align ? { align: root.dataset.align } : {}) },
+  sizeTouched: !!saved.sizeTouched,
+  nudge: saved.nudge || {},
+  page: 0,
+  items: [],
+};
+
+// A page's own font or alignment (wedding labels, badges) must not follow the visitor to other pages,
+// unless they picked it themselves on that page.
+const presetTouched = { font: false, align: false };
+function styleToSave() {
+  const out = { ...state.style };
+  for (const key of ['font', 'align']) {
+    if (!root.dataset[key] || presetTouched[key]) continue;
+    if (saved.style && saved.style[key]) out[key] = saved.style[key]; else delete out[key];
+  }
+  return out;
+}
+if (boot.locale !== 'en' && !saved.custom) Object.assign(state.custom, { cols: 2, rows: 7, w: 99.1, h: 38.1, top: 15.15, left: 4.65, gapX: 2.5, gapY: 0 });
+
+// ---------- sheet ----------
+
+function currentSpec() {
+  if (state.productId === 'custom') return customSpec(state.custom);
+  return catalog.find((l) => l.id === state.productId) || catalog[0];
+}
+
+function describe(spec) {
+  const unit = spec.unit === 'in' ? '″' : ' mm';
+  const n = (v) => String(Math.round(v * 1000) / 1000);
+  return t('specLine', { w: n(spec.w) + unit, h: n(spec.h) + unit, count: spec.cols * spec.rows, cols: spec.cols, rows: spec.rows, paper: spec.paper === 'letter' ? 'US Letter' : 'A4' });
+}
+
+function fillProductSelect() {
+  const sel = $('product');
+  const groups = [['us', t('groupUs')], ['a4', t('groupA4')], ['kr', t('groupKr')]];
+  const order = boot.locale === 'ko' ? ['kr', 'a4', 'us'] : ['us', 'a4', 'kr'];
+  sel.textContent = '';
+  for (const region of order) {
+    const items = catalog.filter((l) => l.region === region);
+    if (!items.length) continue;
+    const og = document.createElement('optgroup');
+    og.label = groups.find((g) => g[0] === region)[1];
+    for (const l of items) {
+      const o = document.createElement('option');
+      o.value = l.id;
+      const also = l.aliases.length ? ` / ${l.aliases.slice(0, 3).join(' / ')}` : '';
+      const unit = l.unit === 'in' ? '″' : ' mm';
+      o.textContent = `${(T.brandNames && T.brandNames[l.brand]) || l.brand} ${l.code}${also} — ${Math.round(l.w * 1000) / 1000} × ${Math.round(l.h * 1000) / 1000}${unit}, ${l.cols * l.rows}${t('perSheetShort')}`;
+      og.append(o);
+    }
+    sel.append(og);
+  }
+  const o = document.createElement('option');
+  o.value = 'custom';
+  o.textContent = t('customOption');
+  sel.append(o);
+  sel.value = state.productId;
+  if (sel.value !== state.productId) { state.productId = catalog[0].id; sel.value = state.productId; }
+}
+
+function syncCustomFields() {
+  $('custom-fields').hidden = state.productId !== 'custom';
+  for (const key of ['paper', 'unit', 'cols', 'rows', 'w', 'h', 'top', 'left', 'gapX', 'gapY']) $('c-' + key).value = state.custom[key];
+}
+
+function readCustomFields() {
+  for (const key of ['cols', 'rows', 'w', 'h', 'top', 'left', 'gapX', 'gapY']) {
+    const v = parseFloat($('c-' + key).value.replace(',', '.'));
+    state.custom[key] = Number.isFinite(v) ? (key === 'cols' || key === 'rows' ? Math.max(1, Math.round(v)) : Math.max(0, v)) : 0;
+  }
+  state.custom.paper = $('c-paper').value;
+  state.custom.unit = $('c-unit').value;
+}
+
+// ---------- data ----------
+
+function setMode(mode) {
+  state.mode = mode;
+  for (const b of document.querySelectorAll('[data-mode-tab]')) {
+    const on = b.dataset.modeTab === mode;
+    b.setAttribute('aria-selected', on);
+    b.tabIndex = on ? 0 : -1;
+  }
+  for (const p of document.querySelectorAll('[data-mode-panel]')) p.hidden = p.dataset.modePanel !== mode;
+  $('layout-list').hidden = mode !== 'list';
+  refreshData();
+}
+
+function setRows(rows, kind) {
+  state.rawRows = rows;
+  state.kind = kind;
+  if (!state.headerTouched) state.hasHeader = kind === 'table' && guessHeader(rows);
+  $('header').checked = state.hasHeader;
+  $('header-row').hidden = kind !== 'table';
+}
+
+function refreshData() {
+  let status = '';
+  if (state.mode === 'list') {
+    const raw = state.rawRows || [];
+    const hasHeader = state.kind === 'table' && state.hasHeader;
+    const headers = state.kind === 'table' ? columnNames(raw, hasHeader, t('columnWord')) : [t('textWord')];
+    const rows = (hasHeader ? raw.slice(1) : raw).map((r) => r.slice());
+    const fixed = restoreZipZeros(headers, rows);
+    const changed = headers.join('\u0001') !== state.headers.join('\u0001');
+    state.headers = headers;
+    state.rows = rows;
+    if (changed || !state.templateTouched) {
+      if (changed) state.templateTouched = false;
+      $('template').value = autoTemplate(headers);
+    }
+    renderChips();
+    if (rows.length) {
+      status = t(state.kind === 'table' ? 'statusTable' : 'statusLines', { rows: rows.length, cols: headers.length });
+      if (fixed) status += ' ' + t('statusZip', { n: fixed });
+    }
+    const template = $('template').value;
+    const boldFirst = state.style.boldFirst;
+    state.items = rows.map((r) => fillTemplate(template, headers, r).map((text, i) => ({ text, bold: boldFirst && i === 0 })));
+  } else if (state.mode === 'same') {
+    const lines = $('same-text').value.split('\n').map((l) => l.trim()).filter(Boolean).map((text, i) => ({ text, bold: state.style.boldFirst && i === 0 }));
+    const sheetCount = Math.min(Math.max(parseInt($('same-sheets').value, 10) || 1, 1), 200);
+    const per = perSheet(toPoints(currentSpec()));
+    const skip = paginate(0, per, parseInt($('start').value, 10) || 1).skip;
+    state.items = lines.length ? Array.from({ length: sheetCount * per - skip }, () => lines) : [];
+  } else {
+    const rows = sequenceRows({ from: $('seq-from').value, to: $('seq-to').value, prefix: $('seq-prefix').value, suffix: $('seq-suffix').value, digits: parseInt($('seq-digits').value, 10) || 0 });
+    state.items = rows.map((r) => [{ text: r[0], bold: state.style.boldFirst }]);
+  }
+  const copies = Math.min(Math.max(parseInt($('copies').value, 10) || 1, 1), 100);
+  if (copies > 1 && state.mode !== 'same') state.items = state.items.flatMap((it) => Array(copies).fill(it));
+  state.items = state.items.filter((it) => it.length);
+  $('data-status').textContent = status;
+  update();
+}
+
+function renderChips() {
+  const box = $('chips');
+  box.textContent = '';
+  for (const h of state.headers) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = h;
+    b.title = t('chipTitle', { name: h });
+    b.addEventListener('click', () => {
+      const ta = $('template');
+      const at = ta.selectionStart ?? ta.value.length;
+      ta.setRangeText(`{${h}}`, at, ta.selectionEnd ?? at, 'end');
+      ta.focus();
+      state.templateTouched = true;
+      refreshData();
+    });
+    box.append(b);
+  }
+}
+
+async function loadFile(file) {
+  const name = file.name.toLowerCase();
+  try {
+    if (name.endsWith('.xlsx') || name.endsWith('.xlsm')) {
+      const rows = await readXlsx(await file.arrayBuffer());
+      $('data').value = rows.map((r) => r.map((c) => (/[\t\n"]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join('\t')).join('\n');
+    } else if (name.endsWith('.xls')) {
+      toast(t('errorXls'));
+      return;
+    } else {
+      $('data').value = decodeText(await file.arrayBuffer(), boot.legacyEncoding);
+    }
+    state.headerTouched = false;
+    onDataInput();
+    toast(t('fileLoaded', { name: file.name }));
+  } catch {
+    toast(t('errorFile'));
+  }
+}
+
+function onDataInput() {
+  const parsed = parseTable($('data').value);
+  setRows(parsed.rows, parsed.kind);
+  refreshData();
+}
+
+// ---------- preview ----------
+
+function sheetState() {
+  const spec = currentSpec();
+  const sheet = toPoints(spec);
+  const problems = checkSpec(sheet);
+  const per = perSheet(sheet);
+  const { skip, pages } = paginate(state.items.length, per, parseInt($('start').value, 10) || 1);
+  return { spec, sheet, problems, per, skip, pages };
+}
+
+function slotsOf(page, s) {
+  return slotsForPage(page, state.items.length, s.per, s.skip).map((i) => (i < 0 ? null : state.items[i]));
+}
+
+function nudgeOf() {
+  const n = state.nudge[state.productId] || { x: 0, y: 0 };
+  const mm = 72 / 25.4;
+  return { nudgeX: (n.x || 0) * mm, nudgeY: (n.y || 0) * mm };
+}
+
+let raf = 0;
+function update() {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(draw);
+}
+
+function draw() {
+  const s = sheetState();
+  $('spec-line').textContent = s.problems.length ? t('specProblem') : describe(s.spec);
+  $('spec-line').classList.toggle('bad', s.problems.length > 0);
+  if (!state.sizeTouched) { state.style.maxSize = defaultMaxSize(s.sheet.h); $('max-size').value = state.style.maxSize; }
+  $('start').max = s.per;
+  state.page = Math.min(state.page, s.pages - 1);
+
+  const canvas = $('preview');
+  const wrap = canvas.parentElement;
+  const cssW = Math.min(wrap.clientWidth || 560, 640);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const scale = (cssW * dpr) / s.sheet.pageW;
+  canvas.width = Math.round(s.sheet.pageW * scale);
+  canvas.height = Math.round(s.sheet.pageH * scale);
+  canvas.style.aspectRatio = `${s.sheet.pageW} / ${s.sheet.pageH}`;
+  let overflow = 0;
+  if (!s.problems.length) {
+    overflow = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), state.style, { scale, guide: true, outlines: $('outlines').checked, ...nudgeOf() });
+  }
+  const sheets = state.items.length ? s.pages : 0;
+  $('summary').textContent = state.items.length ? t('summary', { labels: state.items.length, sheets, per: s.per }) : t('summaryEmpty');
+  $('pager').hidden = s.pages < 2;
+  $('page-label').textContent = t('pageOf', { page: state.page + 1, pages: s.pages });
+  $('prev').disabled = state.page === 0;
+  $('next').disabled = state.page >= s.pages - 1;
+  $('overflow').hidden = !overflow;
+  $('overflow').textContent = overflow ? t('overflow', { n: overflow }) : '';
+  const ready = state.items.length > 0 && !s.problems.length;
+  $('print').disabled = !ready && !$('outlines').checked;
+  $('pdf').disabled = $('print').disabled;
+  persist();
+}
+
+// ---------- output ----------
+
+function renderPage(page, s) {
+  const scale = PRINT_DPI / 72;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(s.sheet.pageW * scale);
+  canvas.height = Math.round(s.sheet.pageH * scale);
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  drawSheet(ctx, s.sheet, slotsOf(page, s), state.style, { scale, outlines: $('outlines').checked, ...nudgeOf() });
+  return { canvas, ctx };
+}
+
+const blobOf = (canvas) => new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+
+async function busy(button, work) {
+  const label = button.textContent;
+  button.disabled = true;
+  $('print').disabled = true;
+  $('pdf').disabled = true;
+  try {
+    await work((done, total) => { button.textContent = t('working', { done, total }); });
+  } catch (e) {
+    console.error(e);
+    toast(t('errorOutput'));
+  } finally {
+    button.textContent = label;
+    update();
+  }
+}
+
+async function printSheets() {
+  const s = sheetState();
+  await busy($('print'), async (progress) => {
+    const holder = $('print-root');
+    holder.textContent = '';
+    const urls = [];
+    for (let p = 0; p < s.pages; p++) {
+      progress(p + 1, s.pages);
+      const { canvas } = renderPage(p, s);
+      const url = URL.createObjectURL(await blobOf(canvas));
+      urls.push(url);
+      const div = document.createElement('div');
+      div.className = 'sheet';
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      div.append(img);
+      holder.append(div);
+    }
+    const paper = s.spec.paper === 'letter' ? { size: '8.5in 11in', w: '8.5in', h: '11in' } : { size: '210mm 297mm', w: '210mm', h: '297mm' };
+    $('print-style').textContent = `@page{size:${paper.size};margin:0}@media print{#print-root .sheet{width:${paper.w};height:${paper.h}}}`;
+    const cleanup = () => { urls.forEach((u) => URL.revokeObjectURL(u)); holder.textContent = ''; window.removeEventListener('afterprint', cleanup); };
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+  });
+}
+
+async function downloadPdf() {
+  const s = sheetState();
+  await busy($('pdf'), async (progress) => {
+    const pdf = new PdfWriter();
+    for (let p = 0; p < s.pages; p++) {
+      progress(p + 1, s.pages);
+      const { canvas, ctx } = renderPage(p, s);
+      await pdf.addPage({ widthPt: s.sheet.pageW, heightPt: s.sheet.pageH, pxW: canvas.width, pxH: canvas.height, gray: grayPixels(ctx) });
+      await new Promise((r) => setTimeout(r));
+    }
+    const url = URL.createObjectURL(new Blob([pdf.finish()], { type: 'application/pdf' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `labels-${state.productId}.pdf`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast(t('pdfReady'));
+  });
+}
+
+let toastTimer = 0;
+function toast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 5000);
+}
+
+// ---------- wiring ----------
+
+function init() {
+  fillProductSelect();
+  syncCustomFields();
+  $('font').value = state.style.font;
+  $('max-size').value = state.style.maxSize;
+  $('bold-first').checked = state.style.boldFirst;
+  for (const b of document.querySelectorAll('[data-align]')) b.setAttribute('aria-pressed', b.dataset.align === state.style.align);
+  const n = state.nudge[state.productId] || { x: 0, y: 0 };
+  $('nudge-x').value = n.x || 0;
+  $('nudge-y').value = n.y || 0;
+
+  $('product').addEventListener('change', (e) => {
+    state.productId = e.target.value;
+    const nn = state.nudge[state.productId] || { x: 0, y: 0 };
+    $('nudge-x').value = nn.x || 0;
+    $('nudge-y').value = nn.y || 0;
+    syncCustomFields();
+    refreshData();
+  });
+  $('custom-fields').addEventListener('input', () => { readCustomFields(); refreshData(); });
+
+  for (const b of document.querySelectorAll('[data-mode-tab]')) b.addEventListener('click', () => setMode(b.dataset.modeTab));
+  $('data').addEventListener('input', onDataInput);
+  $('header').addEventListener('change', (e) => { state.hasHeader = e.target.checked; state.headerTouched = true; refreshData(); });
+  $('sample').addEventListener('click', () => { $('data').value = boot.sample; state.headerTouched = false; onDataInput(); });
+  $('clear').addEventListener('click', () => { $('data').value = ''; state.headerTouched = false; onDataInput(); $('data').focus(); });
+  $('file').addEventListener('change', (e) => { if (e.target.files[0]) loadFile(e.target.files[0]); e.target.value = ''; });
+  const drop = $('data');
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+  drop.addEventListener('drop', (e) => {
+    drop.classList.remove('drag');
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) { e.preventDefault(); loadFile(f); }
+  });
+
+  $('template').addEventListener('input', () => { state.templateTouched = true; refreshData(); });
+  $('reset-template').addEventListener('click', () => { state.templateTouched = false; refreshData(); });
+  for (const id of ['same-text', 'same-sheets', 'seq-from', 'seq-to', 'seq-prefix', 'seq-suffix', 'seq-digits', 'copies', 'start']) $(id).addEventListener('input', refreshData);
+
+  $('font').addEventListener('change', (e) => { state.style.font = e.target.value; presetTouched.font = true; update(); });
+  $('max-size').addEventListener('input', (e) => {
+    const v = parseFloat(e.target.value);
+    if (Number.isFinite(v)) { state.style.maxSize = Math.min(Math.max(v, 4), 96); state.sizeTouched = true; update(); }
+  });
+  $('auto-size').addEventListener('click', () => { state.sizeTouched = false; update(); });
+  $('bold-first').addEventListener('change', (e) => { state.style.boldFirst = e.target.checked; refreshData(); });
+  for (const b of document.querySelectorAll('[data-align]')) {
+    b.addEventListener('click', () => {
+      state.style.align = b.dataset.align;
+      presetTouched.align = true;
+      for (const o of document.querySelectorAll('[data-align]')) o.setAttribute('aria-pressed', o === b);
+      update();
+    });
+  }
+  $('outlines').addEventListener('change', update);
+  for (const axis of ['x', 'y']) {
+    $('nudge-' + axis).addEventListener('input', (e) => {
+      const v = parseFloat(e.target.value.replace(',', '.'));
+      const cur = state.nudge[state.productId] || { x: 0, y: 0 };
+      cur[axis] = Number.isFinite(v) ? Math.min(Math.max(v, -20), 20) : 0;
+      state.nudge[state.productId] = cur;
+      update();
+    });
+  }
+  $('prev').addEventListener('click', () => { state.page = Math.max(0, state.page - 1); update(); });
+  $('next').addEventListener('click', () => { state.page += 1; update(); });
+  $('print').addEventListener('click', printSheets);
+  $('pdf').addEventListener('click', downloadPdf);
+  window.addEventListener('resize', update);
+  // Ctrl+V anywhere on the page (outside a text box) drops the copied cells straight into the list
+  document.addEventListener('paste', (e) => {
+    const el = document.activeElement;
+    if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+    const text = e.clipboardData && e.clipboardData.getData('text/plain');
+    if (!text || !text.trim()) return;
+    e.preventDefault();
+    $('data').value = text;
+    state.headerTouched = false;
+    setMode('list');
+    onDataInput();
+    toast(t('pasted'));
+  });
+
+  setMode(state.mode);
+  if (new URLSearchParams(location.search).has('sample')) $('data').value = boot.sample; // ?sample opens with the example list
+  onDataInput();
+  root.dataset.ready = 'true';
+}
+
+init();
