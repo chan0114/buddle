@@ -1,11 +1,12 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=e8978597';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows } from './data.js?v=e8978597';
-import { defaultMaxSize } from './text.js?v=e8978597';
-import { readXlsx, decodeText } from './xlsx.js?v=e8978597';
-import { drawSheet, grayPixels } from './render.js?v=e8978597';
-import { PdfWriter } from './pdf.js?v=e8978597';
-import { resolveSheet, parseLink, buildLink } from './link.js?v=e8978597';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=66258a42';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn } from './data.js?v=66258a42';
+import { CODE_TYPES } from './barcode.js?v=66258a42';
+import { defaultMaxSize } from './text.js?v=66258a42';
+import { readXlsx, decodeText } from './xlsx.js?v=66258a42';
+import { drawSheet, grayPixels } from './render.js?v=66258a42';
+import { PdfWriter } from './pdf.js?v=66258a42';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=66258a42';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -43,6 +44,8 @@ const state = {
   nudge: saved.nudge || {},
   page: 0,
   items: [],
+  // a barcode or QR code on each label: off unless the page or a link asks for one, and never carried to other pages
+  code: { type: CODE_TYPES.includes(root.dataset.code) ? root.dataset.code : '', col: '', place: '', show: true },
 };
 
 // A page's own font or alignment (wedding labels, badges) must not follow the visitor to other pages,
@@ -157,6 +160,10 @@ function applyLink() {
   if (p.align === 'left' || p.align === 'center') { state.style.align = p.align; transient.add('align'); later.used = true; }
   if (has('size') && Number.isFinite(parseFloat(p.size))) { state.style.maxSize = Math.min(Math.max(parseFloat(p.size), 4), 96); state.sizeTouched = true; transient.add('maxSize'); }
   if (p.outlines === '1') $('outlines').checked = true;
+  if (CODE_TYPES.includes(p.code)) { state.code.type = p.code; later.used = true; }
+  if (has('codefrom')) state.code.col = p.codefrom;
+  if (p.codeplace === 'left' || p.codeplace === 'top') state.code.place = p.codeplace;
+  if (has('codetext')) $('code-text').value = p.codetext;
   return later;
 }
 
@@ -168,6 +175,7 @@ function setupLink() {
   if (state.style.font !== 'sans') settings.font = state.style.font;
   if (state.style.align !== 'left') settings.align = state.style.align;
   if (state.sizeTouched) settings.size = state.style.maxSize;
+  if (state.code.type) Object.assign(settings, { code: state.code.type, codefrom: state.mode === 'list' ? state.code.col : '', codeplace: state.code.place });
   return buildLink(boot.toolUrl, settings);
 }
 
@@ -207,6 +215,30 @@ function setRows(rows, kind) {
   $('header-row').hidden = kind !== 'table';
 }
 
+const codePlace = () => state.code.place || (state.code.type === 'qr' ? 'left' : 'top');
+// the value under a barcode already says what the text line would say
+const codeSaysIt = () => state.code.type && state.code.type !== 'qr' && state.code.show;
+const withCode = (lines, value) => { if (state.code.type) lines.code = { type: state.code.type, value, place: codePlace(), show: state.code.show }; return lines; };
+
+function syncCode() {
+  const type = state.code.type;
+  $('code-type').value = type;
+  $('code-options').hidden = !type;
+  if (!type) return;
+  $('code-col-wrap').hidden = state.mode !== 'list';
+  $('code-text-wrap').hidden = state.mode !== 'same';
+  $('code-show-row').hidden = type === 'qr';
+  $('code-show').checked = state.code.show;
+  $('code-place').value = codePlace();
+  $('code-hint').textContent = t('codeHint_' + type);
+  const sel = $('code-col');
+  if ([...sel.options].map((o) => o.value).join('\u0001') !== state.headers.join('\u0001')) {
+    sel.textContent = '';
+    for (const h of state.headers) { const o = document.createElement('option'); o.value = h; o.textContent = h; sel.append(o); }
+  }
+  sel.value = state.code.col;
+}
+
 function refreshData() {
   let status = '';
   if (state.mode === 'list') {
@@ -215,12 +247,21 @@ function refreshData() {
     const headers = state.kind === 'table' ? columnNames(raw, hasHeader, t('columnWord')) : [t('textWord')];
     const rows = (hasHeader ? raw.slice(1) : raw).map((r) => r.slice());
     const fixed = restoreZipZeros(headers, rows);
-    const changed = headers.join('\u0001') !== state.headers.join('\u0001');
+    // the column that becomes the code is left out of the text, unless it is the only column
+    let ci = -1;
+    if (state.code.type) {
+      ci = headers.indexOf(state.code.col);
+      if (ci < 0) ci = codeColumn(headers, state.code.type);
+      state.code.col = headers[ci] ?? '';
+    }
+    const key = headers.join('\u0001') + '\u0002' + ci;
+    const changed = key !== state.headersKey;
+    state.headersKey = key;
     state.headers = headers;
     state.rows = rows;
     if (changed || !state.templateTouched) {
       if (changed) state.templateTouched = false;
-      $('template').value = autoTemplate(headers);
+      $('template').value = autoTemplate(ci >= 0 && headers.length > 1 ? headers.filter((_, i) => i !== ci) : headers);
     }
     renderChips();
     if (rows.length) {
@@ -229,21 +270,24 @@ function refreshData() {
     }
     const template = $('template').value;
     const boldFirst = state.style.boldFirst;
-    state.items = rows.map((r) => fillTemplate(template, headers, r).map((text, i) => ({ text, bold: boldFirst && i === 0 })));
+    const textToo = !(headers.length === 1 && codeSaysIt());
+    state.items = rows.map((r) => withCode(textToo ? fillTemplate(template, headers, r).map((text, i) => ({ text, bold: boldFirst && i === 0 })) : [], ci >= 0 ? (r[ci] ?? '') : ''));
   } else if (state.mode === 'same') {
     const lines = $('same-text').value.split('\n').map((l) => l.trim()).filter(Boolean).map((text, i) => ({ text, bold: state.style.boldFirst && i === 0 }));
     const sheetCount = Math.min(Math.max(parseInt($('same-sheets').value, 10) || 1, 1), 200);
     const per = perSheet(toPoints(currentSpec()));
     const skip = paginate(0, per, parseInt($('start').value, 10) || 1).skip;
-    state.items = lines.length ? Array.from({ length: sheetCount * per - skip }, () => lines) : [];
+    withCode(lines, $('code-text').value.trim());
+    state.items = lines.length || (lines.code && lines.code.value) ? Array.from({ length: sheetCount * per - skip }, () => lines) : [];
   } else {
     const rows = sequenceRows({ from: $('seq-from').value, to: $('seq-to').value, prefix: $('seq-prefix').value, suffix: $('seq-suffix').value, digits: parseInt($('seq-digits').value, 10) || 0 });
-    state.items = rows.map((r) => [{ text: r[0], bold: state.style.boldFirst }]);
+    state.items = rows.map((r) => withCode(codeSaysIt() ? [] : [{ text: r[0], bold: state.style.boldFirst }], r[0]));
   }
   const copies = Math.min(Math.max(parseInt($('copies').value, 10) || 1, 1), 100);
   if (copies > 1 && state.mode !== 'same') state.items = state.items.flatMap((it) => Array(copies).fill(it));
-  state.items = state.items.filter((it) => it.length);
+  state.items = state.items.filter((it) => it.length || (it.code && String(it.code.value).trim()));
   $('data-status').textContent = status;
+  syncCode();
   update();
 }
 
@@ -337,10 +381,15 @@ function draw() {
   canvas.width = Math.round(s.sheet.pageW * scale);
   canvas.height = Math.round(s.sheet.pageH * scale);
   canvas.style.aspectRatio = `${s.sheet.pageW} / ${s.sheet.pageH}`;
-  let overflow = 0;
+  let drawn = { overflow: 0, badCodes: 0, smallCodes: 0 };
   if (!s.problems.length) {
-    overflow = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), state.style, { scale, guide: true, outlines: $('outlines').checked, ...nudgeOf() });
+    drawn = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), state.style, { scale, guide: true, outlines: $('outlines').checked, ...nudgeOf() });
   }
+  const notes = [
+    drawn.overflow ? t('overflow', { n: drawn.overflow }) : '',
+    drawn.badCodes ? `${t('codeBad', { n: drawn.badCodes })} ${t('codeHint_' + state.code.type)}` : '',
+    drawn.smallCodes ? t('codeSmall', { n: drawn.smallCodes }) : '',
+  ].filter(Boolean);
   const sheets = state.items.length ? s.pages : 0;
   const waiting = !state.items.length && state.mode === 'list'; // nothing to show yet: the preview itself says so and offers the example
   $('summary').textContent = state.items.length ? t('summary', { labels: state.items.length, sheets, per: s.per }) : waiting ? '' : t('summaryEmpty');
@@ -350,8 +399,8 @@ function draw() {
   $('page-label').textContent = t('pageOf', { page: state.page + 1, pages: s.pages });
   $('prev').disabled = state.page === 0;
   $('next').disabled = state.page >= s.pages - 1;
-  $('overflow').hidden = !overflow;
-  $('overflow').textContent = overflow ? t('overflow', { n: overflow }) : '';
+  $('overflow').hidden = !notes.length;
+  $('overflow').textContent = notes.join(' ');
   const ready = state.items.length > 0 && !s.problems.length;
   $('print').disabled = !ready && !$('outlines').checked;
   $('pdf').disabled = $('print').disabled;
@@ -504,6 +553,11 @@ function init() {
     });
   }
   $('outlines').addEventListener('change', update);
+  $('code-type').addEventListener('change', (e) => { state.code.type = e.target.value; refreshData(); });
+  $('code-col').addEventListener('change', (e) => { state.code.col = e.target.value; refreshData(); });
+  $('code-place').addEventListener('change', (e) => { state.code.place = e.target.value; refreshData(); });
+  $('code-show').addEventListener('change', (e) => { state.code.show = e.target.checked; refreshData(); });
+  $('code-text').addEventListener('input', refreshData);
   for (const axis of ['x', 'y']) {
     $('nudge-' + axis).addEventListener('input', (e) => {
       const v = parseFloat(e.target.value.replace(',', '.'));

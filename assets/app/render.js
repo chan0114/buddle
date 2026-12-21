@@ -1,7 +1,8 @@
 // Draws one sheet of labels on a canvas. The same drawing is used for the on-screen preview,
 // for printing and for the PDF, so what you see is what gets printed.
-import { labelRect, perSheet } from './layout.js?v=e8978597';
-import { fitText } from './text.js?v=e8978597';
+import { labelRect, perSheet } from './layout.js?v=66258a42';
+import { fitText } from './text.js?v=66258a42';
+import { encode } from './barcode.js?v=66258a42';
 
 export const FONTS = {
   sans: 'Arial, "Helvetica Neue", Helvetica, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans", sans-serif',
@@ -20,10 +21,12 @@ function outline(ctx, r, round) {
 /**
  * @param ctx      2D canvas context
  * @param sheet    sheet description in points (see layout.js)
- * @param slots    for each slot on the sheet, the lines to print ([{text, bold}]) or null for an empty label
+ * @param slots    for each slot on the sheet, the lines to print ([{text, bold}]) or null for an empty label;
+ *                 the list of lines may carry `code`: { type, value, place, show } for a barcode or QR code
  * @param style    { font, maxSize, align, pad }
  * @param opts     { scale: pixels per point, outlines, nudgeX, nudgeY (points), guide: draw faint outlines for the preview only }
- * @returns number of labels whose text had to be cut off
+ * @returns { overflow: labels whose text had to be cut off, badCodes: values that cannot be made into the code,
+ *            smallCodes: codes too small to scan reliably }
  */
 export function drawSheet(ctx, sheet, slots, style, opts) {
   const { scale, outlines = false, guide = false, nudgeX = 0, nudgeY = 0 } = opts;
@@ -38,6 +41,8 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
   const measure = (text, size, bold) => { ctx.font = fontOf(size, bold); return ctx.measureText(text).width; };
   const lineHeight = 1.22;
   let overflow = 0;
+  let badCodes = 0;
+  let smallCodes = 0;
 
   for (let i = 0; i < perSheet(sheet); i++) {
     const r = labelRect(sheet, i);
@@ -50,7 +55,8 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
       ctx.setLineDash([]);
     }
     const lines = slots[i];
-    if (!lines || !lines.length) continue;
+    const code = lines && lines.code && String(lines.code.value ?? '').trim() ? lines.code : null;
+    if (!lines || (!lines.length && !code)) continue;
 
     const pad = Math.min(style.pad, r.w / 4, r.h / 4);
     const inset = sheet.round ? Math.min(r.w, r.h) * 0.146 : 0; // keeps text inside the circle
@@ -60,30 +66,150 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
     const ri = Math.max(base, SAFE - (sheet.pageW - r.x - r.w));
     const ti = Math.max(base, SAFE - r.y);
     const bi = Math.max(base, SAFE - (sheet.pageH - r.y - r.h));
-    const boxW = r.w - li - ri;
-    const boxH = r.h - ti - bi;
-    const fit = fitText({ lines, boxW, boxH, maxSize: style.maxSize, minSize: 4, lineHeight, measure });
-    if (fit.overflow) overflow++;
+    let box = { x: r.x + li, y: r.y + ti, w: r.w - li - ri, h: r.h - ti - bi };
 
     ctx.save();
     outline(ctx, r, sheet.round);
     ctx.clip();
     ctx.fillStyle = '#000';
-    ctx.textBaseline = 'alphabetic';
-    ctx.textAlign = style.align === 'center' ? 'center' : 'left';
-    const step = fit.size * lineHeight;
-    const blockH = fit.lines.length * step;
-    const x = style.align === 'center' ? r.x + li + boxW / 2 : r.x + li;
-    let y = r.y + ti + Math.max(0, (boxH - blockH) / 2) + fit.size * 0.92;
-    for (const l of fit.lines) {
-      ctx.font = fontOf(fit.size, l.bold);
-      ctx.fillText(l.text, x, y);
-      y += step;
+    if (code) {
+      const sym = symbolOf(code);
+      if (!sym) {
+        badCodes++;
+        if (guide) { // the preview marks a label whose value cannot be turned into this kind of code
+          ctx.strokeStyle = '#d93025';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 2]);
+          ctx.strokeRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
+          ctx.setLineDash([]);
+        }
+      } else {
+        const p = placeCode(sym, box, lines.length > 0, { place: code.place, show: code.show, align: style.align });
+        drawCode(ctx, sym, p, family);
+        if (p.small) smallCodes++;
+        box = p.text;
+      }
+    }
+    if (lines.length && box.w > 1 && box.h > 1) {
+      const fit = fitText({ lines, boxW: box.w, boxH: box.h, maxSize: style.maxSize, minSize: 4, lineHeight, measure });
+      if (fit.overflow) overflow++;
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = style.align === 'center' ? 'center' : 'left';
+      const step = fit.size * lineHeight;
+      const blockH = fit.lines.length * step;
+      const x = style.align === 'center' ? box.x + box.w / 2 : box.x;
+      let y = box.y + Math.max(0, (box.h - blockH) / 2) + fit.size * 0.92;
+      for (const l of fit.lines) {
+        ctx.font = fontOf(fit.size, l.bold);
+        ctx.fillText(l.text, x, y);
+        y += step;
+      }
     }
     ctx.restore();
   }
   ctx.restore();
-  return overflow;
+  return { overflow, badCodes, smallCodes };
+}
+
+// ---------- barcodes and QR codes on a label ----------
+
+const symbols = new Map(); // working a code out once is enough: the same value is drawn again on every redraw
+function symbolOf(code) {
+  const key = `${code.type}\u0001${code.value}`;
+  if (!symbols.has(key)) {
+    if (symbols.size > 5000) symbols.clear();
+    symbols.set(key, encode(code.type, code.value));
+  }
+  return symbols.get(key);
+}
+
+const PRINT_DOTS = 300 / 72; // printed dots per point
+
+/**
+ * Where a code goes inside `box` (points), and the room that is left for the text.
+ * A QR code keeps two clear modules around it and a barcode its quiet zones, inside the size returned here.
+ * @param sym      from encode()
+ * @param hasText  whether text is printed on the label as well
+ * @param opts     { place: 'left' | 'top', show: print the value under a barcode, align: 'left' | 'center' }
+ * @returns { x, y, w, h, module (points), barH, label (size of the value under the bars), text: box for the text, small }
+ */
+export function placeCode(sym, box, hasText, opts = {}) {
+  const place = opts.place === 'top' ? 'top' : 'left';
+  let w; let h; let module; let barH = 0; let label = 0;
+  if (sym.kind === 'qr') {
+    const side = Math.max(0, place === 'top' ? Math.min(box.w, hasText ? box.h * 0.6 : box.h) : Math.min(box.h, hasText ? box.w * 0.45 : box.w));
+    w = side; h = side; module = side / (sym.size + 4);
+  } else {
+    const total = sym.bits.length + 2 * sym.quiet;
+    const room = place === 'left' && hasText ? box.w * 0.58 : box.w;
+    module = Math.min(room / total, 1.2); // no wider than 0.42 mm a module: larger adds nothing
+    w = module * total;
+    label = opts.show === false ? 0 : Math.min(Math.max(module * 9, 5), 8.5);
+    const tall = place === 'top' && hasText ? box.h * 0.58 : box.h;
+    barH = Math.max(Math.min(tall - label * 1.25, Math.max(w * 0.4, 24)), 2);
+    h = barH + label * 1.25;
+  }
+  // with the two clear modules inside a QR code, the text stays four modules away, as the standard asks
+  const gap = hasText ? Math.max(3, Math.min(w, h) * 0.06, sym.kind === 'qr' ? module * 2 : 0) : 0;
+  let x; let y; let text;
+  if (place === 'top') {
+    x = opts.align === 'center' || !hasText ? box.x + (box.w - w) / 2 : box.x;
+    y = hasText ? box.y : box.y + (box.h - h) / 2;
+    text = { x: box.x, y: box.y + h + gap, w: box.w, h: Math.max(0, box.h - h - gap) };
+  } else {
+    x = hasText ? box.x : box.x + (box.w - w) / 2;
+    y = box.y + (box.h - h) / 2;
+    text = { x: box.x + w + gap, y: box.y, w: Math.max(0, box.w - w - gap), h: box.h };
+  }
+  // thinner than three printed dots (a quarter of a millimetre) is where scanners start to fail
+  return { x, y, w, h, module, barH, label, text, small: Math.floor(module * PRINT_DOTS + 1e-6) < 3 };
+}
+
+/** Draws the code with every module a whole number of pixels wide, so bars print with sharp, even edges. */
+function drawCode(ctx, sym, p, family) {
+  const t = ctx.getTransform();
+  const k = t.a;
+  let mod = p.module * k;
+  if (mod >= 3) mod = Math.floor(mod); // on paper; the coarser preview keeps the true size instead
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#000';
+  if (sym.kind === 'qr') {
+    const side = mod * (sym.size + 4);
+    const x0 = Math.round(p.x * k + t.e + (p.w * k - side) / 2 + 2 * mod);
+    const y0 = Math.round(p.y * k + t.f + (p.h * k - side) / 2 + 2 * mod);
+    const edge = (o, i) => Math.round(o + i * mod);
+    for (let y = 0; y < sym.size; y++) {
+      for (let x = 0; x < sym.size; x++) {
+        if (!sym.modules[y][x]) continue;
+        let end = x;
+        while (end + 1 < sym.size && sym.modules[y][end + 1]) end++;
+        ctx.fillRect(edge(x0, x), edge(y0, y), edge(x0, end + 1) - edge(x0, x), edge(y0, y + 1) - edge(y0, y));
+        x = end;
+      }
+    }
+  } else {
+    const total = sym.bits.length + 2 * sym.quiet;
+    const x0 = Math.round(p.x * k + t.e + (p.w * k - mod * total) / 2 + sym.quiet * mod);
+    const top = Math.round(p.y * k + t.f);
+    const bottom = Math.round((p.y + p.barH) * k + t.f);
+    const edge = (i) => Math.round(x0 + i * mod);
+    for (let i = 0; i < sym.bits.length; i++) {
+      if (!sym.bits[i]) continue;
+      let end = i;
+      while (end + 1 < sym.bits.length && sym.bits[end + 1]) end++;
+      ctx.fillRect(edge(i), top, edge(end + 1) - edge(i), bottom - top);
+      i = end;
+    }
+  }
+  ctx.restore();
+  if (sym.kind === 'bars' && p.label) {
+    ctx.fillStyle = '#000';
+    ctx.font = `400 ${p.label}px ${family}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(sym.text, p.x + p.w / 2, p.y + p.barH + p.label, p.w);
+  }
 }
 
 /** One byte per pixel (0 black, 255 white) from a canvas that holds black text on white. */

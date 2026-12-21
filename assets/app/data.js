@@ -187,3 +187,13 @@ export function sequenceRows({ from = 1, to = 30, prefix = '', suffix = '', digi
   for (let k = 0; k < count; k++) rows.push([prefix + String(a + k * step).padStart(digits || 0, '0') + suffix]);
   return rows;
 }
+
+/** The column most likely to hold the value for a barcode or QR code: its index in `headers`. */
+export function codeColumn(headers, type) {
+  const find = (re) => headers.findIndex((h) => re.test(String(h)));
+  const link = find(/url|link|링크|주소창|홈페이지|웹|qr/i);
+  const number = find(/barcode|바코드|ean|upc|gtin|isbn|sku|품번|상품\s*코드|상품\s*번호|관리\s*번호|자산\s*번호|코드|code|번호|no\.?$|id$/i);
+  const first = type === 'qr' ? [link, number] : [number, link];
+  for (const i of first) if (i >= 0) return i;
+  return type === 'qr' ? Math.max(headers.length - 1, 0) : 0;
+}

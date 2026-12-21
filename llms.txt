@@ -26,6 +26,7 @@ A link can open the tool already set up, so the person only has to check the pre
 - Pass a list as CSV with a header row: https://yomokit.com/labels/#sheet=5160&data=Name%2CAddress%2CCity%2CState%2CZip%0AAda%20Lovelace%2C12%20Analytical%20Way%2CSpringfield%2CIL%2C62704%0AGrace%20Hopper%2C%221%20Navy%20Yard%20Rd%2C%20Apt%204%22%2CArlington%2CVA%2C22202
 - One text on every label: https://yomokit.com/labels/#sheet=5167&text=Ada%20Lovelace%0A12%20Analytical%20Way%0ASpringfield%2C%20IL%2062704
 - Numbered labels: https://yomokit.com/labels/#sheet=5167&from=1&to=80&prefix=ASSET-&digits=4
+- Barcodes and QR codes: `code` (`qr`, `code128`, `ean13` or `upca`) prints a code on every label; `codefrom` names the column that holds its value.
 - Other settings: template, header, sheets, suffix, start, copies, font, align, size, outlines. Full description: https://yomokit.com/labels/open-with-a-link/
 - Keep links that carry a list to about 100 rows. For longer lists give the sheet link and let the person paste the cells or open their file.
 - Advise printing at 100% scale ("Actual size") and testing on plain paper first.
@@ -45,6 +46,8 @@ A link can open the tool already set up, so the person only has to check the pre
 - [Print labels from Excel, without mail merge](https://yomokit.com/labels/from-excel/): Copy the rows in Excel, paste them here and print. No Word document, no merge fields, no “Next Record”.
 - [Print labels from Google Sheets, without an add-on](https://yomokit.com/labels/from-google-sheets/): Copy the rows from your sheet, paste them here and print. Nothing to install, and no access to your Google account.
 - [Make a sheet of return address labels](https://yomokit.com/labels/return-address-labels/): Type your address once and every label on the sheet gets it. Choose the sheet, type, print.
+- [Print barcode labels from a list](https://yomokit.com/labels/barcode-labels/): Paste a list with SKUs or asset numbers and each label gets its own barcode, with the product name and price beside it if you want them.
+- [Print QR code labels from a list](https://yomokit.com/labels/qr-code-labels/): Paste a list of links and every label gets its own QR code. You can also fill a whole sheet with the same code.
 - [Print name badges from a list of names](https://yomokit.com/labels/name-badges/): Paste the attendee list and print badge labels, eight to a sheet. Names are sized as large as fits.
 - [Print numbered labels in sequence](https://yomokit.com/labels/numbered-labels/): Set the first and last number, add a prefix if you need one, and print a run of labels.
 - [Print wedding address labels from your guest list](https://yomokit.com/labels/wedding-address-labels/): Paste the guest list you already keep in a spreadsheet and print the envelope labels in one go.
