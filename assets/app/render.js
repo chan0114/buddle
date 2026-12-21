@@ -1,8 +1,8 @@
 // Draws one sheet of labels on a canvas. The same drawing is used for the on-screen preview,
 // for printing and for the PDF, so what you see is what gets printed.
-import { labelRect, perSheet } from './layout.js?v=66258a42';
-import { fitText } from './text.js?v=66258a42';
-import { encode } from './barcode.js?v=66258a42';
+import { labelRect, perSheet } from './layout.js?v=cd930131';
+import { fitText } from './text.js?v=cd930131';
+import { encode } from './barcode.js?v=cd930131';
 
 export const FONTS = {
   sans: 'Arial, "Helvetica Neue", Helvetica, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans", sans-serif',
@@ -114,7 +114,7 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
 // ---------- barcodes and QR codes on a label ----------
 
 const symbols = new Map(); // working a code out once is enough: the same value is drawn again on every redraw
-function symbolOf(code) {
+export function symbolOf(code) {
   const key = `${code.type}\u0001${code.value}`;
   if (!symbols.has(key)) {
     if (symbols.size > 5000) symbols.clear();
@@ -144,7 +144,7 @@ export function placeCode(sym, box, hasText, opts = {}) {
     const room = place === 'left' && hasText ? box.w * 0.58 : box.w;
     module = Math.min(room / total, 1.2); // no wider than 0.42 mm a module: larger adds nothing
     w = module * total;
-    label = opts.show === false ? 0 : Math.min(Math.max(module * 9, 5), 8.5);
+    label = opts.show === false ? 0 : Math.min(Math.min(Math.max(module * 11, 7.5), 10), Math.max(5, box.h * 0.2));
     const tall = place === 'top' && hasText ? box.h * 0.58 : box.h;
     barH = Math.max(Math.min(tall - label * 1.25, Math.max(w * 0.4, 24)), 2);
     h = barH + label * 1.25;

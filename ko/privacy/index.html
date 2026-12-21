@@ -18,13 +18,14 @@
 <meta property="og:image" content="https://yomokit.com/assets/og-ko.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/styles.css?v=7929f419">
+<link rel="stylesheet" href="../../assets/styles.css?v=6dc36b37">
 <script>try{var t=localStorage.getItem('yomokit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 
 
 </head>
 <body>
 
+<div class="lang-hint" id="lang-hint" data-for="en" hidden><div class="wrap"><span lang="en">This page is also available in English.</span><a href="../../privacy/" lang="en" hreflang="en">View in English</a><button type="button" aria-label="Close">×</button></div></div>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="../../ko/"><img src="../../assets/logo.svg" alt="" width="26" height="26">Yomokit</a>
 <nav aria-label="Main">
@@ -40,7 +41,7 @@
 <p>최종 수정일 2026-12-21.</p>
 <h2>라벨 인쇄 도구</h2>
 <p>붙여 넣거나 연 목록과 파일은 브라우저 안에서만 처리됩니다. 업로드되지 않으며, 이를 받을 서버도 없습니다. PDF는 사용자의 기기에서 만들어집니다.</p>
-<p>설정(선택한 라벨 용지, 글꼴, 글자 크기, 위치 조정값)은 다음에 다시 쓸 수 있도록 브라우저의 로컬 저장소에 저장됩니다. 목록은 저장하지 않습니다. 봉투 인쇄 도구에서는 “이 브라우저에 기억하기”를 켜 둔 동안 보내는 사람 주소도 같은 방식으로 저장되며, 끄면 지워집니다. 브라우저의 사이트 데이터를 지우면 설정도 지워집니다.</p>
+<p>설정(선택한 라벨 용지, 글꼴, 글자 크기, 위치 조정값)은 다음에 다시 쓸 수 있도록 브라우저의 로컬 저장소에 저장됩니다. 목록은 저장하지 않습니다. 목록을 넣은 채 언어를 바꾸면 목록이 브라우저 안에서 다음 페이지로 넘어가고, 그 페이지가 열리는 즉시 지워집니다. 봉투 인쇄 도구에서는 “이 브라우저에 기억하기”를 켜 둔 동안 보내는 사람 주소도 같은 방식으로 저장되며, 끄면 지워집니다. 브라우저의 사이트 데이터를 지우면 설정도 지워집니다.</p>
 <h2>수집하는 정보</h2>
 <p>회원 가입이 없고 개인정보를 수집하지 않습니다. 이 사이트는 GitHub Pages에 올라가 있으며, 다른 웹 호스팅과 마찬가지로 페이지를 요청할 때 IP 주소 같은 기술 정보가 GitHub에 전달됩니다. 자세한 내용은 GitHub의 개인정보 처리방침을 참고하세요.</p>
 
@@ -53,6 +54,7 @@
 <p>1인 개발자 Yomokit이 만듭니다. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a></p>
 </div></footer>
 <script>(function(){var b=document.getElementById('theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('yomokit-theme',n)}catch(e){}})})();</script>
+<script>(function(){var h=document.getElementById('lang-hint');if(!h)return;var K='yomokit-lang-hint',off=function(){try{localStorage.setItem(K,'1')}catch(e){}};try{if(localStorage.getItem(K))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0},want=h.dataset.for==='ko'?ko(l[0]):!l.some(ko);var a=document.querySelector('.lang a');if(a)a.addEventListener('click',off);if(!want)return;h.hidden=false;h.querySelector('a').addEventListener('click',off);h.querySelector('button').addEventListener('click',function(){off();h.hidden=true})})()</script>
 
 </body>
 </html>

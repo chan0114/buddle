@@ -18,19 +18,20 @@
 <meta property="og:image" content="https://yomokit.com/assets/og-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=7929f419">
+<link rel="stylesheet" href="../assets/styles.css?v=6dc36b37">
 <script>try{var t=localStorage.getItem('yomokit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 
 
 </head>
 <body>
 
+<div class="lang-hint" id="lang-hint" data-for="ko" hidden><div class="wrap"><span lang="ko">이 페이지는 한국어로도 볼 수 있습니다.</span><a href="../ko/privacy/" lang="ko" hreflang="ko">한국어로 보기</a><button type="button" aria-label="닫기">×</button></div></div>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="../"><img src="../assets/logo.svg" alt="" width="26" height="26">Yomokit</a>
 <nav aria-label="Main">
 <a href="../labels/">Label printer</a>
 <a href="../envelopes/">Envelopes</a>
-<a href="../labels/fix-alignment/">Fix alignment</a>
+<a href="../labels/fix-alignment/">Fix misaligned prints</a>
 <a href="../about/">About</a>
 </nav>
 <span class="head-tools"><button type="button" class="theme" id="theme" aria-label="Switch between light and dark" title="Switch between light and dark"><svg class="icon moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><span class="lang"><a href="../ko/privacy/" lang="ko" hreflang="ko">한국어</a></span></span>
@@ -40,7 +41,7 @@
 <p>Last updated 2026-12-21.</p>
 <h2>The label tool</h2>
 <p>The lists and files you paste or open are processed inside your browser. They are not uploaded, and we have no server that could receive them. The PDF is created on your device.</p>
-<p>Your settings (the chosen label sheet, font, text size and alignment adjustment) are saved in your browser’s local storage so they are there next time. Your list is not saved. In the envelope printer, your return address is saved the same way while “Remember it in this browser” is ticked; untick it and the address is removed. Clearing your browser’s site data removes the settings.</p>
+<p>Your settings (the chosen label sheet, font, text size and alignment adjustment) are saved in your browser’s local storage so they are there next time. Your list is not saved. If you switch language while a list is on the page, it is handed to the next page inside your browser and removed again as soon as that page opens. In the envelope printer, your return address is saved the same way while “Remember it in this browser” is ticked; untick it and the address is removed. Clearing your browser’s site data removes the settings.</p>
 <h2>What we collect</h2>
 <p>We do not ask for an account and we do not collect personal information. This site is hosted on GitHub Pages; like any web host, GitHub receives technical data such as your IP address when your browser requests a page. See GitHub’s privacy statement for details.</p>
 
@@ -53,6 +54,7 @@
 <p>Made by Yomokit, an independent developer. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a></p>
 </div></footer>
 <script>(function(){var b=document.getElementById('theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('yomokit-theme',n)}catch(e){}})})();</script>
+<script>(function(){var h=document.getElementById('lang-hint');if(!h)return;var K='yomokit-lang-hint',off=function(){try{localStorage.setItem(K,'1')}catch(e){}};try{if(localStorage.getItem(K))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0},want=h.dataset.for==='ko'?ko(l[0]):!l.some(ko);var a=document.querySelector('.lang a');if(a)a.addEventListener('click',off);if(!want)return;h.hidden=false;h.querySelector('a').addEventListener('click',off);h.querySelector('button').addEventListener('click',function(){off();h.hidden=true})})()</script>
 
 </body>
 </html>

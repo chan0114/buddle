@@ -1,12 +1,14 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=66258a42';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn } from './data.js?v=66258a42';
-import { CODE_TYPES } from './barcode.js?v=66258a42';
-import { defaultMaxSize } from './text.js?v=66258a42';
-import { readXlsx, decodeText } from './xlsx.js?v=66258a42';
-import { drawSheet, grayPixels } from './render.js?v=66258a42';
-import { PdfWriter } from './pdf.js?v=66258a42';
-import { resolveSheet, parseLink, buildLink } from './link.js?v=66258a42';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=cd930131';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn } from './data.js?v=cd930131';
+import { CODE_TYPES } from './barcode.js?v=cd930131';
+import { letterHere } from './region.js?v=cd930131';
+import { defaultMaxSize } from './text.js?v=cd930131';
+import { readXlsx, decodeText } from './xlsx.js?v=cd930131';
+import { drawSheet, grayPixels, symbolOf } from './render.js?v=cd930131';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=cd930131';
+import { PdfWriter } from './pdf.js?v=cd930131';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=cd930131';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -26,12 +28,16 @@ const persist = () => {
   } catch { /* storage unavailable: settings simply do not carry over */ }
 };
 
+// the English pages name US Letter sheets; a visitor outside North America starts with the A4 sheet of the same kind
+const a4Twin = boot.a4Twins && !letterHere() ? boot.a4Twins[root.dataset.product] : '';
+const firstProduct = a4Twin && catalog.some((l) => l.id === a4Twin) ? a4Twin : root.dataset.product;
+
 const state = {
-  productId: root.dataset.lock ? root.dataset.product : (() => {
+  productId: root.dataset.lock ? firstProduct : (() => {
     const id = (saved.products || {})[boot.locale]; // each language remembers its own sheet
-    return id && (id === 'custom' || catalog.some((l) => l.id === id)) ? id : root.dataset.product;
+    return id && (id === 'custom' || catalog.some((l) => l.id === id)) ? id : firstProduct;
   })(),
-  custom: saved.custom || { paper: boot.locale === 'en' ? 'letter' : 'a4', unit: boot.locale === 'en' ? 'in' : 'mm', cols: 3, rows: 10, w: 2.625, h: 1, top: 0.5, left: 0.1875, gapX: 0.125, gapY: 0 },
+  custom: saved.custom || { paper: boot.locale === 'en' && !a4Twin ? 'letter' : 'a4', unit: boot.locale === 'en' ? 'in' : 'mm', cols: 3, rows: 10, w: 2.625, h: 1, top: 0.5, left: 0.1875, gapX: 0.125, gapY: 0 },
   mode: root.dataset.mode || 'list',
   hasHeader: false,
   headerTouched: false,
@@ -79,7 +85,7 @@ const flat = (v) => String(v).toLowerCase().replace(/[\s"″-]+/g, '').replace(/
 const round3 = (v) => Math.round(v * 1000) / 1000;
 function matchesSearch(l, q) {
   if (!q) return true;
-  const hay = [l.brand, (T.brandNames && T.brandNames[l.brand]) || '', l.code, ...l.aliases, `${round3(l.w)}x${round3(l.h)}`, `${l.cols * l.rows}${t('perSheetShort')}`, l.id].map(flat).join(' ');
+  const hay = [l.brand, (T.brandNames && T.brandNames[l.brand]) || '', (T.brandAliases && T.brandAliases[l.brand]) || '', l.code, ...l.aliases, `${round3(l.w)}x${round3(l.h)}`, `${l.cols * l.rows}${t('perSheetShort')}`, l.id].map(flat).join(' ');
   return hay.includes(q) || flat(`${l.brand}${l.code}`).includes(q);
 }
 
@@ -286,6 +292,9 @@ function refreshData() {
   const copies = Math.min(Math.max(parseInt($('copies').value, 10) || 1, 1), 100);
   if (copies > 1 && state.mode !== 'same') state.items = state.items.flatMap((it) => Array(copies).fill(it));
   state.items = state.items.filter((it) => it.length || (it.code && String(it.code.value).trim()));
+  const coded = state.items.filter((it) => it.code && String(it.code.value).trim());
+  state.codeBad = coded.filter((it) => !symbolOf(it.code)).length;
+  state.codeAllBad = coded.length > 0 && state.codeBad === coded.length; // nothing worth printing
   $('data-status').textContent = status;
   syncCode();
   update();
@@ -387,7 +396,7 @@ function draw() {
   }
   const notes = [
     drawn.overflow ? t('overflow', { n: drawn.overflow }) : '',
-    drawn.badCodes ? `${t('codeBad', { n: drawn.badCodes })} ${t('codeHint_' + state.code.type)}` : '',
+    state.codeAllBad ? `${t('codeAllBad')} ${t('codeHint_' + state.code.type)}` : state.codeBad ? `${t('codeBad', { n: state.codeBad })} ${t('codeHint_' + state.code.type)}` : '',
     drawn.smallCodes ? t('codeSmall', { n: drawn.smallCodes }) : '',
   ].filter(Boolean);
   const sheets = state.items.length ? s.pages : 0;
@@ -401,7 +410,7 @@ function draw() {
   $('next').disabled = state.page >= s.pages - 1;
   $('overflow').hidden = !notes.length;
   $('overflow').textContent = notes.join(' ');
-  const ready = state.items.length > 0 && !s.problems.length;
+  const ready = state.items.length > 0 && !s.problems.length && !state.codeAllBad;
   $('print').disabled = !ready && !$('outlines').checked;
   $('pdf').disabled = $('print').disabled;
   persist();
@@ -553,6 +562,12 @@ function init() {
     });
   }
   $('outlines').addEventListener('change', update);
+  for (const [id, lo, hi] of [['same-sheets', 1, 200], ['copies', 1, 100]]) {
+    $(id).addEventListener('change', (e) => {
+      const v = Math.min(Math.max(parseInt(e.target.value, 10) || lo, lo), hi);
+      if (String(v) !== e.target.value) { e.target.value = v; refreshData(); }
+    });
+  }
   $('code-type').addEventListener('change', (e) => { state.code.type = e.target.value; refreshData(); });
   $('code-col').addEventListener('change', (e) => { state.code.col = e.target.value; refreshData(); });
   $('code-place').addEventListener('change', (e) => { state.code.place = e.target.value; refreshData(); });
@@ -595,7 +610,7 @@ function init() {
   document.addEventListener('keydown', (e) => {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 'p') return;
     e.preventDefault();
-    if ($('print').disabled) toast(t('summaryEmpty')); else printSheets();
+    if ($('print').disabled) toast(t(state.codeAllBad ? 'codeAllBad' : 'summaryEmpty')); else printSheets();
   });
 
   $('copy-link').addEventListener('click', async () => {
@@ -617,6 +632,21 @@ function init() {
 
   setMode(state.mode);
   if (new URLSearchParams(location.search).has('sample')) $('data').value = boot.sample; // ?sample opens with the example list
+  const carried = link.used ? null : takeCarried('labels');
+  if (carried) {
+    const text = (v) => (typeof v === 'string' ? v : '');
+    $('data').value = text(carried.data);
+    $('same-text').value = text(carried.same);
+    $('code-text').value = text(carried.codeText);
+    for (const [id, v] of Object.entries(carried.seq || {})) if (/^seq-(from|to|digits|prefix|suffix)$/.test(id)) $(id).value = text(v);
+    if (carried.code && CODE_TYPES.includes(carried.code.type)) Object.assign(state.code, { type: carried.code.type, col: text(carried.code.col), place: carried.code.place === 'top' || carried.code.place === 'left' ? carried.code.place : '', show: carried.code.show !== false });
+    if (['list', 'same', 'seq'].includes(carried.mode)) setMode(carried.mode);
+  }
+  carryOnLanguageSwitch('labels', () => {
+    const kept = { mode: state.mode, data: $('data').value, same: $('same-text').value, codeText: $('code-text').value, code: state.code.type ? state.code : null,
+      seq: Object.fromEntries(['seq-from', 'seq-to', 'seq-digits', 'seq-prefix', 'seq-suffix'].map((id) => [id, $(id).value])) };
+    return kept.data.trim() || kept.same.trim() || kept.codeText.trim() || kept.mode === 'seq' ? kept : null;
+  });
   onDataInput();
   if (link.template != null) { $('template').value = link.template; state.templateTouched = true; refreshData(); }
   if (link.used || link.warn) {

@@ -1,11 +1,13 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=66258a42';
-import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=66258a42';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=66258a42';
-import { readXlsx, decodeText } from './xlsx.js?v=66258a42';
-import { grayPixels } from './render.js?v=66258a42';
-import { PdfWriter } from './pdf.js?v=66258a42';
-import { parseLink, buildLink } from './link.js?v=66258a42';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=cd930131';
+import { letterHere } from './region.js?v=cd930131';
+import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=cd930131';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=cd930131';
+import { readXlsx, decodeText } from './xlsx.js?v=cd930131';
+import { grayPixels } from './render.js?v=cd930131';
+import { PdfWriter } from './pdf.js?v=cd930131';
+import { parseLink, buildLink } from './link.js?v=cd930131';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=cd930131';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -24,10 +26,13 @@ const savedReturn = (saved.ret || {})[boot.locale] || (saved.returnText ? { text
 const transient = new Set(['font', 'align'].filter((key) => root.dataset[key])); // set by the page or a link, not by the visitor
 const touched = { font: false, align: false, maxSize: false };
 
+// the English pages start with US sizes; outside North America they start with DL and A4 paper instead
+const metricHere = !!boot.place.a4Size && !letterHere();
+
 const state = {
   sizeId: root.dataset.lock ? root.dataset.size : (() => {
     const id = (saved.sizes || {})[boot.locale];
-    return id && (id === 'custom' || catalog.some((e) => e.id === id)) ? id : root.dataset.size;
+    return id && (id === 'custom' || catalog.some((e) => e.id === id)) ? id : (metricHere && catalog.some((e) => e.id === boot.place.a4Size) ? boot.place.a4Size : root.dataset.size);
   })(),
   custom: saved.custom || (boot.locale === 'en' ? { unit: 'in', w: 9.5, h: 4.125 } : { unit: 'mm', w: 220, h: 105 }),
   orient: ['landscape', 'right', 'left'].includes(saved.orient) ? saved.orient : 'landscape',
@@ -37,7 +42,7 @@ const state = {
   foldTouched: false,
   paperGiven: false, // the paper came from a link
   paperTouched: false,
-  paper: PAPERS[saved.paper] ? saved.paper : boot.place.paper,
+  paper: PAPERS[saved.paper] ? saved.paper : (metricHere ? 'a4' : boot.place.paper),
   mode: root.dataset.mode === 'list' ? 'list' : 'one',
   // each address is typed either into separate boxes (name, address, postal code) or as free text
   free: { one: false, return: !!savedReturn.free },
@@ -374,7 +379,11 @@ function draw() {
     const others = Object.values(PAPERS).filter((p) => foldSheet(s.env, p).fits).map((p) => p.name);
     $('fold-note-text').textContent = t('envFoldTooBig', { paper: paperName(), max: largestFold(s.tooBig) }) + (others.length ? ' ' + t('envFoldOtherPaper', { papers: others.join(', ') }) : '');
     $('fold-switch').textContent = t('envFoldSwitch', { name: boot.locale === 'ko' || !to.nameEn ? to.name : to.nameEn });
+    $('fold-empty-text').textContent = t('envFoldTooBigShort', { paper: paperName() });
+    $('fold-empty-switch').textContent = $('fold-switch').textContent;
   }
+  $('fold-empty').hidden = !s.tooBig;
+  $('preview').style.opacity = s.tooBig ? '0.2' : '';
   $('print-tip').textContent = state.fold ? t('envFoldPrintTip', { paper: paperName() }) : t('envPrintTip');
   $('preview-hint').textContent = t(s.sheet ? 'envFoldPreviewHint' : 'envPreviewHint');
   if (!state.sizeTouched) { state.style.maxSize = defaultAddressSize(s.env.H); s.style.maxSize = state.style.maxSize; $('max-size').value = state.style.maxSize; }
@@ -417,8 +426,11 @@ function draw() {
   $('page-label').textContent = t('envPageOf', { page: state.page + 1, pages: count });
   $('prev').disabled = state.page === 0;
   $('next').disabled = state.page >= count - 1;
-  $('overflow').hidden = !overflow;
-  $('overflow').textContent = overflow ? t('envOverflow') : '';
+  // a postal code that does not look right is pointed out beside the preview too, where it is seen before printing
+  const zipNote = state.mode === 'one' && !$('one-hint').hidden ? $('one-hint').textContent.trim() : '';
+  const notes = [overflow ? t('envOverflow') : '', zipNote ? t('envZipCheck', { hint: zipNote }) : ''].filter(Boolean);
+  $('overflow').hidden = !notes.length;
+  $('overflow').textContent = notes.join(' ');
   const ready = count > 0 && !s.problems.length && !s.tooBig;
   $('print').disabled = !ready;
   $('pdf').disabled = !ready;
@@ -669,6 +681,20 @@ function init() {
 
   setMode(state.mode);
   if (new URLSearchParams(location.search).has('sample')) { $('data').value = boot.sample; setMode('list'); }
+  $('fold-empty-switch').addEventListener('click', () => $('fold-switch').click());
+  // what was typed comes along when the language is switched
+  const carried = link.used ? null : takeCarried('envelopes');
+  if (carried) {
+    const text = (v) => (typeof v === 'string' ? v : '');
+    $('data').value = text(carried.data);
+    if (carried.compose === boot.fields.compose && !carried.free && carried.fields) { writeFields('one', carried.fields); setFree('one', false); }
+    else if (text(carried.text).trim()) { $('one').value = text(carried.text); setFree('one', true); } // the other country writes addresses in other boxes: keep the lines as they are
+    if (['one', 'list'].includes(carried.mode)) setMode(carried.mode);
+  }
+  carryOnLanguageSwitch('envelopes', () => {
+    const kept = { mode: state.mode, data: $('data').value, compose: boot.fields.compose, free: state.free.one, fields: readFields('one'), text: blockText('one') };
+    return kept.data.trim() || kept.text.trim() ? kept : null;
+  });
   onDataInput();
   if (link.template != null) { $('template').value = link.template; state.templateTouched = true; refreshData(); }
   if (link.used || link.warn) {

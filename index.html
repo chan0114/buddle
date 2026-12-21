@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://yomokit.com/assets/og-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/styles.css?v=7929f419">
+<link rel="stylesheet" href="assets/styles.css?v=6dc36b37">
 <script>try{var t=localStorage.getItem('yomokit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Yomokit","url":"https://yomokit.com/","description":"Yomokit makes small tools that do one job well and keep your data on your device: a free label printer and a set of Chrome extensions.","inLanguage":"en"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Yomokit","url":"https://yomokit.com/","logo":"https://yomokit.com/assets/logo.svg","email":"agent0114chan@gmail.com"}</script>
@@ -26,12 +26,13 @@
 </head>
 <body>
 
+<div class="lang-hint" id="lang-hint" data-for="ko" hidden><div class="wrap"><span lang="ko">이 페이지는 한국어로도 볼 수 있습니다.</span><a href="ko/" lang="ko" hreflang="ko">한국어로 보기</a><button type="button" aria-label="닫기">×</button></div></div>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="./"><img src="assets/logo.svg" alt="" width="26" height="26">Yomokit</a>
 <nav aria-label="Main">
 <a href="labels/">Label printer</a>
 <a href="envelopes/">Envelopes</a>
-<a href="labels/fix-alignment/">Fix alignment</a>
+<a href="labels/fix-alignment/">Fix misaligned prints</a>
 <a href="about/">About</a>
 </nav>
 <span class="head-tools"><button type="button" class="theme" id="theme" aria-label="Switch between light and dark" title="Switch between light and dark"><svg class="icon moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><span class="lang"><a href="ko/" lang="ko" hreflang="ko">한국어</a></span></span>
@@ -47,8 +48,6 @@
 <ol class="steps3"><li><strong>Pick your sheet or envelope</strong><span>Choose your label sheet number or envelope size from the list.</span></li><li><strong>Add your text</strong><span>Paste from a spreadsheet or type it in. The preview updates as you go.</span></li><li><strong>Print</strong><span>Print straight away or download a PDF. Keep the scale at 100%.</span></li></ol>
 <h2>Safe to use with real addresses</h2>
 <ul class="points"><li><span class="pic"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><strong>Stays on your device</strong><span>Your lists and addresses are never sent to a server. Everything is worked out in your browser.</span></li><li><span class="pic"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><strong>No account, no install</strong><span>Open the page and start. Your settings are remembered on this device.</span></li><li><span class="pic"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5zM12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5z"/></svg></span><strong>Free, with no limits</strong><span>No watermark and no cap on how many you print.</span></li></ul>
-<h2>Chrome extensions</h2>
-<ul class="cards"><li><div class="card"><strong>Yomokit Duplicate Tab Cleaner</strong><span>Finds and closes duplicate tabs.</span><a href="duplicate-tab-cleaner/privacy.html">Privacy policy</a></div></li><li><div class="card"><strong>Yomokit Mute Tab</strong><span>Mutes and unmutes tabs with one click or a shortcut.</span><a href="mute-tab/privacy.html">Privacy policy</a></div></li><li><div class="card"><strong>Yomokit Tab Saver</strong><span>Saves open tabs to a list and reopens them later.</span><a href="tab-saver/privacy.html">Privacy policy</a></div></li></ul>
 </div>
 </main>
 <footer class="site-foot"><div class="wrap">
@@ -57,6 +56,7 @@
 <p>Made by Yomokit, an independent developer. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a></p>
 </div></footer>
 <script>(function(){var b=document.getElementById('theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('yomokit-theme',n)}catch(e){}})})();</script>
+<script>(function(){var h=document.getElementById('lang-hint');if(!h)return;var K='yomokit-lang-hint',off=function(){try{localStorage.setItem(K,'1')}catch(e){}};try{if(localStorage.getItem(K))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0},want=h.dataset.for==='ko'?ko(l[0]):!l.some(ko);var a=document.querySelector('.lang a');if(a)a.addEventListener('click',off);if(!want)return;h.hidden=false;h.querySelector('a').addEventListener('click',off);h.querySelector('button').addEventListener('click',function(){off();h.hidden=true})})()</script>
 
 </body>
 </html>

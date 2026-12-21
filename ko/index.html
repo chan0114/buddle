@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://yomokit.com/assets/og-ko.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=7929f419">
+<link rel="stylesheet" href="../assets/styles.css?v=6dc36b37">
 <script>try{var t=localStorage.getItem('yomokit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Yomokit","url":"https://yomokit.com/ko/","description":"Yomokit은 한 가지 일을 제대로 하고 데이터를 기기 안에만 두는 작은 도구를 만듭니다. 무료 라벨 인쇄 도구와 크롬 확장 프로그램이 있습니다.","inLanguage":"ko"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Yomokit","url":"https://yomokit.com/","logo":"https://yomokit.com/assets/logo.svg","email":"agent0114chan@gmail.com"}</script>
@@ -26,6 +26,7 @@
 </head>
 <body>
 
+<div class="lang-hint" id="lang-hint" data-for="en" hidden><div class="wrap"><span lang="en">This page is also available in English.</span><a href="../" lang="en" hreflang="en">View in English</a><button type="button" aria-label="Close">×</button></div></div>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="../ko/"><img src="../assets/logo.svg" alt="" width="26" height="26">Yomokit</a>
 <nav aria-label="Main">
@@ -47,8 +48,6 @@
 <ol class="steps3"><li><strong>용지나 봉투 고르기</strong><span>쓰는 라벨 용지 번호나 봉투 규격을 목록에서 고릅니다.</span></li><li><strong>내용 넣기</strong><span>엑셀에서 복사해 붙여 넣거나 직접 입력합니다. 미리 보기에 바로 나타납니다.</span></li><li><strong>인쇄하기</strong><span>바로 인쇄하거나 PDF로 내려받습니다. 배율은 100%로 둡니다.</span></li></ol>
 <h2>실제 주소록을 넣어도 안전합니다</h2>
 <ul class="points"><li><span class="pic"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><strong>내 기기 안에서만 처리</strong><span>주소록과 목록은 서버로 보내지 않습니다. 모든 계산이 브라우저 안에서 끝납니다.</span></li><li><span class="pic"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><strong>가입도 설치도 없음</strong><span>페이지를 열면 바로 쓸 수 있고, 설정은 이 기기에 기억됩니다.</span></li><li><span class="pic"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5zM12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5z"/></svg></span><strong>무료, 매수 제한 없음</strong><span>워터마크도 없고 인쇄 장수 제한도 없습니다.</span></li></ul>
-<h2>크롬 확장 프로그램</h2>
-<ul class="cards"><li><div class="card"><strong>Yomokit 중복 탭 정리</strong><span>중복된 탭을 찾아 닫습니다.</span><a href="../duplicate-tab-cleaner/privacy.html">개인정보처리방침</a></div></li><li><div class="card"><strong>Yomokit 탭 음소거</strong><span>클릭 한 번이나 단축키로 탭 소리를 끕니다.</span><a href="../mute-tab/privacy.html">개인정보처리방침</a></div></li><li><div class="card"><strong>Yomokit 탭 저장</strong><span>열린 탭을 목록에 저장하고 나중에 다시 엽니다.</span><a href="../tab-saver/privacy.html">개인정보처리방침</a></div></li></ul>
 </div>
 </main>
 <footer class="site-foot"><div class="wrap">
@@ -57,6 +56,7 @@
 <p>1인 개발자 Yomokit이 만듭니다. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a></p>
 </div></footer>
 <script>(function(){var b=document.getElementById('theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('yomokit-theme',n)}catch(e){}})})();</script>
+<script>(function(){var h=document.getElementById('lang-hint');if(!h)return;var K='yomokit-lang-hint',off=function(){try{localStorage.setItem(K,'1')}catch(e){}};try{if(localStorage.getItem(K))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0},want=h.dataset.for==='ko'?ko(l[0]):!l.some(ko);var a=document.querySelector('.lang a');if(a)a.addEventListener('click',off);if(!want)return;h.hidden=false;h.querySelector('a').addEventListener('click',off);h.querySelector('button').addEventListener('click',function(){off();h.hidden=true})})()</script>
 
 </body>
 </html>

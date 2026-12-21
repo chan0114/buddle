@@ -48,6 +48,13 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 /* ---------- header and footer ---------- */
+.lang-hint { background: var(--brand-soft); color: var(--ink); font-size: 14px; }
+.lang-hint .wrap { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+.lang-hint a { font-weight: 600; margin-right: auto; }
+.lang-hint button { background: none; border: 0; color: inherit; font: inherit; font-size: 20px; line-height: 1; min-width: 44px; min-height: 44px; cursor: pointer; border-radius: 8px; }
+.lang-hint button:hover { background: var(--surface-2); }
+@media (max-width: 600px) { .lang-hint span { display: none; } }
+@media print { .lang-hint { display: none; } }
 .site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
 .site-head .wrap { display: flex; align-items: center; gap: 8px 18px; min-height: 60px; flex-wrap: wrap; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; min-height: var(--tap); }
