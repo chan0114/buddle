@@ -3,28 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open the Label Printer From a Link: for Apps and AI Assistants | Yomokit</title>
+<title>Open the Label Printer From a Link: for Apps and AI Assistants</title>
 <meta name="description" content="How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <link rel="canonical" href="https://yomokit.com/labels/open-with-a-link/">
 
-<meta property="og:title" content="Open the Label Printer From a Link: for Apps and AI Assistants | Yomokit">
+<meta property="og:title" content="Open the Label Printer From a Link: for Apps and AI Assistants">
 <meta property="og:description" content="How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yomokit.com/labels/open-with-a-link/">
 <meta property="og:site_name" content="Yomokit">
+<meta property="og:locale" content="en_US">
 <meta name="naver-site-verification" content="f47c9822e6a9a9c288bf80df5474aa2a76eb5db2">
 <meta property="og:image" content="https://yomokit.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open the Label Printer From a Link: for Apps and AI Assistants">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open the Label Printer From a Link: for Apps and AI Assistants">
+<meta name="twitter:description" content="How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.">
+<meta name="twitter:image" content="https://yomokit.com/assets/og-en.png">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/styles.css?v=6dc36b37">
+<link rel="stylesheet" href="../../assets/styles.css?v=0db059a9">
+
 <script>try{var t=localStorage.getItem('yomokit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://yomokit.com/labels/open-with-a-link/#page","url":"https://yomokit.com/labels/open-with-a-link/","name":"Open the Label Printer From a Link: for Apps and AI Assistants","description":"How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.","inLanguage":"en","dateModified":"2026-12-21","isPartOf":{"@type":"WebSite","@id":"https://yomokit.com/#website","name":"Yomokit","url":"https://yomokit.com/"},"publisher":{"@type":"Organization","@id":"https://yomokit.com/#org","name":"Yomokit","url":"https://yomokit.com/","logo":"https://yomokit.com/assets/logo.svg"},"primaryImageOfPage":"https://yomokit.com/assets/og-en.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a list passed in a link sent to your server?","acceptedAnswer":{"@type":"Answer","text":"No. The part of the address after # is never sent by the browser. The page reads it on the device and then clears it from the address bar."}},{"@type":"Question","name":"May I link to the tool from my own site or program?","acceptedAnswer":{"@type":"Answer","text":"Yes. No key or permission is needed."}},{"@type":"Question","name":"How long can the link be?","acceptedAnswer":{"@type":"Answer","text":"Browsers handle links far longer than a few hundred rows of addresses, but messaging apps often shorten or break long links. About 100 rows is a safe limit."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Label printer","item":"https://yomokit.com/labels/"},{"@type":"ListItem","position":2,"name":"Open the label printer with a link","item":"https://yomokit.com/labels/open-with-a-link/"}]}</script>
 
 </head>
 <body>
 
-<div class="lang-hint" id="lang-hint" data-for="ko" hidden><div class="wrap"><span lang="ko">이 페이지는 한국어로도 볼 수 있습니다.</span><a href="../../ko/labels/" lang="ko" hreflang="ko">한국어로 보기</a><button type="button" aria-label="닫기">×</button></div></div>
+<div class="lang-hint" id="lang-hint" data-for="ko" hidden><div class="wrap"><span lang="ko">이 페이지는 한국어로도 볼 수 있습니다.</span><a href="../../ko/labels/" lang="ko" hreflang="ko">한국어로 보기</a><button type="button" aria-label="닫기">×</button></div></div><script>(function(){var h=document.getElementById('lang-hint');try{if(localStorage.getItem('yomokit-lang-hint'))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0};if(h.dataset.for==='ko'?ko(l[0]):!l.some(ko))h.hidden=false})()</script>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="../../"><img src="../../assets/logo.svg" alt="" width="26" height="26">Yomokit</a>
 <nav aria-label="Main">
@@ -62,6 +72,8 @@
 <tr><th scope="row"><code>size</code></th><td>The largest text size in points. Text still shrinks to fit.</td><td><code>size=14</code></td></tr>
 <tr><th scope="row"><code>outlines</code></th><td><code>1</code> prints label outlines, for a test on plain paper.</td><td><code>outlines=1</code></td></tr>
 <tr><th scope="row"><code>code</code></th><td>Adds a barcode or QR code to every label: <code>qr</code>, <code>code128</code>, <code>ean13</code> or <code>upca</code>. <code>codefrom</code> names the column that holds the value, and <code>codeplace</code> is <code>left</code> or <code>top</code>.</td><td><code>code=qr&amp;codefrom=Link</code></td></tr>
+<tr><th scope="row"><code>big</code></th><td><code>1</code> prints the first line large and the other lines smaller, as on a name badge.</td><td><code>big=1</code></td></tr>
+<tr><th scope="row"><code>adjust</code></th><td><code>1</code> opens the alignment options, where the ruler test sheet is printed.</td><td><code>adjust=1</code></td></tr>
 </tbody></table></div>
 <h2>Encoding the values</h2>
 <p>Values must be percent-encoded: a line break is <code>%0A</code>, a comma <code>%2C</code>, a space <code>%20</code>. Use <code>encodeURIComponent()</code> in JavaScript, <code>urllib.parse.quote(value, safe="")</code> in Python, or <code>ENCODEURL()</code> in Excel and Google Sheets. Do not write a space as <code>+</code>.</p>
@@ -102,12 +114,12 @@
 </div>
 </main>
 <footer class="site-foot"><div class="wrap">
-<nav aria-label="Footer"><a href="../../">Home</a><a href="../../labels/">Label printer</a><a href="../../envelopes/">Envelopes</a><a href="../../labels/sizes/">Label sizes</a><a href="../../about/">About</a><a href="../../privacy/">Privacy</a></nav>
+<nav aria-label="Footer"><a href="../../">Home</a><a href="../../labels/">Label printer</a><a href="../../envelopes/">Envelopes</a><a href="../../labels/sizes/">Label sizes</a><a href="../../labels/open-with-a-link/">Open with a link</a><a href="../../about/">About</a><a href="../../privacy/">Privacy</a></nav>
 <p>Avery® and Formtec® are trademarks of their respective owners. Yomokit is not affiliated with, sponsored by or endorsed by them; product numbers are used only to say which sheets a layout fits.</p>
-<p>Made by Yomokit, an independent developer. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a></p>
+<p>Made by Yomokit, an independent developer. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a> · Page updated <time datetime="2026-12-21">2026-12-21</time></p>
 </div></footer>
 <script>(function(){var b=document.getElementById('theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('yomokit-theme',n)}catch(e){}})})();</script>
-<script>(function(){var h=document.getElementById('lang-hint');if(!h)return;var K='yomokit-lang-hint',off=function(){try{localStorage.setItem(K,'1')}catch(e){}};try{if(localStorage.getItem(K))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0},want=h.dataset.for==='ko'?ko(l[0]):!l.some(ko);var a=document.querySelector('.lang a');if(a)a.addEventListener('click',off);if(!want)return;h.hidden=false;h.querySelector('a').addEventListener('click',off);h.querySelector('button').addEventListener('click',function(){off();h.hidden=true})})()</script>
+<script>(function(){var h=document.getElementById('lang-hint');if(!h)return;var K='yomokit-lang-hint',off=function(){try{localStorage.setItem(K,'1')}catch(e){}};try{if(localStorage.getItem(K))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0},want=h.dataset.for==='ko'?ko(l[0]):!l.some(ko);var a=document.querySelector('.lang a');if(a)a.addEventListener('click',off);if(!want)return;h.querySelector('a').addEventListener('click',off);h.querySelector('button').addEventListener('click',function(){off();h.hidden=true})})()</script>
 
 </body>
 </html>

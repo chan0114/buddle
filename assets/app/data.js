@@ -69,6 +69,9 @@ const ROLES = [
   ['state', /^state$|^province$|^region$|^st$|^시도$|^도$/i],
   ['country', /country|국가|pa[ií]s/i],
   ['company', /company|organi[sz]ation|business|회사|상호|업체|empresa|会社/i],
+  // what a name badge carries under the name
+  ['org', /소속|부서|학교|학과|department|^dept\.?$|^team$|affiliation|school/i],
+  ['job', /직책|직위|직함|job[ _]?title|position|^role$/i],
   ['name', /name|recipient|이름|성명|수취인|받는|고객|nombre|氏名|名前|宛名/i],
 ];
 

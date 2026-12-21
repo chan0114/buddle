@@ -3,6 +3,7 @@ Allow: /
 
 # AI assistants and AI search engines are welcome to read, cite and link to this site.
 # A plain-text summary for them is at https://yomokit.com/llms.txt
+# and every question and answer on the site, as one text file, at https://yomokit.com/llms-full.txt
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User

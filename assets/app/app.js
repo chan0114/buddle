@@ -1,14 +1,15 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=cd930131';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn } from './data.js?v=cd930131';
-import { CODE_TYPES } from './barcode.js?v=cd930131';
-import { letterHere } from './region.js?v=cd930131';
-import { defaultMaxSize } from './text.js?v=cd930131';
-import { readXlsx, decodeText } from './xlsx.js?v=cd930131';
-import { drawSheet, grayPixels, symbolOf } from './render.js?v=cd930131';
-import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=cd930131';
-import { PdfWriter } from './pdf.js?v=cd930131';
-import { resolveSheet, parseLink, buildLink } from './link.js?v=cd930131';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect, fitCards } from './layout.js?v=678c6e2b';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn } from './data.js?v=678c6e2b';
+import { CODE_TYPES } from './barcode.js?v=678c6e2b';
+import { letterHere } from './region.js?v=678c6e2b';
+import { defaultMaxSize } from './text.js?v=678c6e2b';
+import { readXlsx, decodeText } from './xlsx.js?v=678c6e2b';
+import { drawSheet, grayPixels, symbolOf, FONTS } from './render.js?v=678c6e2b';
+import { drawCalibration } from './calibrate.js?v=678c6e2b';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=678c6e2b';
+import { PdfWriter } from './pdf.js?v=678c6e2b';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=678c6e2b';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -29,7 +30,8 @@ const persist = () => {
 };
 
 // the English pages name US Letter sheets; a visitor outside North America starts with the A4 sheet of the same kind
-const a4Twin = boot.a4Twins && !letterHere() ? boot.a4Twins[root.dataset.product] : '';
+// outside North America a general page starts on the A4 sheet of the same kind; the page of one sheet always opens that sheet
+const a4Twin = boot.a4Twins && !root.dataset.own && !letterHere() ? boot.a4Twins[root.dataset.product] : '';
 const firstProduct = a4Twin && catalog.some((l) => l.id === a4Twin) ? a4Twin : root.dataset.product;
 
 const state = {
@@ -45,7 +47,7 @@ const state = {
   headers: [],
   templateTouched: false,
   // a page made for one job (wedding labels, badges) may ask for its own font and alignment
-  style: { font: 'sans', maxSize: 11, align: 'left', pad: 6, boldFirst: true, ...(saved.style || {}), ...(root.dataset.font ? { font: root.dataset.font } : {}), ...(root.dataset.align ? { align: root.dataset.align } : {}) },
+  style: { font: 'sans', maxSize: 11, align: 'left', pad: 6, boldFirst: true, bigFirst: false, ...(saved.style || {}), ...(root.dataset.font ? { font: root.dataset.font } : {}), ...(root.dataset.align ? { align: root.dataset.align } : {}), ...(root.dataset.big ? { bigFirst: true } : {}) },
   sizeTouched: !!saved.sizeTouched,
   nudge: saved.nudge || {},
   page: 0,
@@ -56,8 +58,10 @@ const state = {
 
 // A page's own font or alignment (wedding labels, badges) must not follow the visitor to other pages,
 // unless they picked it themselves on that page.
-const presetTouched = { font: false, align: false, maxSize: false };
-const transient = new Set(['font', 'align'].filter((key) => root.dataset[key])); // a link can add to this
+const presetTouched = { font: false, align: false, maxSize: false, bigFirst: false };
+const transient = new Set([...['font', 'align'].filter((key) => root.dataset[key]), ...(root.dataset.big ? ['bigFirst'] : [])]); // a link can add to this
+const SMALL = 0.6; // lines under a large first line, as a share of its size
+const lineOf = (text, i) => ({ text, bold: state.style.boldFirst && i === 0, ...(state.style.bigFirst && i > 0 ? { scale: SMALL } : {}) });
 function styleToSave() {
   const out = { ...state.style };
   for (const key of transient) {
@@ -85,14 +89,14 @@ const flat = (v) => String(v).toLowerCase().replace(/[\s"″-]+/g, '').replace(/
 const round3 = (v) => Math.round(v * 1000) / 1000;
 function matchesSearch(l, q) {
   if (!q) return true;
-  const hay = [l.brand, (T.brandNames && T.brandNames[l.brand]) || '', (T.brandAliases && T.brandAliases[l.brand]) || '', l.code, ...l.aliases, `${round3(l.w)}x${round3(l.h)}`, `${l.cols * l.rows}${t('perSheetShort')}`, l.id].map(flat).join(' ');
+  const hay = [l.brand, (T.brandNames && T.brandNames[l.brand]) || '', (T.brandAliases && T.brandAliases[l.brand]) || '', ...(l.search || []), l.code, ...l.aliases, `${round3(l.w)}x${round3(l.h)}`, `${l.cols * l.rows}${t('perSheetShort')}`, l.id].map(flat).join(' ');
   return hay.includes(q) || flat(`${l.brand}${l.code}`).includes(q);
 }
 
 function fillProductSelect(query = '') {
   const sel = $('product');
-  const groups = [['us', t('groupUs')], ['a4', t('groupA4')], ['a4g', t('groupGeneric')], ['kr', t('groupKr')]];
-  const order = boot.locale === 'ko' ? ['kr', 'a4g', 'a4', 'us'] : ['us', 'a4', 'a4g', 'kr'];
+  const groups = [['us', t('groupUs')], ['a4', t('groupA4')], ['a4g', t('groupGeneric')], ['kr', t('groupKr')], ['cut', t('groupCut')]];
+  const order = boot.locale === 'ko' ? ['kr', 'cut', 'a4g', 'a4', 'us'] : ['us', 'a4', 'a4g', 'cut', 'kr'];
   const q = flat(query);
   const found = q ? catalog.filter((l) => matchesSearch(l, q)) : catalog;
   const shown = found.length ? found : catalog; // nothing matches: keep the full list rather than an empty one
@@ -166,6 +170,8 @@ function applyLink() {
   if (p.align === 'left' || p.align === 'center') { state.style.align = p.align; transient.add('align'); later.used = true; }
   if (has('size') && Number.isFinite(parseFloat(p.size))) { state.style.maxSize = Math.min(Math.max(parseFloat(p.size), 4), 96); state.sizeTouched = true; transient.add('maxSize'); }
   if (p.outlines === '1') $('outlines').checked = true;
+  if (p.big === '1') { state.style.bigFirst = true; transient.add('bigFirst'); later.used = true; }
+  if (p.adjust === '1') later.adjust = true; // open the alignment options, where the ruler test sheet is
   if (CODE_TYPES.includes(p.code)) { state.code.type = p.code; later.used = true; }
   if (has('codefrom')) state.code.col = p.codefrom;
   if (p.codeplace === 'left' || p.codeplace === 'top') state.code.place = p.codeplace;
@@ -181,6 +187,7 @@ function setupLink() {
   if (state.style.font !== 'sans') settings.font = state.style.font;
   if (state.style.align !== 'left') settings.align = state.style.align;
   if (state.sizeTouched) settings.size = state.style.maxSize;
+  if (state.style.bigFirst) settings.big = 1;
   if (state.code.type) Object.assign(settings, { code: state.code.type, codefrom: state.mode === 'list' ? state.code.col : '', codeplace: state.code.place });
   return buildLink(boot.toolUrl, settings);
 }
@@ -275,11 +282,10 @@ function refreshData() {
       if (fixed) status += ' ' + t('statusZip', { n: fixed });
     }
     const template = $('template').value;
-    const boldFirst = state.style.boldFirst;
     const textToo = !(headers.length === 1 && codeSaysIt());
-    state.items = rows.map((r) => withCode(textToo ? fillTemplate(template, headers, r).map((text, i) => ({ text, bold: boldFirst && i === 0 })) : [], ci >= 0 ? (r[ci] ?? '') : ''));
+    state.items = rows.map((r) => withCode(textToo ? fillTemplate(template, headers, r).map(lineOf) : [], ci >= 0 ? (r[ci] ?? '') : ''));
   } else if (state.mode === 'same') {
-    const lines = $('same-text').value.split('\n').map((l) => l.trim()).filter(Boolean).map((text, i) => ({ text, bold: state.style.boldFirst && i === 0 }));
+    const lines = $('same-text').value.split('\n').map((l) => l.trim()).filter(Boolean).map(lineOf);
     const sheetCount = Math.min(Math.max(parseInt($('same-sheets').value, 10) || 1, 1), 200);
     const per = perSheet(toPoints(currentSpec()));
     const skip = paginate(0, per, parseInt($('start').value, 10) || 1).skip;
@@ -378,7 +384,8 @@ function draw() {
   const s = sheetState();
   $('spec-line').textContent = s.problems.length ? t('specProblem') : describe(s.spec);
   $('spec-line').classList.toggle('bad', s.problems.length > 0);
-  if (!state.sizeTouched) { state.style.maxSize = defaultMaxSize(s.sheet.h); $('max-size').value = state.style.maxSize; }
+  // a badge is read from a distance: with a large first line the automatic size goes up to 48 pt
+  if (!state.sizeTouched) { state.style.maxSize = state.style.bigFirst ? Math.min(48, Math.round(defaultMaxSize(s.sheet.h) * 1.6)) : defaultMaxSize(s.sheet.h); $('max-size').value = state.style.maxSize; }
   $('start').max = s.per;
   state.page = Math.min(state.page, s.pages - 1);
 
@@ -392,7 +399,7 @@ function draw() {
   canvas.style.aspectRatio = `${s.sheet.pageW} / ${s.sheet.pageH}`;
   let drawn = { overflow: 0, badCodes: 0, smallCodes: 0 };
   if (!s.problems.length) {
-    drawn = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), state.style, { scale, guide: true, outlines: $('outlines').checked, ...nudgeOf() });
+    drawn = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), state.style, { scale, guide: true, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf() });
   }
   const notes = [
     drawn.overflow ? t('overflow', { n: drawn.overflow }) : '',
@@ -408,6 +415,8 @@ function draw() {
   $('page-label').textContent = t('pageOf', { page: state.page + 1, pages: s.pages });
   $('prev').disabled = state.page === 0;
   $('next').disabled = state.page >= s.pages - 1;
+  $('outlines-row').hidden = s.sheet.cut;
+  $('cut-note').hidden = !s.sheet.cut;
   $('overflow').hidden = !notes.length;
   $('overflow').textContent = notes.join(' ');
   const ready = state.items.length > 0 && !s.problems.length && !state.codeAllBad;
@@ -424,7 +433,7 @@ function renderPage(page, s) {
   canvas.width = Math.round(s.sheet.pageW * scale);
   canvas.height = Math.round(s.sheet.pageH * scale);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  drawSheet(ctx, s.sheet, slotsOf(page, s), state.style, { scale, outlines: $('outlines').checked, ...nudgeOf() });
+  drawSheet(ctx, s.sheet, slotsOf(page, s), state.style, { scale, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf() });
   return { canvas, ctx };
 }
 
@@ -442,35 +451,62 @@ async function busy(button, work) {
     toast(t('errorOutput'));
   } finally {
     button.textContent = label;
+    button.disabled = false; // update() then decides about Print and PDF
     update();
   }
 }
 
+/** Sends `count` pages to the printer; `render(page)` gives the canvas of each. */
+async function printPages(spec, count, render, progress) {
+  const holder = $('print-root');
+  holder.textContent = '';
+  const urls = [];
+  for (let p = 0; p < count; p++) {
+    progress(p + 1, count);
+    const url = URL.createObjectURL(await blobOf(render(p)));
+    urls.push(url);
+    const div = document.createElement('div');
+    div.className = 'sheet';
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    div.append(img);
+    holder.append(div);
+  }
+  const paper = spec.paper === 'letter' ? { size: '8.5in 11in', w: '8.5in', h: '11in' } : { size: '210mm 297mm', w: '210mm', h: '297mm' };
+  $('print-style').textContent = `@page{size:${paper.size};margin:0}@media print{#print-root .sheet{width:${paper.w};height:${paper.h}}}`;
+  const cleanup = () => { urls.forEach((u) => URL.revokeObjectURL(u)); holder.textContent = ''; window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+}
+
 async function printSheets() {
   const s = sheetState();
-  await busy($('print'), async (progress) => {
-    const holder = $('print-root');
-    holder.textContent = '';
-    const urls = [];
-    for (let p = 0; p < s.pages; p++) {
-      progress(p + 1, s.pages);
-      const { canvas } = renderPage(p, s);
-      const url = URL.createObjectURL(await blobOf(canvas));
-      urls.push(url);
-      const div = document.createElement('div');
-      div.className = 'sheet';
-      const img = new Image();
-      img.src = url;
-      await img.decode();
-      div.append(img);
-      holder.append(div);
-    }
-    const paper = s.spec.paper === 'letter' ? { size: '8.5in 11in', w: '8.5in', h: '11in' } : { size: '210mm 297mm', w: '210mm', h: '297mm' };
-    $('print-style').textContent = `@page{size:${paper.size};margin:0}@media print{#print-root .sheet{width:${paper.w};height:${paper.h}}}`;
-    const cleanup = () => { urls.forEach((u) => URL.revokeObjectURL(u)); holder.textContent = ''; window.removeEventListener('afterprint', cleanup); };
-    window.addEventListener('afterprint', cleanup);
-    window.print();
+  await busy($('print'), (progress) => printPages(s.spec, s.pages, (p) => renderPage(p, s).canvas, progress));
+}
+
+/** The ruler test sheet for the chosen label sheet, printed with the present adjustment. */
+function calibrationCanvas(s) {
+  const scale = PRINT_DPI / 72;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(s.sheet.pageW * scale);
+  canvas.height = Math.round(s.sheet.pageH * scale);
+  const n = state.nudge[state.productId] || { x: 0, y: 0 };
+  const chosen = $('product').selectedOptions[0];
+  drawCalibration(canvas.getContext('2d'), s.sheet, {
+    scale, nudgeX: n.x || 0, nudgeY: n.y || 0, family: FONTS.sans,
+    text: {
+      title: t('calTitle'), name: state.productId === 'custom' || !chosen ? describe(s.spec) : chosen.textContent,
+      steps: [1, 2, 3, 4, 5].map((i) => `${i}. ${t('calStep' + i)}`), line100: t('calLine'), across: t('calAcross'), down: t('calDown'),
+    },
   });
+  return canvas;
+}
+
+async function printCalibration() {
+  const s = sheetState();
+  if (s.problems.length) { toast(t('calNoSheet')); return; }
+  await busy($('calibrate'), (progress) => printPages(s.spec, 1, () => calibrationCanvas(s), progress));
 }
 
 async function downloadPdf() {
@@ -513,6 +549,7 @@ function init() {
   $('font').value = state.style.font;
   $('max-size').value = state.style.maxSize;
   $('bold-first').checked = state.style.boldFirst;
+  $('big-first').checked = state.style.bigFirst;
   for (const b of document.querySelectorAll('[data-align]')) b.setAttribute('aria-pressed', b.dataset.align === state.style.align);
   const n = state.nudge[state.productId] || { x: 0, y: 0 };
   $('nudge-x').value = n.x || 0;
@@ -525,6 +562,21 @@ function init() {
     if (state.productId !== before) onProductChange();
   });
   $('custom-fields').addEventListener('input', () => { readCustomFields(); refreshData(); });
+  // cards cut out of plain paper: the label size is enough, the rest is worked out
+  $('c-auto').addEventListener('click', () => {
+    readCustomFields();
+    const c = state.custom;
+    const page = c.paper === 'letter' ? { w: 8.5, h: 11, unit: 'in' } : { w: 210, h: 297, unit: 'mm' };
+    const k = page.unit === c.unit ? 1 : c.unit === 'mm' ? 25.4 : 1 / 25.4;
+    const fit = fitCards({ pageW: page.w * k, pageH: page.h * k, w: c.w, h: c.h, gapX: c.gapX, gapY: c.gapY, margin: c.unit === 'in' ? 0.2 : 5 });
+    if (!fit) { toast(t('cAutoNone')); return; }
+    const r = (v) => Math.round(v * (c.unit === 'in' ? 1000 : 100)) / (c.unit === 'in' ? 1000 : 100);
+    Object.assign(c, { cols: fit.cols, rows: fit.rows, left: r(fit.left), top: r(fit.top) });
+    syncCustomFields();
+    refreshData();
+    toast(t('cAutoDone', { cols: fit.cols, rows: fit.rows }));
+  });
+  $('calibrate').addEventListener('click', printCalibration);
 
   for (const b of document.querySelectorAll('[data-mode-tab]')) b.addEventListener('click', () => setMode(b.dataset.modeTab));
   $('data').addEventListener('input', onDataInput);
@@ -553,6 +605,7 @@ function init() {
   });
   $('auto-size').addEventListener('click', () => { state.sizeTouched = false; presetTouched.maxSize = true; update(); });
   $('bold-first').addEventListener('change', (e) => { state.style.boldFirst = e.target.checked; refreshData(); });
+  $('big-first').addEventListener('change', (e) => { state.style.bigFirst = e.target.checked; presetTouched.bigFirst = true; refreshData(); });
   for (const b of document.querySelectorAll('[data-align]')) {
     b.addEventListener('click', () => {
       state.style.align = b.dataset.align;
@@ -649,6 +702,7 @@ function init() {
   });
   onDataInput();
   if (link.template != null) { $('template').value = link.template; state.templateTouched = true; refreshData(); }
+  if (link.adjust) { const more = $('adjust'); more.open = true; setTimeout(() => more.scrollIntoView({ block: 'center' }), 60); }
   if (link.used || link.warn) {
     toast(link.warn || t('linkLoaded'));
     // the list has been read: take it out of the address bar so it is not bookmarked or shared by accident

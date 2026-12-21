@@ -1,8 +1,8 @@
 // Draws one sheet of labels on a canvas. The same drawing is used for the on-screen preview,
 // for printing and for the PDF, so what you see is what gets printed.
-import { labelRect, perSheet } from './layout.js?v=cd930131';
-import { fitText } from './text.js?v=cd930131';
-import { encode } from './barcode.js?v=cd930131';
+import { labelRect, perSheet } from './layout.js?v=678c6e2b';
+import { fitText } from './text.js?v=678c6e2b';
+import { encode } from './barcode.js?v=678c6e2b';
 
 export const FONTS = {
   sans: 'Arial, "Helvetica Neue", Helvetica, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans", sans-serif',
@@ -95,14 +95,14 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
       if (fit.overflow) overflow++;
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = style.align === 'center' ? 'center' : 'left';
-      const step = fit.size * lineHeight;
-      const blockH = fit.lines.length * step;
+      const sizeOf = (l) => fit.size * (l.scale || 1);
+      const blockH = fit.lines.reduce((h, l) => h + sizeOf(l) * lineHeight, 0);
       const x = style.align === 'center' ? box.x + box.w / 2 : box.x;
-      let y = box.y + Math.max(0, (box.h - blockH) / 2) + fit.size * 0.92;
+      let y = box.y + Math.max(0, (box.h - blockH) / 2);
       for (const l of fit.lines) {
-        ctx.font = fontOf(fit.size, l.bold);
-        ctx.fillText(l.text, x, y);
-        y += step;
+        ctx.font = fontOf(sizeOf(l), l.bold);
+        ctx.fillText(l.text, x, y + sizeOf(l) * 0.92);
+        y += sizeOf(l) * lineHeight;
       }
     }
     ctx.restore();

@@ -26,6 +26,7 @@ export function toPoints(spec) {
     hPitch: (spec.hPitch ?? spec.w) * u,
     vPitch: (spec.vPitch ?? spec.h) * u,
     round: spec.shape === 'round',
+    cut: !!spec.cut, // not a label sheet: cards printed on plain paper and cut out along the printed lines
   };
 }
 
@@ -80,4 +81,17 @@ export function farMargins(s) {
     right: s.pageW - (s.left + (s.cols - 1) * s.hPitch + s.w),
     bottom: s.pageH - (s.top + (s.rows - 1) * s.vPitch + s.h),
   };
+}
+
+/**
+ * For cards that are cut out of plain paper: as many as fit, centred on the page, with at least `margin` left around them.
+ * All lengths in the same unit. Returns { cols, rows, left, top }, or null when not even one fits.
+ */
+export function fitCards({ pageW, pageH, w, h, gapX = 0, gapY = 0, margin = 0 }) {
+  if (!(w > 0) || !(h > 0)) return null;
+  const count = (page, size, gap) => Math.floor((page - 2 * margin + gap + 1e-9) / (size + gap));
+  const cols = count(pageW, w, gapX);
+  const rows = count(pageH, h, gapY);
+  if (cols < 1 || rows < 1) return null;
+  return { cols, rows, left: (pageW - cols * w - (cols - 1) * gapX) / 2, top: (pageH - rows * h - (rows - 1) * gapY) / 2 };
 }

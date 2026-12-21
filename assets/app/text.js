@@ -1,5 +1,8 @@
 // Fits lines of text into a box: picks a font size and wraps where needed.
 // `measure(text, size, bold)` returns the width of the text in points, so this can be tested without a canvas.
+// A line may carry `scale`: its size as a share of the size chosen for the block (a name badge has a large name and smaller lines under it).
+
+const sizeOf = (line, size) => size * (line.scale || 1);
 
 const isCjk = (ch) => /[\u1100-\u11FF\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF]/.test(ch);
 
@@ -37,11 +40,11 @@ function layoutAt(lines, size, boxW, measure, allowWrap) {
   let wrapped = false;
   for (const l of lines) {
     if (allowWrap) {
-      const pieces = wrapLine(l.text, l.bold, size, boxW, measure);
+      const pieces = wrapLine(l.text, l.bold, sizeOf(l, size), boxW, measure);
       if (pieces.length > 1) wrapped = true;
-      for (const p of pieces) out.push({ text: p, bold: l.bold });
+      for (const p of pieces) out.push({ text: p, bold: l.bold, ...(l.scale ? { scale: l.scale } : {}) });
     } else {
-      if (measure(l.text, size, l.bold) > boxW) return null;
+      if (measure(l.text, sizeOf(l, size), l.bold) > boxW) return null;
       out.push(l);
     }
   }
@@ -55,7 +58,7 @@ function layoutAt(lines, size, boxW, measure, allowWrap) {
 export function fitText({ lines, boxW, boxH, maxSize, minSize = 4, lineHeight = 1.2, measure }) {
   const fits = (size, allowWrap) => {
     const res = layoutAt(lines, size, boxW, measure, allowWrap);
-    return res && res.lines.length * size * lineHeight <= boxH ? res : null;
+    return res && res.lines.reduce((h, l) => h + sizeOf(l, size) * lineHeight, 0) <= boxH + 1e-9 ? res : null;
   };
   let wrap = null;
   let plain = null;

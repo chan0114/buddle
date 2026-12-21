@@ -1,0 +1,2101 @@
+# Yomokit: every page, with its questions and answers
+
+> Yomokit (https://yomokit.com) is a free website of printing tools that run in the browser: labels from a list, barcode and QR code labels, name badges and envelopes. No account, nothing uploaded. This file repeats the description and the questions and answers of every page. The short guide is https://yomokit.com/llms.txt.
+
+# English pages
+
+## Yomokit: Free Label, Envelope, Barcode and Name Badge Printing
+
+URL: https://yomokit.com/
+
+Free printing tools that run in your browser: print labels from Excel, barcode and QR code labels, name badges and envelopes. No sign-up, and your list is never uploaded.
+
+## Free Label Printer: Print Labels From Excel or a List, No Sign-Up
+
+URL: https://yomokit.com/labels/
+
+Paste a spreadsheet or a list, pick your label sheet, and print. Works with Avery-compatible sheets on US Letter and A4. Free, no account, nothing uploaded.
+
+Q: Do I need Word, mail merge or an add-on?
+A: No. Paste the cells from Excel or Google Sheets, or open the file, and the labels are laid out for you. There is nothing to install.
+
+Q: What is the quickest way to print labels from an Excel list?
+A: Select the rows in Excel and copy them, paste them into the box on this page, choose the label sheet printed on your pack (for example Avery 5160), and press Print with the scale set to 100%. Column titles such as Name, Address, City and ZIP are recognised and arranged into address lines for you.
+
+Q: Is it really free?
+A: Yes. There is no account, no limit on the number of labels and no watermark.
+
+Q: Can ChatGPT, Claude or another AI assistant set up my labels?
+A: Yes. An assistant can give you a link that opens this page with the label sheet chosen and your list already filled in; you only check the preview and print. Everything after the # sign in such a link stays in your browser and is not sent to this site. How the link works.
+
+Q: Where does my list go?
+A: Nowhere. It is read inside your browser and the PDF is made on your device. The page works the same with your internet connection switched off once it has loaded.
+
+Q: Which files can I open?
+A: Excel workbooks (.xlsx), CSV files and plain text. From any other program, copy the cells and paste them. Only the first worksheet of a workbook is read.
+
+Q: My label sheet is not in the list.
+A: Choose “My sheet is not listed” and type the measurements from the pack: label size, how many across and down, and the margins. Print a test with outlines on plain paper first.
+
+Q: ZIP codes starting with zero lost the zero in Excel. Will they print wrong?
+A: In a column titled ZIP or Postal code, three- and four-digit values are padded back to five digits, so 2134 prints as 02134.
+
+## Avery 5160 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5160/
+
+Print Avery 5160 address labels (2-5/8 in × 1 in, 30 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5160 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5160 label?
+A: A 2-5/8 in (2.625) × 1 in label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5160 sheet has 30 labels.
+
+## Avery 5163 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5163/
+
+Print Avery 5163 shipping labels (4 in × 2 in, 10 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5163 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5163 label?
+A: A 4 in × 2 in label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5163 sheet has 10 labels.
+
+## Avery 5167 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5167/
+
+Print Avery 5167 return address labels (1-3/4 in × 1/2 in, 80 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5167 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5167 label?
+A: A 1-3/4 in (1.75) × 1/2 in (0.5) label comfortably holds two or three short lines. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5167 sheet has 80 labels.
+
+## Avery 5164 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5164/
+
+Print Avery 5164 shipping labels (4 in × 3-1/3 in, 6 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5164 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5164 label?
+A: A 4 in × 3-1/3 in (3.3333) label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5164 sheet has 6 labels.
+
+## Avery 5161 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5161/
+
+Print Avery 5161 address labels (4 in × 1 in, 20 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5161 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5161 label?
+A: A 4 in × 1 in label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5161 sheet has 20 labels.
+
+## Avery 5162 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5162/
+
+Print Avery 5162 address labels (4 in × 1-1/3 in, 14 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5162 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5162 label?
+A: A 4 in × 1-1/3 in (1.3333) label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5162 sheet has 14 labels.
+
+## Avery 5159 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5159/
+
+Print Avery 5159 address labels (4 in × 1-1/2 in, 14 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5159 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5159 label?
+A: A 4 in × 1-1/2 in (1.5) label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5159 sheet has 14 labels.
+
+## Avery 5168 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5168/
+
+Print Avery 5168 shipping labels (3-1/2 in × 5 in, 4 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5168 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5168 label?
+A: A 3-1/2 in (3.5) × 5 in label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5168 sheet has 4 labels.
+
+## Avery 5366 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5366/
+
+Print Avery 5366 file folder labels (3-7/16 in × 2/3 in, 30 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5366 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5366 label?
+A: A 3-7/16 in (3.4375) × 2/3 in (0.6667) label comfortably holds one line, or two short ones. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5366 sheet has 30 labels.
+
+## Avery 5395 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5395/
+
+Print Avery 5395 name badge labels (3-3/8 in × 2-1/3 in, 8 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5395 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5395 label?
+A: A 3-3/8 in (3.375) × 2-1/3 in (2.3333) label comfortably holds a large name with a second line such as a company or table. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5395 sheet has 8 labels.
+
+## Avery 5165 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5165/
+
+Print Avery 5165 full-sheet labels (8-1/2 in × 11 in, 1 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5165 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5165 label?
+A: A 8-1/2 in (8.5) × 11 in label comfortably holds one large label per page. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+## Avery 5195 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5195/
+
+Print Avery 5195 return address labels (1-3/4 in × 2/3 in, 60 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5195 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5195 label?
+A: A 1-3/4 in (1.75) × 2/3 in (0.6667) label comfortably holds two or three short lines. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5195 sheet has 60 labels.
+
+## Avery 5126 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5126/
+
+Print Avery 5126 shipping labels (8-1/2 in × 5-1/2 in, 2 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5126 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5126 label?
+A: A 8-1/2 in (8.5) × 5-1/2 in (5.5) label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5126 sheet has 2 labels.
+
+## Avery 5663 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5663/
+
+Print Avery 5663 shipping labels (4-1/4 in × 2 in, 10 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5663 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5663 label?
+A: A 4-1/4 in (4.25) × 2 in label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5663 sheet has 10 labels.
+
+## Avery 5371 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5371/
+
+Print Avery 5371 cards (3-1/2 in × 2 in, 10 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5371 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5371 label?
+A: A 3-1/2 in (3.5) × 2 in label comfortably holds a name with two or three lines below it. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5371 sheet has 10 labels.
+
+## Avery 5390 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5390/
+
+Print Avery 5390 name badge labels (3-1/2 in × 2-1/4 in, 8 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5390 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5390 label?
+A: A 3-1/2 in (3.5) × 2-1/4 in (2.25) label comfortably holds a large name with a second line such as a company or table. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5390 sheet has 8 labels.
+
+## Avery 5392 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5392/
+
+Print Avery 5392 name badge labels (4 in × 3 in, 6 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5392 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5392 label?
+A: A 4 in × 3 in label comfortably holds a large name with a second line such as a company or table. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5392 sheet has 6 labels.
+
+## Avery 5295 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-5295/
+
+Print Avery 5295 round labels (3-1/3 in diameter, 6 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery 5295 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery 5295 label?
+A: A 3-1/3 in (3.3333) diameter label comfortably holds a few short lines, centred. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to US Letter paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery 5295 sheet has 6 labels.
+
+## Avery L7160 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7160/
+
+Print Avery L7160 address labels (63.5 mm × 38.1 mm, 21 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7160 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7160 label?
+A: A 63.5 mm × 38.1 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7160 sheet has 21 labels.
+
+## Avery L7163 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7163/
+
+Print Avery L7163 address labels (99.1 mm × 38.1 mm, 14 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7163 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7163 label?
+A: A 99.1 mm × 38.1 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7163 sheet has 14 labels.
+
+## Avery L7162 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7162/
+
+Print Avery L7162 address labels (99.1 mm × 33.9 mm, 16 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7162 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7162 label?
+A: A 99.1 mm × 33.9 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7162 sheet has 16 labels.
+
+## Avery L7161 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7161/
+
+Print Avery L7161 address labels (63.5 mm × 46.6 mm, 18 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7161 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7161 label?
+A: A 63.5 mm × 46.6 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7161 sheet has 18 labels.
+
+## Avery L7159 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7159/
+
+Print Avery L7159 address labels (63.5 mm × 33.9 mm, 24 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7159 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7159 label?
+A: A 63.5 mm × 33.9 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7159 sheet has 24 labels.
+
+## Avery L7651 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7651/
+
+Print Avery L7651 small multipurpose labels (38.1 mm × 21.2 mm, 65 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7651 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7651 label?
+A: A 38.1 mm × 21.2 mm label comfortably holds a few words, a price or a number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7651 sheet has 65 labels.
+
+## Avery L7165 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7165/
+
+Print Avery L7165 shipping labels (99.1 mm × 67.7 mm, 8 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7165 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7165 label?
+A: A 99.1 mm × 67.7 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7165 sheet has 8 labels.
+
+## Avery L7173 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7173/
+
+Print Avery L7173 shipping labels (99.1 mm × 57 mm, 10 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7173 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7173 label?
+A: A 99.1 mm × 57 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7173 sheet has 10 labels.
+
+## Avery L7166 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7166/
+
+Print Avery L7166 shipping labels (99.1 mm × 93.1 mm, 6 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7166 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7166 label?
+A: A 99.1 mm × 93.1 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7166 sheet has 6 labels.
+
+## Avery L7169 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7169/
+
+Print Avery L7169 shipping labels (99.1 mm × 139 mm, 4 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7169 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7169 label?
+A: A 99.1 mm × 139 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7169 sheet has 4 labels.
+
+## Avery L7168 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7168/
+
+Print Avery L7168 shipping labels (199.6 mm × 143.5 mm, 2 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7168 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7168 label?
+A: A 199.6 mm × 143.5 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7168 sheet has 2 labels.
+
+## Avery L7167 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7167/
+
+Print Avery L7167 full-sheet labels (199.6 mm × 289.1 mm, 1 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7167 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7167 label?
+A: A 199.6 mm × 289.1 mm label comfortably holds one large label per page. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+## Avery L7164 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7164/
+
+Print Avery L7164 shipping labels (63.5 mm × 72 mm, 12 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7164 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7164 label?
+A: A 63.5 mm × 72 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7164 sheet has 12 labels.
+
+## Avery L7177 Template: Print Labels From a List or Excel, Free
+
+URL: https://yomokit.com/labels/avery-l7177/
+
+Print Avery L7177 address labels (99.1 mm × 42.3 mm, 12 per sheet) from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this Avery L7177 template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on a Avery L7177 label?
+A: A 99.1 mm × 42.3 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full Avery L7177 sheet has 12 labels.
+
+## A4 70 × 42.3 mm Label Template (21 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-70x42-21/
+
+Print A4 label sheets with 21 labels of 70 mm × 42.3 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 70 × 42.3 mm (21 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 70 mm × 42.3 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 21 labels.
+
+## A4 70 × 37 mm Label Template (24 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-70x37-24/
+
+Print A4 label sheets with 24 labels of 70 mm × 37 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 70 × 37 mm (24 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 70 mm × 37 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 24 labels.
+
+## A4 70 × 29.7 mm Label Template (30 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-70x29-30/
+
+Print A4 label sheets with 30 labels of 70 mm × 29.7 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 70 × 29.7 mm (30 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 70 mm × 29.7 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 30 labels.
+
+## A4 52.5 × 29.7 mm Label Template (40 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-52x29-40/
+
+Print A4 label sheets with 40 labels of 52.5 mm × 29.7 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 52.5 × 29.7 mm (40 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 52.5 mm × 29.7 mm label comfortably holds a few words, a price or a number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 40 labels.
+
+## A4 105 × 37 mm Label Template (16 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-105x37-16/
+
+Print A4 label sheets with 16 labels of 105 mm × 37 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 105 × 37 mm (16 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 105 mm × 37 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 16 labels.
+
+## A4 105 × 42.3 mm Label Template (14 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-105x42-14/
+
+Print A4 label sheets with 14 labels of 105 mm × 42.3 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 105 × 42.3 mm (14 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 105 mm × 42.3 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 14 labels.
+
+## A4 105 × 57 mm Label Template (10 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-105x57-10/
+
+Print A4 label sheets with 10 labels of 105 mm × 57 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 105 × 57 mm (10 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 105 mm × 57 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 10 labels.
+
+## A4 105 × 74 mm Label Template (8 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-105x74-8/
+
+Print A4 label sheets with 8 labels of 105 mm × 74.25 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 105 × 74 mm (8 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 105 mm × 74.25 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 8 labels.
+
+## A4 105 × 99 mm Label Template (6 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-105x99-6/
+
+Print A4 label sheets with 6 labels of 105 mm × 99 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 105 × 99 mm (6 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 105 mm × 99 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 6 labels.
+
+## A4 105 × 148.5 mm Label Template (4 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-105x148-4/
+
+Print A4 label sheets with 4 labels of 105 mm × 148.5 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 105 × 148.5 mm (4 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 105 mm × 148.5 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 4 labels.
+
+## A4 210 × 148.5 mm Label Template (2 per Sheet): Free to Print
+
+URL: https://yomokit.com/labels/a4-210x148-2/
+
+Print A4 label sheets with 2 labels of 210 mm × 148.5 mm straight from a spreadsheet or a pasted list. Free, no sign-up, and your list stays in your browser.
+
+Q: Is this A4 210 × 148.5 mm (2 per sheet) template free?
+A: Yes. There is no sign-up, no label limit and no watermark.
+
+Q: Is my address list uploaded anywhere?
+A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
+
+Q: What fits on one of these labels?
+A: A 210 mm × 148.5 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
+
+Q: The print is slightly off. What should I do?
+A: Check that the print dialog is set to 100% scale and to A4 paper. If it is still off by a millimetre or two, use “Adjust alignment” to shift the whole sheet. More on alignment.
+
+Q: Can I use a sheet that already has some labels missing?
+A: Yes. Set “Start at label number” to the first label that is still on the sheet, counting left to right and then down. A full sheet has 2 labels.
+
+## Print Labels From Excel Without Word or Mail Merge (Free)
+
+URL: https://yomokit.com/labels/from-excel/
+
+Copy your rows in Excel, paste them here, choose your label sheet and print. No Word, no mail merge, no add-in. Free and private.
+
+Q: Does this work with Excel on a Mac or in the browser?
+A: Yes. Copying cells works the same way everywhere, and .xlsx files from any version of Excel can be opened.
+
+Q: Can I print only some rows?
+A: Select and copy only the rows you want, or filter the sheet in Excel first and copy the visible rows.
+
+Q: Is my spreadsheet uploaded?
+A: No. The file is read by your browser on your own device and is not sent anywhere.
+
+## Print Labels From Google Sheets, Free and Without an Add-On
+
+URL: https://yomokit.com/labels/from-google-sheets/
+
+Copy your rows from Google Sheets, paste, pick a label sheet and print. No add-on to install and no access to your Google account.
+
+Q: Do I have to sign in with Google?
+A: No. There is no sign-in of any kind and the page never connects to your Google account.
+
+Q: How many labels can I print?
+A: As many as you like. Long lists simply run on to more sheets.
+
+## Free Return Address Label Maker: Fill a Sheet With One Address
+
+URL: https://yomokit.com/labels/return-address-labels/
+
+Type your address once and fill a whole sheet of return address labels. Works with Avery 5167, 5160 and other sheets. Free, no sign-up.
+
+Q: Can I add a picture or a logo?
+A: Not yet. Labels are text only for now.
+
+Q: Can I print two different addresses on one sheet?
+A: Yes. Switch to “A list”, type the two addresses separated by a blank line, and set “Copies of each label”.
+
+## Barcode Label Maker: Print Barcodes From Excel (Free, No Sign-Up)
+
+URL: https://yomokit.com/labels/barcode-labels/
+
+Paste a spreadsheet with product codes and print each one as a barcode on label sheets. Code 128, EAN-13 and UPC-A. Free, no account, and the list never leaves your device.
+
+Q: Which barcode type should I use?
+A: For stock, assets or your own product codes, use Code 128: it takes letters and digits as they are. For products scanned at a shop till, use UPC-A in North America and EAN-13 elsewhere.
+
+Q: Does this create UPC or EAN numbers for me?
+A: No. It prints the numbers you already have. Numbers for products sold in shops are issued by GS1.
+
+Q: My printed barcode does not scan.
+A: Check that the print scale is 100%. Then try a larger label or a shorter value. If the bars look blurred, raise the print quality or use a laser printer.
+
+Q: Can I print several copies of each barcode?
+A: Yes. Set “Copies of each label” in step 4 and every row of the list repeats that many times.
+
+Q: Is my product list stored anywhere?
+A: No. The barcodes are made in your browser and the list is not sent anywhere.
+
+## QR Code Label Maker: Print QR Code Stickers From Excel (Free)
+
+URL: https://yomokit.com/labels/qr-code-labels/
+
+Paste a list of links and print each one as a QR code on label sheets. Free, no account. The codes are made on your device, do not expire and show no ads when scanned.
+
+Q: Will the QR codes expire?
+A: No. The link is inside the code, so the code works for as long as the link does.
+
+Q: How small can a QR code be printed?
+A: With a short link, about 5/8 to 3/4 inch (1.5 to 2 cm) square still reads well on a phone. Longer text needs a larger code.
+
+Q: Can the code hold plain text instead of a link?
+A: Yes. Any text works, and the phone shows it when the code is scanned.
+
+Q: Can I put a logo in the middle?
+A: Not yet. The page prints black QR codes and text.
+
+Q: Is my list of links stored anywhere?
+A: No. The codes are made in your browser and the list is not sent anywhere.
+
+## Print Name Badges From a List of Names (Free)
+
+URL: https://yomokit.com/labels/name-badges/
+
+Paste a list of names and print name badge labels, eight to a sheet on Avery 5395-compatible sheets. Free, no sign-up, nothing uploaded.
+
+Q: Can I print badges for late sign-ups on a part-used sheet?
+A: Yes. Set “Start at label number” to the first badge still on the sheet.
+
+## Print Numbered Labels in Sequence (Free, No Sign-Up)
+
+URL: https://yomokit.com/labels/numbered-labels/
+
+Print labels numbered in sequence, with optional text before or after and leading zeros. For asset tags, tickets, boxes and files.
+
+Q: Can the numbers count down?
+A: Yes. Enter a first number that is larger than the last.
+
+Q: How many labels can one run have?
+A: Up to 5,000 numbers per run.
+
+## Wedding Invitation Address Labels From Your Guest List (Free)
+
+URL: https://yomokit.com/labels/wedding-address-labels/
+
+Turn your wedding guest spreadsheet into printed address labels for invitations and thank-you cards. Free, no sign-up, and your guest list stays on your device.
+
+Q: Is my guest list uploaded?
+A: No. The list is read inside your browser and never leaves your device.
+
+Q: Can I use a script or calligraphy font?
+A: The tool offers a serif, a sans-serif and a typewriter font for now, chosen because they print cleanly at small sizes.
+
+Q: Some guests were added late. Do I have to waste a sheet?
+A: No. Paste only the new rows and set “Start at label number” to the first unused label on a part-used sheet.
+
+## Christmas Card Address Labels From a Spreadsheet (Free)
+
+URL: https://yomokit.com/labels/christmas-card-address-labels/
+
+Print this year’s Christmas card address labels from the list you keep in Excel or Google Sheets. Free, no sign-up, nothing uploaded.
+
+Q: I do not have a spreadsheet yet. Can I just type the addresses?
+A: Yes. Type each address on its own lines and leave a blank line between addresses.
+
+Q: Will it work with clear labels?
+A: Yes. Clear and white labels with the same product layout print the same way.
+
+## Print Shipping Address Labels From a Spreadsheet or Order Export
+
+URL: https://yomokit.com/labels/shipping-address-labels/
+
+Print large address labels for parcels from a spreadsheet or an order export file, ten to a sheet. Free, no sign-up, nothing uploaded.
+
+Q: Does this print postage or tracking barcodes?
+A: No. It prints the address and any other text from your list. Buy and print postage through your carrier.
+
+Q: My export has many columns. Do they all print?
+A: Only the columns named in the layout print. Click a column to add it, or delete its line to leave it out.
+
+## Labels Printing Misaligned? How to Fix Label Alignment
+
+URL: https://yomokit.com/labels/fix-alignment/
+
+Why printed labels drift off the sheet and how to fix it: print scale, paper size, the feed tray, and a one-millimetre adjustment.
+
+Q: The top rows are fine and the bottom rows are off. Why?
+A: The page is being scaled. Set the print scale to 100% or “Actual size”.
+
+Q: Everything is shifted by the same amount. Why?
+A: That is the printer’s own start position. Use the alignment adjustment to move the whole sheet by that amount.
+
+Q: How do I know how many millimetres to move the print?
+A: Print the ruler test sheet from “Adjust alignment” in the label tool. Held against a label sheet, the real label edge points to the number to type in.
+
+Q: Text is cut off at the edge of the page.
+A: Most printers cannot print the outer 3 to 5 mm of a sheet. Use more padding or a label layout with margins.
+
+## Open the Label Printer From a Link: for Apps and AI Assistants
+
+URL: https://yomokit.com/labels/open-with-a-link/
+
+How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.
+
+Q: Is a list passed in a link sent to your server?
+A: No. The part of the address after # is never sent by the browser. The page reads it on the device and then clears it from the address bar.
+
+Q: May I link to the tool from my own site or program?
+A: Yes. No key or permission is needed.
+
+Q: How long can the link be?
+A: Browsers handle links far longer than a few hundred rows of addresses, but messaging apps often shorten or break long links. About 100 rows is a safe limit.
+
+## Label Sizes Chart: Avery and A4 Label Sheet Dimensions
+
+URL: https://yomokit.com/labels/sizes/
+
+A chart of common label sheets: label size, labels per sheet and margins for Avery-compatible US Letter and A4 sheets. Each row opens a free template.
+
+Q: What is the most common address label size?
+A: In the US it is 1 × 2-5/8 inches, 30 to a sheet (Avery 5160 and 8160). On A4 paper it is 63.5 × 38.1 mm, 21 to a sheet (Avery L7160).
+
+Q: Are Avery 5160 and 8160 the same size?
+A: Yes. Both have 30 labels of 1 × 2-5/8 inches in the same positions. 5160 is sold for laser printers and 8160 for inkjet printers, so one layout prints correctly on both.
+
+Q: Can I print a US Letter layout on A4 label sheets?
+A: No. The two paper sizes differ by 6 mm in width and 18 mm in height, so the labels will not line up. Choose a sheet made for the paper you have.
+
+Q: How do I measure a sheet that is not listed?
+A: Measure one label’s width and height, count the labels across and down, and measure from the paper’s top and left edges to the first label. If there is a gap between labels, measure that too. Enter the numbers under “My sheet is not listed”, then print a test with outlines on plain paper.
+
+## About Yomokit and how to get in touch
+
+URL: https://yomokit.com/about/
+
+Who makes Yomokit, how to get in touch or ask for a label sheet to be added, and notes on trademarks and credits.
+
+## Privacy
+
+URL: https://yomokit.com/privacy/
+
+What the Yomokit website does and does not do with your data. The lists you paste never leave your browser.
+
+## Free Envelope Printer: Print Addresses on Envelopes From a List
+
+URL: https://yomokit.com/envelopes/
+
+Print addresses straight onto envelopes: type one address or paste a list from Excel, pick the envelope size and print. Free, no sign-up, nothing uploaded.
+
+Q: How do I print an address on an envelope?
+A: Choose the envelope size, type the address (or paste a list), and press Print. In the print dialog pick the same envelope size as the paper size and keep the scale at 100%. How to load the envelope depends on the printer.
+
+Q: Can I print envelopes from an Excel address list?
+A: Yes. Copy the cells and paste them, or open the .xlsx or .csv file. Each row becomes one envelope, and you choose which columns go on which line. See printing envelopes from Excel.
+
+Q: I have no envelopes. Can I still print one?
+A: Yes, for small sizes. Tick “No envelope?” under the envelope size and the page prints a sheet of Letter or A4 paper that you cut out, fold and glue into an envelope, with the address already on it. How to make an envelope from paper.
+
+Q: The address printed sideways or in the wrong corner. What now?
+A: Printers take envelopes in different ways. Under “Page direction” choose a tall page and print one test. If the text is upside down, choose the other tall page. If it is only a little off, use “Move the address”.
+
+Q: Where on the envelope does the address go?
+A: The return address goes in the top left corner, the stamp in the top right, and the recipient lower down. On US envelopes this page keeps the recipient inside the area the USPS sorting machines read: between 5/8 inch and 2-3/4 inches from the bottom edge, at least 1/2 inch from the left and 3/4 inch from the right. On DL, C6 and other international envelopes it follows the Universal Postal Union rule: at least 40 mm from the top, at least 15 mm from the right and bottom edges, and within 140 mm of the right edge.
+
+Q: Are my addresses uploaded anywhere?
+A: No. The page works inside your browser and has no server to send a list to. Your return address is kept in this browser, on this device, only while “Remember it” is ticked.
+
+Q: Do I need Word or a template?
+A: No. There is nothing to install and no template to download. The page makes one page per envelope at the exact size of the envelope.
+
+Q: My printer cannot take this envelope. Is there another way?
+A: Large envelopes such as 9 × 12 or C4 are wider than most home printers. Print the addresses on label sheets with the label printer and stick them on.
+
+## Print #10 Envelopes From a List or Excel (4-1/8 × 9-1/2 in)
+
+URL: https://yomokit.com/envelopes/number-10/
+
+Print addresses on #10 envelopes (4-1/8 × 9-1/2 in, 105 × 241 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a #10 envelope?
+A: #10 envelopes measure 4-1/8 × 9-1/2 in, which is 105 × 241 mm. They hold a Letter sheet folded in thirds.
+
+Q: How do I load #10 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print #9 Envelopes From a List or Excel (3-7/8 × 8-7/8 in)
+
+URL: https://yomokit.com/envelopes/number-9/
+
+Print addresses on #9 envelopes (3-7/8 × 8-7/8 in, 98 × 225 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a #9 envelope?
+A: #9 envelopes measure 3-7/8 × 8-7/8 in, which is 98 × 225 mm. They hold a reply slip or a small folded sheet, and it slips inside a #10 without folding.
+
+Q: How do I load #9 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print #6¾ Envelopes From a List or Excel (3-5/8 × 6-1/2 in)
+
+URL: https://yomokit.com/envelopes/number-6-3-4/
+
+Print addresses on #6¾ envelopes (3-5/8 × 6-1/2 in, 92 × 165 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a #6¾ envelope?
+A: #6¾ envelopes measure 3-5/8 × 6-1/2 in, which is 92 × 165 mm. They hold a personal check, or a Letter sheet folded in thirds and then in half.
+
+Q: How do I load #6¾ envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print Monarch Envelopes From a List or Excel (3-7/8 × 7-1/2 in)
+
+URL: https://yomokit.com/envelopes/monarch/
+
+Print addresses on Monarch envelopes (3-7/8 × 7-1/2 in, 98 × 191 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a Monarch envelope?
+A: Monarch envelopes measure 3-7/8 × 7-1/2 in, which is 98 × 191 mm. They hold a Monarch sheet (7.25 × 10.5 in) folded in thirds.
+
+Q: How do I load Monarch envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print A2 Envelopes From a List or Excel (4-3/8 × 5-3/4 in)
+
+URL: https://yomokit.com/envelopes/a2/
+
+Print addresses on A2 envelopes (4-3/8 × 5-3/4 in, 111 × 146 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is an A2 envelope?
+A: A2 envelopes measure 4-3/8 × 5-3/4 in, which is 111 × 146 mm. They hold a 4.25 × 5.5 in card, which is a Letter sheet cut or folded into quarters.
+
+Q: How do I load A2 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print A6 Envelopes From a List or Excel (4-3/4 × 6-1/2 in)
+
+URL: https://yomokit.com/envelopes/a6/
+
+Print addresses on A6 envelopes (4-3/4 × 6-1/2 in, 121 × 165 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is an A6 envelope?
+A: A6 envelopes measure 4-3/4 × 6-1/2 in, which is 121 × 165 mm. They hold a 4.5 × 6.25 in card or a 4 × 6 in photo.
+
+Q: How do I load A6 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print A7 Envelopes From a List or Excel (5-1/4 × 7-1/4 in)
+
+URL: https://yomokit.com/envelopes/a7/
+
+Print addresses on A7 envelopes (5-1/4 × 7-1/4 in, 133 × 184 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is an A7 envelope?
+A: A7 envelopes measure 5-1/4 × 7-1/4 in, which is 133 × 184 mm. They hold a 5 × 7 in card.
+
+Q: How do I load A7 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print A9 Envelopes From a List or Excel (5-3/4 × 8-3/4 in)
+
+URL: https://yomokit.com/envelopes/a9/
+
+Print addresses on A9 envelopes (5-3/4 × 8-3/4 in, 146 × 222 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is an A9 envelope?
+A: A9 envelopes measure 5-3/4 × 8-3/4 in, which is 146 × 222 mm. They hold a 5.5 × 8.5 in card, which is a Letter sheet folded in half.
+
+Q: How do I load A9 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print 6 × 9 Envelopes From a List or Excel (6 × 9 in)
+
+URL: https://yomokit.com/envelopes/6x9/
+
+Print addresses on 6 × 9 envelopes (6 × 9 in, 152 × 229 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a 6 × 9 envelope?
+A: 6 × 9 envelopes measure 6 × 9 in, which is 152 × 229 mm. They hold Letter sheets folded in half, or a small booklet.
+
+Q: How do I load 6 × 9 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print 9 × 12 Envelopes From a List or Excel (9 × 12 in)
+
+URL: https://yomokit.com/envelopes/9x12/
+
+Print addresses on 9 × 12 envelopes (9 × 12 in, 229 × 305 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a 9 × 12 envelope?
+A: 9 × 12 envelopes measure 9 × 12 in, which is 229 × 305 mm. They hold Letter sheets without folding.
+
+Q: Can a home printer print on 9 × 12 envelopes?
+A: Usually not: the envelope is wider than Letter or A4 paper, so it only fits printers made for wider paper. The simple way is to print the addresses on label sheets with the label printer and stick them on.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print DL Envelopes From a List or Excel (4.33 × 8.66 in)
+
+URL: https://yomokit.com/envelopes/dl/
+
+Print addresses on DL envelopes (4.33 × 8.66 in, 110 × 220 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a DL envelope?
+A: DL envelopes measure 4.33 × 8.66 in, which is 110 × 220 mm. They hold an A4 sheet folded in thirds.
+
+Q: How do I load DL envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print C6 Envelopes From a List or Excel (4.49 × 6.38 in)
+
+URL: https://yomokit.com/envelopes/c6/
+
+Print addresses on C6 envelopes (4.49 × 6.38 in, 114 × 162 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a C6 envelope?
+A: C6 envelopes measure 4.49 × 6.38 in, which is 114 × 162 mm. They hold an A6 card, or an A4 sheet folded into quarters.
+
+Q: How do I load C6 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print C5 Envelopes From a List or Excel (6.38 × 9.02 in)
+
+URL: https://yomokit.com/envelopes/c5/
+
+Print addresses on C5 envelopes (6.38 × 9.02 in, 162 × 229 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a C5 envelope?
+A: C5 envelopes measure 6.38 × 9.02 in, which is 162 × 229 mm. They hold an A5 sheet, or an A4 sheet folded in half.
+
+Q: How do I load C5 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print C4 Envelopes From a List or Excel (9.02 × 12.76 in)
+
+URL: https://yomokit.com/envelopes/c4/
+
+Print addresses on C4 envelopes (9.02 × 12.76 in, 229 × 324 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a C4 envelope?
+A: C4 envelopes measure 9.02 × 12.76 in, which is 229 × 324 mm. They hold A4 sheets without folding.
+
+Q: Can a home printer print on C4 envelopes?
+A: Usually not: the envelope is wider than Letter or A4 paper, so it only fits printers made for wider paper. The simple way is to print the addresses on label sheets with the label printer and stick them on.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print B5 Envelopes From a List or Excel (6.93 × 9.84 in)
+
+URL: https://yomokit.com/envelopes/b5/
+
+Print addresses on B5 envelopes (6.93 × 9.84 in, 176 × 250 mm) from Excel, Google Sheets or a typed address. Free, no sign-up, nothing uploaded.
+
+Q: What size is a B5 envelope?
+A: B5 envelopes measure 6.93 × 9.84 in, which is 176 × 250 mm. They hold a C5 envelope, or a thick stack of A5 pages.
+
+Q: How do I load B5 envelopes in my printer?
+A: It depends on the printer: most have a small picture on the tray that shows which way an envelope faces. The loading guide explains how to find out with one sheet of plain paper.
+
+Q: The address printed sideways. How do I fix it?
+A: Choose a tall page under “Page direction” and print one test. Some printers take envelopes short edge first and expect the page turned a quarter.
+
+Q: Can I print these from an Excel list?
+A: Yes. Paste the rows or open the file; each row becomes one envelope. See printing envelopes from Excel.
+
+## Print Envelopes From Excel Without Word or Mail Merge (Free)
+
+URL: https://yomokit.com/envelopes/from-excel/
+
+Turn an Excel address list into printed envelopes: paste the rows, pick the envelope size and print one envelope per row. No Word, no mail merge, no sign-up.
+
+Q: Does this work with Google Sheets?
+A: Yes. Copy the cells in Google Sheets and paste them the same way, or download the sheet as .csv or .xlsx and open that file.
+
+Q: How many envelopes can I print at once?
+A: Up to 2,000 in one go. Most printers hold ten to twenty envelopes at a time, so you will be feeding them in batches anyway.
+
+Q: Is the spreadsheet uploaded?
+A: No. The file is read by your own browser. Nothing is sent to a server, because the page has none to send it to.
+
+Q: Can I print labels from the same list instead?
+A: Yes. The label printer takes the same rows and prints them on label sheets, which is easier for thick or large envelopes.
+
+## Print Addresses on Wedding Invitation Envelopes (Free)
+
+URL: https://yomokit.com/envelopes/wedding-invitations/
+
+Print your guest list straight onto wedding invitation envelopes: A7 for 5 × 7 invitations, A2 for RSVP cards, centred serif type. Free and private.
+
+Q: What size envelope fits a 5 × 7 invitation?
+A: An A7 envelope: 5-1/4 × 7-1/4 inches. It leaves an eighth of an inch on each side of the card.
+
+Q: Can I use a different font?
+A: The page offers a serif, a sans-serif and a typewriter face that every device has. For script lettering, download the PDF and treat it as a placement guide, or print labels instead.
+
+Q: Is my guest list private?
+A: Yes. The list is handled inside your browser and is not uploaded or stored anywhere else.
+
+## Printable Envelope Template: Print, Cut and Fold Your Own (Free)
+
+URL: https://yomokit.com/envelopes/printable-envelope-template/
+
+Make an envelope from one sheet of Letter or A4 paper. The page prints the outline, the fold lines and the address in one go; cut it out, fold and glue. Free, no sign-up.
+
+Q: Can I make a #10 or DL business envelope this way?
+A: Not from a Letter or A4 sheet: the front and the back together are taller than the paper. From Tabloid (11 × 17 in) or A3 paper, yes. Otherwise use real envelopes or address labels for those sizes.
+
+Q: What paper should I use?
+A: Ordinary copy paper works. Paper of 24 to 32 lb (90 to 120 gsm) is sturdier and less see-through.
+
+Q: Can I mail an envelope I made myself?
+A: A home-made envelope is treated like any other as long as it is closed all round and is a mailable size. The sizes on this page are all larger than the USPS minimum of 3-1/2 × 5 inches. If in doubt, ask at the post office counter.
+
+Q: Why did my envelope come out too small?
+A: The print dialog was probably set to “fit to page” or “shrink”. Set the scale to 100% or “actual size” and print again.
+
+Q: Is the address uploaded?
+A: No. The sheet is made inside your browser and nothing is sent anywhere.
+
+## Envelope Sizes Chart: #10, A7, DL, C5 and More in Inches and mm
+
+URL: https://yomokit.com/envelopes/sizes/
+
+A chart of standard envelope sizes in inches and millimetres: US commercial and announcement envelopes, ISO sizes such as DL and C5, and what fits in each.
+
+Q: What is the standard business envelope size?
+A: In the United States it is the #10 envelope, 4-1/8 × 9-1/2 inches, which holds a Letter sheet folded in thirds. Where A4 paper is used it is the DL envelope, 110 × 220 mm.
+
+Q: What size envelope do I need for a 5 × 7 card?
+A: An A7 envelope, 5-1/4 × 7-1/4 inches.
+
+Q: What is the difference between A7 and C7?
+A: They belong to different systems. A7 here is a US announcement envelope for 5 × 7 inch cards. The ISO C sizes are named after the A paper size they hold: a C5 envelope holds A5 paper, a C4 envelope holds A4.
+
+Q: Which sizes count as a letter for USPS?
+A: Envelopes up to 6-1/8 inches high and 11-1/2 inches long, no thicker than 1/4 inch, are letters. Larger ones, such as 9 × 12, are large envelopes (flats) and cost more to send.
+
+## How to Load Envelopes in a Printer and Fix Sideways Printing
+
+URL: https://yomokit.com/envelopes/how-to-load-envelopes/
+
+Which way an envelope goes into a printer, how to find out with one sheet of plain paper, and what to change when the address prints sideways or upside down.
+
+Q: Do envelopes go in face up or face down?
+A: It depends on the printer and on which tray you use; rear slots and front trays are often opposite. The plain paper test above tells you in one print.
+
+Q: Why does my printer say the paper size is wrong?
+A: The size chosen in the print dialog does not match what the printer thinks is loaded. Pick the envelope size in the dialog and, on printers with a screen, confirm the same size there.
+
+Q: Can every printer print envelopes?
+A: Most can print the common sizes such as #10 and DL. Very small, very large or very thick envelopes may not feed; labels are the fallback.
+
+# Korean pages (한국어 페이지)
+
+## Yomokit: 무료 라벨·봉투·바코드·명찰 인쇄 도구
+
+URL: https://yomokit.com/ko/
+
+엑셀 목록으로 라벨, 바코드·QR 코드 라벨, 명찰, 봉투를 인쇄하는 무료 도구 모음입니다. 설치와 가입이 필요 없고 목록은 전송되지 않습니다.
+
+## 라벨지 인쇄: 엑셀 주소록을 라벨 용지에 바로 인쇄 (무료, 설치 없음)
+
+URL: https://yomokit.com/ko/labels/
+
+엑셀 목록을 붙여 넣고 라벨 용지를 고르면 바로 인쇄됩니다. 폼텍 A4 라벨 규격 지원. 프로그램 설치와 가입이 없고 목록은 전송되지 않습니다.
+
+Q: 프로그램을 설치하거나 한글·워드의 메일 머지를 써야 하나요?
+A: 아니요. 엑셀이나 구글 스프레드시트에서 셀을 복사해 붙여 넣거나 파일을 열면 바로 배치됩니다. 설치할 것이 없습니다.
+
+Q: 엑셀 목록을 라벨지에 가장 빨리 인쇄하는 방법은 무엇인가요?
+A: 엑셀에서 행을 선택해 복사하고, 이 페이지의 상자에 붙여 넣은 다음, 포장에 적힌 라벨 용지(예: 폼텍 3108)를 고르고, 배율 100%로 인쇄를 누르면 됩니다. 이름·주소·우편번호 같은 열 제목은 알아서 주소 줄로 배치됩니다.
+
+Q: 챗GPT나 클로드 같은 AI에게 라벨을 만들어 달라고 할 수 있나요?
+A: 네. AI가 용지와 목록이 미리 채워진 링크를 만들어 줄 수 있고, 링크를 열어 미리 보기만 확인하고 인쇄하면 됩니다. 링크에서 # 뒤의 내용은 브라우저 안에만 머물고 이 사이트로 전송되지 않습니다. 링크 형식 안내(영문).
+
+Q: 정말 무료인가요?
+A: 네. 가입도, 라벨 수 제한도, 워터마크도 없습니다.
+
+Q: 주소록은 어디로 가나요?
+A: 어디로도 가지 않습니다. 브라우저 안에서만 읽고, PDF도 이 기기에서 만듭니다. 페이지가 열린 뒤에는 인터넷을 끊어도 똑같이 동작합니다.
+
+Q: 어떤 파일을 열 수 있나요?
+A: 엑셀 통합 문서(.xlsx), CSV, 텍스트 파일입니다. 한글(HWP) 표 등 다른 프로그램의 내용은 복사해서 붙여 넣으면 됩니다. 엑셀 파일은 첫 번째 시트만 읽습니다.
+
+Q: 제가 가진 라벨 용지가 목록에 없습니다.
+A: “목록에 없는 용지”를 고르고 포장에 적힌 치수(라벨 크기, 가로·세로 칸 수, 여백)를 입력하세요. 먼저 일반 종이에 테두리를 켜고 시험 인쇄해 보세요.
+
+Q: 엑셀에서 저장한 CSV의 한글이 깨지지 않나요?
+A: 엑셀이 저장하는 옛 한글 인코딩(EUC-KR)과 UTF-8을 모두 읽습니다.
+
+## 폼텍 3108 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3108/
+
+폼텍 3108 주소 라벨(99.1 mm × 38.1 mm, 14칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3108 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3108 한 칸에 얼마나 들어가나요?
+A: 99.1 mm × 38.1 mm 크기의 칸에는 이름, 주소, 우편번호까지 서너 줄 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3108은 한 장에 14칸입니다.
+
+## 폼텍 3107 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3107/
+
+폼텍 3107 주소 라벨(99.1 mm × 33.9 mm, 16칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3107 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3107 한 칸에 얼마나 들어가나요?
+A: 99.1 mm × 33.9 mm 크기의 칸에는 이름, 주소, 우편번호까지 서너 줄 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3107은 한 장에 16칸입니다.
+
+## 폼텍 3105 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3105/
+
+폼텍 3105 주소 라벨(63.5 mm × 38.1 mm, 21칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3105 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3105 한 칸에 얼마나 들어가나요?
+A: 63.5 mm × 38.1 mm 크기의 칸에는 이름, 주소, 우편번호까지 서너 줄 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3105은 한 장에 21칸입니다.
+
+## 폼텍 3114 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3114/
+
+폼텍 3114 택배·물류 라벨(99.1 mm × 67.7 mm, 8칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3114 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3114 한 칸에 얼마나 들어가나요?
+A: 99.1 mm × 67.7 mm 크기의 칸에는 큰 글씨의 주소와 상호, 주문번호 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3114은 한 장에 8칸입니다.
+
+## 폼텍 3116 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3116/
+
+폼텍 3116 택배·물류 라벨(99.1 mm × 93.1 mm, 6칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3116 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3116 한 칸에 얼마나 들어가나요?
+A: 99.1 mm × 93.1 mm 크기의 칸에는 큰 글씨의 주소와 상호, 주문번호 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3116은 한 장에 6칸입니다.
+
+## 폼텍 3118 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3118/
+
+폼텍 3118 택배·물류 라벨(99.1 mm × 140 mm, 4칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3118 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3118 한 칸에 얼마나 들어가나요?
+A: 99.1 mm × 140 mm 크기의 칸에는 큰 글씨의 주소와 상호, 주문번호 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3118은 한 장에 4칸입니다.
+
+## 폼텍 3100 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3100/
+
+폼텍 3100 소형 라벨(38.1 mm × 21.2 mm, 65칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3100 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3100 한 칸에 얼마나 들어가나요?
+A: 38.1 mm × 21.2 mm 크기의 칸에는 짧은 이름이나 가격, 관리 번호 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3100은 한 장에 65칸입니다.
+
+## 폼텍 3130 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3130/
+
+폼텍 3130 전지 라벨(210 mm × 297 mm, 1칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3130 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3130 한 칸에 얼마나 들어가나요?
+A: 210 mm × 297 mm 크기의 칸에는 한 장 전체에 큰 내용 하나 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+## 폼텍 3112 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3112/
+
+폼텍 3112 택배·물류 라벨(63.5 mm × 70 mm, 12칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3112 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3112 한 칸에 얼마나 들어가나요?
+A: 63.5 mm × 70 mm 크기의 칸에는 큰 글씨의 주소와 상호, 주문번호 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3112은 한 장에 12칸입니다.
+
+## 폼텍 3120 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3120/
+
+폼텍 3120 택배·물류 라벨(200 mm × 140 mm, 2칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3120 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3120 한 칸에 얼마나 들어가나요?
+A: 200 mm × 140 mm 크기의 칸에는 큰 글씨의 주소와 상호, 주문번호 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3120은 한 장에 2칸입니다.
+
+## 폼텍 3203 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/formtec-3203/
+
+폼텍 3203 택배·물류 라벨(200 mm × 93 mm, 3칸)에 엑셀 목록을 그대로 인쇄합니다. 설치·가입 없이 무료이고, 목록은 브라우저 밖으로 나가지 않습니다.
+
+Q: 폼텍 3203 양식은 무료인가요?
+A: 네. 가입도, 매수 제한도, 워터마크도 없습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 목록은 브라우저 안에서만 읽고 배치하며, PDF도 이 기기에서 만듭니다. 붙여 넣거나 연 내용은 어떤 서버로도 보내지 않습니다.
+
+Q: 폼텍 3203 한 칸에 얼마나 들어가나요?
+A: 200 mm × 93 mm 크기의 칸에는 큰 글씨의 주소와 상호, 주문번호 정도가 알맞습니다. 내용이 더 많으면 글자를 자동으로 줄여 칸 안에 맞춥니다.
+
+Q: 인쇄가 조금 어긋납니다.
+A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
+
+Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3203은 한 장에 3칸입니다.
+
+## 엑셀 주소록 라벨 인쇄: 메일 머지 없이 붙여넣기만으로 (무료)
+
+URL: https://yomokit.com/ko/labels/excel/
+
+엑셀에서 행을 복사해 붙여 넣고 라벨 용지를 고르면 인쇄됩니다. 한글·워드 메일 머지도, 라벨 프로그램 설치도 필요 없습니다.
+
+Q: 일부 행만 인쇄할 수 있나요?
+A: 원하는 행만 선택해 복사하거나, 엑셀에서 필터를 건 뒤 보이는 행을 복사하면 됩니다.
+
+Q: 받는 사람 이름 뒤에 “귀하”를 붙일 수 있나요?
+A: 네. “글자 배치”에서 {이름} 뒤에 귀하라고 적으면 모든 라벨에 붙습니다.
+
+Q: 엑셀 파일이 업로드되나요?
+A: 아니요. 파일은 이 기기의 브라우저가 직접 읽으며 어디로도 전송되지 않습니다.
+
+## 같은 내용 라벨 한 장 가득 인쇄: 보내는 사람 주소·이름 스티커 (무료)
+
+URL: https://yomokit.com/ko/labels/same-label/
+
+내용을 한 번 입력하면 라벨 용지의 모든 칸에 같은 내용이 인쇄됩니다. 보내는 사람 주소, 이름 스티커, 취급주의 라벨에 씁니다.
+
+Q: 그림이나 로고를 넣을 수 있나요?
+A: 아직은 글자만 인쇄됩니다.
+
+Q: 한 장에 두 사람 이름을 나눠 인쇄할 수 있나요?
+A: 네. “목록”으로 바꿔 이름을 한 줄에 하나씩 적고 “라벨마다 인쇄 매수”를 정하면 됩니다.
+
+## 바코드 라벨 만들기: 엑셀 상품코드로 바코드 스티커 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/barcode/
+
+엑셀의 상품코드를 붙여 넣으면 바코드로 바꿔 라벨 용지에 인쇄합니다. Code 128, EAN-13, UPC-A를 지원하고 설치·가입 없이 무료입니다. 목록은 전송되지 않습니다.
+
+Q: 어떤 바코드를 골라야 하나요?
+A: 재고나 비품을 관리하는 용도라면 Code 128을 고르세요. 영문과 숫자를 그대로 넣을 수 있습니다. 매장 계산대에서 찍는 상품에는 EAN-13을 씁니다.
+
+Q: 판매용 바코드 번호도 만들어 주나요?
+A: 아니요. 이 도구는 가지고 있는 번호를 바코드로 인쇄만 합니다. 매장에서 쓰는 상품 바코드 번호는 GS1 Korea(대한상공회의소 유통물류진흥원)에서 발급받아야 합니다.
+
+Q: 한글을 바코드에 넣을 수 있나요?
+A: 막대 바코드에는 넣을 수 없습니다. 한글이 필요하면 QR 코드를 고르세요. 바코드 옆에 글자로 인쇄되는 상품명은 한글이어도 됩니다.
+
+Q: 인쇄한 바코드가 읽히지 않습니다.
+A: 인쇄 배율이 100%인지 먼저 확인하세요. 그다음 더 큰 라벨로 바꾸거나 값을 짧게 줄여 보세요. 막대가 번졌다면 인쇄 품질을 높이거나 레이저 프린터를 써 보세요.
+
+Q: 같은 바코드를 여러 장 인쇄하려면요?
+A: 4단계의 “라벨마다 인쇄 매수”를 정하면 목록의 각 줄이 그만큼 반복됩니다.
+
+Q: 상품 목록이 서버에 저장되나요?
+A: 아니요. 바코드는 브라우저 안에서 만들어지고 목록은 어디로도 전송되지 않습니다.
+
+## QR 코드 라벨 만들기: 엑셀 링크 목록을 QR 스티커로 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/qr-code/
+
+링크나 글자가 든 엑셀 목록을 붙여 넣으면 한 칸에 하나씩 QR 코드로 인쇄합니다. 설치·가입 없이 무료이고, QR 코드는 기기 안에서 만들어지며 만료되지 않습니다.
+
+Q: QR 코드가 나중에 만료되나요?
+A: 아니요. 링크가 코드 안에 직접 들어 있어서, 그 링크가 살아 있는 한 계속 쓸 수 있습니다.
+
+Q: 얼마나 작게 인쇄할 수 있나요?
+A: 짧은 링크라면 가로세로 1.5~2cm 정도까지는 휴대폰으로 잘 읽힙니다. 내용이 길면 더 크게 인쇄해야 합니다.
+
+Q: 링크 말고 글자도 넣을 수 있나요?
+A: 네. 한글을 포함한 글자를 그대로 넣을 수 있습니다. 휴대폰으로 찍으면 그 글자가 보입니다.
+
+Q: QR 코드 가운데에 로고를 넣을 수 있나요?
+A: 아직은 넣을 수 없습니다. 검은색 QR 코드와 글자만 인쇄됩니다.
+
+Q: 링크 목록이 서버에 저장되나요?
+A: 아니요. QR 코드는 브라우저 안에서 만들어지고 목록은 어디로도 전송되지 않습니다.
+
+## 명찰·이름표 만들기: 엑셀 명단으로 명찰 속지 인쇄 (무료)
+
+URL: https://yomokit.com/ko/labels/name-badge/
+
+참가자 명단을 붙여 넣으면 명찰 케이스 속지 크기에 맞춰 이름표를 인쇄합니다. 이름은 크게, 소속은 작게 들어갑니다. 설치·가입 없이 무료이고 명단은 전송되지 않습니다.
+
+Q: 속지 크기를 모르겠습니다.
+A: 케이스에 든 종이 속지를 자로 재세요. 속지가 없으면 케이스 안쪽의 가로와 세로를 재서 1~2mm 작게 넣으면 됩니다.
+
+Q: 이름만 크게 할 수 있나요?
+A: 네. 이 페이지에서는 “첫 줄만 크게”가 켜져 있어 첫 줄이 크게, 나머지 줄은 작게 인쇄됩니다. 끄면 모든 줄이 같은 크기가 됩니다.
+
+Q: 행사 당일에 온 사람 명찰을 추가로 만들려면요?
+A: “같은 내용”을 누르고 이름을 적은 뒤 한 장만 인쇄하거나, 명단에 줄을 더해 다시 인쇄하세요.
+
+Q: 한 사람 것을 여러 장 인쇄할 수 있나요?
+A: 4단계의 “라벨마다 인쇄 매수”를 정하면 명단의 각 줄이 그만큼 반복됩니다.
+
+Q: 참가자 명단이 서버에 저장되나요?
+A: 아니요. 명단은 브라우저 안에서만 처리되고 어디로도 전송되지 않습니다.
+
+## 청첩장 주소 라벨 인쇄: 하객 명단 엑셀로 봉투 라벨 만들기 (무료)
+
+URL: https://yomokit.com/ko/labels/wedding/
+
+엑셀로 정리한 하객 명단을 붙여 넣어 청첩장 봉투용 주소 라벨을 한 번에 인쇄합니다. 설치·가입 없이 무료이고 명단은 전송되지 않습니다.
+
+Q: 하객 명단이 업로드되나요?
+A: 아니요. 명단은 브라우저 안에서만 읽으며 기기 밖으로 나가지 않습니다.
+
+Q: 나중에 추가된 하객만 따로 인쇄할 수 있나요?
+A: 네. 추가된 줄만 붙여 넣고, 쓰다 남은 용지의 빈 첫 칸 번호를 “몇 번째 칸부터 인쇄”에 넣으면 됩니다.
+
+Q: 투명 라벨에도 인쇄되나요?
+A: 네. 칸 규격이 같으면 흰색이든 투명이든 같은 방식으로 인쇄됩니다.
+
+## 라벨지 인쇄가 밀릴 때: 칸에 맞게 인쇄하는 방법
+
+URL: https://yomokit.com/ko/labels/alignment/
+
+라벨 인쇄가 칸에서 벗어나는 원인 네 가지와 해결 방법. 인쇄 배율, 용지 크기, 급지, 그리고 몇 mm 옮길지 알려 주는 눈금 시험지.
+
+Q: 위쪽은 맞는데 아래쪽이 어긋납니다.
+A: 페이지가 축소되어 인쇄되고 있습니다. 배율을 100% 또는 “실제 크기”로 바꾸세요.
+
+Q: 전체가 같은 만큼 한쪽으로 쏠립니다.
+A: 프린터의 인쇄 시작 위치 차이입니다. 위치 미세 조정으로 그만큼 옮기면 됩니다.
+
+Q: 몇 mm를 옮겨야 하는지 어떻게 아나요?
+A: 라벨 인쇄 도구의 “인쇄 위치 미세 조정”에서 눈금 시험지를 인쇄하세요. 라벨 용지와 겹쳐 보면 실제 칸 가장자리가 가리키는 숫자가 넣을 값입니다.
+
+Q: 종이 가장자리의 글자가 잘립니다.
+A: 대부분의 프린터는 종이 바깥쪽 3~5mm에는 인쇄하지 못합니다. 여백이 있는 라벨 규격을 쓰세요.
+
+## 라벨지 규격표: 폼텍 라벨 크기와 칸 수 한눈에 보기
+
+URL: https://yomokit.com/ko/labels/sizes/
+
+폼텍 라벨지와 A4 라벨 용지의 칸 크기, 칸 수, 여백을 정리한 규격표입니다. 용지를 고르면 그 규격에 맞춰 엑셀 목록을 바로 인쇄할 수 있습니다.
+
+Q: 주소 라벨에는 어떤 규격을 쓰나요?
+A: 폼텍이 주소용으로 분류한 규격은 3108(14칸, 99.1 × 38.1 mm), 3107(16칸), 3105(21칸)입니다. 주소가 길면 칸이 큰 14칸이, 짧으면 21칸이 알맞습니다.
+
+Q: 폼텍이 아닌 다른 회사 라벨지도 되나요?
+A: 칸 크기와 칸 수가 같으면 됩니다. 포장에 적힌 호환 번호를 확인하고, 처음에는 일반 종이에 칸 테두리를 인쇄해 용지와 겹쳐 보세요.
+
+Q: 목록에 없는 용지는 어떻게 인쇄하나요?
+A: 칸 하나의 가로·세로, 가로와 세로 칸 수, 종이 위쪽과 왼쪽 가장자리에서 첫 칸까지의 거리, 칸 사이 간격을 자로 재서 “목록에 없는 용지”에 입력하면 됩니다.
+
+## Yomokit 소개와 문의 방법
+
+URL: https://yomokit.com/ko/about/
+
+Yomokit을 만드는 사람, 연락 방법, 상표와 출처 안내입니다. 라벨 규격 추가 요청도 여기로 보내 주세요.
+
+## 개인정보 처리 안내
+
+URL: https://yomokit.com/ko/privacy/
+
+Yomokit 웹사이트가 데이터를 어떻게 다루는지 안내합니다. 붙여 넣은 목록은 브라우저 밖으로 나가지 않습니다.
+
+## 봉투 인쇄: 엑셀 주소록을 편지봉투에 바로 인쇄 (무료, 설치 없음)
+
+URL: https://yomokit.com/ko/envelopes/
+
+주소 한 건이나 엑셀 주소록을 편지봉투에 바로 인쇄합니다. 소봉투·중봉투·대봉투 규격 지원, 프로그램 설치와 가입 없이 무료이며 주소록은 전송되지 않습니다.
+
+Q: 봉투에 주소를 어떻게 인쇄하나요?
+A: 봉투 규격을 고르고 주소를 입력하거나 목록을 붙여 넣은 뒤 인쇄를 누르면 됩니다. 인쇄 창에서 용지 크기를 같은 봉투 규격으로 고르고 배율은 100%로 두세요. 봉투를 넣는 방향은 프린터마다 다릅니다.
+
+Q: 엑셀 주소록으로 봉투를 인쇄할 수 있나요?
+A: 네. 셀을 복사해 붙여 넣거나 엑셀·CSV 파일을 열면 한 줄이 봉투 한 장이 됩니다. 자세한 순서는 엑셀 주소록으로 봉투 인쇄하기에 있습니다.
+
+Q: 봉투가 없는데 인쇄할 수 있나요?
+A: 작은 봉투라면 됩니다. 봉투 규격 아래의 “봉투가 없을 때”를 켜면 A4 용지에 봉투 도안과 주소가 함께 인쇄되고, 자르고 접어 풀로 붙이면 봉투가 됩니다. A4로 봉투 만드는 방법을 참고하세요.
+
+Q: 주소가 옆으로 누워서 나오거나 엉뚱한 곳에 찍힙니다.
+A: 프린터마다 봉투를 받아들이는 방향이 다릅니다. “용지 방향”에서 세로 용지를 고르고 한 장만 시험해 보세요. 글자가 거꾸로면 다른 세로 용지를 고르고, 조금만 어긋나면 “주소 위치 옮기기”로 맞추면 됩니다.
+
+Q: 우편번호는 어디에 인쇄되나요?
+A: 받는 사람 우편번호는 주소와 이름 아래, 오른쪽 끝에서 20mm 지점에 맞춰 오른쪽 정렬로 인쇄됩니다. 우체국 규격대로 주소, 상세 주소, 이름, 우편번호 순서이며, 우편번호는 윗줄과 4mm 이상 띄우고 밑에서 17mm까지인 기계 처리용 자리 위에 둡니다. 주소 묶음은 우편번호 바로 위, 봉투 오른쪽 아래에 놓입니다. 보내는 사람은 왼쪽 위 40mm 안에 찍고, 우편번호는 주소 아래 줄에 들어갑니다. 봉투에 미리 인쇄된 우편번호 칸에 숫자를 맞춰 넣지는 않습니다.
+
+Q: 주소록이 어딘가로 전송되나요?
+A: 아니요. 이 페이지는 브라우저 안에서만 작동하고, 목록을 보낼 서버가 없습니다. 보내는 사람 주소는 “기억하기”를 켜 둔 동안만 이 기기의 브라우저에 저장됩니다.
+
+Q: 한글이나 워드 양식이 필요한가요?
+A: 필요 없습니다. 설치할 프로그램도, 내려받을 서식도 없습니다. 봉투 한 장이 봉투 크기 그대로 한 쪽으로 만들어집니다.
+
+Q: 대봉투가 프린터에 들어가지 않습니다.
+A: 대봉투는 A4보다 폭이 넓어 일반 프린터에는 들어가지 않는 경우가 많습니다. 라벨 인쇄 도구로 주소를 라벨지에 인쇄해 붙이는 편이 간단합니다.
+
+## 소봉투 인쇄: 엑셀 주소록을 소봉투(220 × 105 mm)에 바로 인쇄
+
+URL: https://yomokit.com/ko/envelopes/kr-small/
+
+소봉투(220 × 105 mm)에 받는 사람과 보내는 사람 주소를 바로 인쇄합니다. 엑셀 주소록 붙여넣기, 설치와 가입 없이 무료이며 주소는 전송되지 않습니다.
+
+Q: 소봉투 크기는 얼마인가요?
+A: 소봉투는 220 × 105 mm입니다. A4를 3단으로 접은 것이 들어갑니다.
+
+Q: 소봉투를 프린터에 어떻게 넣나요?
+A: 프린터마다 다릅니다. 용지함이나 수동 급지대에 봉투 그림이 있으면 그 방향대로 넣으면 됩니다. 봉투 넣는 방향 안내에 A4 한 장으로 확인하는 방법이 있습니다.
+
+Q: 주소가 옆으로 누워서 인쇄됩니다.
+A: “용지 방향”에서 세로 용지를 고르고 한 장만 시험해 보세요. 봉투를 짧은 쪽부터 받아들이는 프린터는 용지를 90도 돌려야 합니다.
+
+Q: 엑셀 주소록으로 인쇄할 수 있나요?
+A: 네. 줄을 붙여 넣거나 파일을 열면 한 줄이 봉투 한 장이 됩니다. 엑셀 주소록으로 봉투 인쇄하기를 참고하세요.
+
+## 중봉투 인쇄: 엑셀 주소록을 중봉투(260 × 190 mm)에 바로 인쇄
+
+URL: https://yomokit.com/ko/envelopes/kr-medium/
+
+중봉투(260 × 190 mm)에 받는 사람과 보내는 사람 주소를 바로 인쇄합니다. 엑셀 주소록 붙여넣기, 설치와 가입 없이 무료이며 주소는 전송되지 않습니다.
+
+Q: 중봉투 크기는 얼마인가요?
+A: 중봉투는 260 × 190 mm입니다. A4를 반으로 접은 것이 들어갑니다.
+
+Q: 중봉투를 프린터에 어떻게 넣나요?
+A: 프린터마다 다릅니다. 용지함이나 수동 급지대에 봉투 그림이 있으면 그 방향대로 넣으면 됩니다. 봉투 넣는 방향 안내에 A4 한 장으로 확인하는 방법이 있습니다.
+
+Q: 주소가 옆으로 누워서 인쇄됩니다.
+A: “용지 방향”에서 세로 용지를 고르고 한 장만 시험해 보세요. 봉투를 짧은 쪽부터 받아들이는 프린터는 용지를 90도 돌려야 합니다.
+
+Q: 엑셀 주소록으로 인쇄할 수 있나요?
+A: 네. 줄을 붙여 넣거나 파일을 열면 한 줄이 봉투 한 장이 됩니다. 엑셀 주소록으로 봉투 인쇄하기를 참고하세요.
+
+## 대봉투 인쇄: 엑셀 주소록을 대봉투(330 × 245 mm)에 바로 인쇄
+
+URL: https://yomokit.com/ko/envelopes/kr-large/
+
+대봉투(330 × 245 mm)에 받는 사람과 보내는 사람 주소를 바로 인쇄합니다. 엑셀 주소록 붙여넣기, 설치와 가입 없이 무료이며 주소는 전송되지 않습니다.
+
+Q: 대봉투 크기는 얼마인가요?
+A: 대봉투는 330 × 245 mm입니다. A4를 접지 않고이 들어갑니다.
+
+Q: 대봉투를 일반 프린터로 인쇄할 수 있나요?
+A: 대부분 어렵습니다. A4보다 폭이 넓어서 넓은 용지를 넣을 수 있는 프린터에서만 됩니다. 라벨 인쇄 도구로 주소를 라벨지에 인쇄해 붙이는 방법이 간단합니다.
+
+Q: 주소가 옆으로 누워서 인쇄됩니다.
+A: “용지 방향”에서 세로 용지를 고르고 한 장만 시험해 보세요. 봉투를 짧은 쪽부터 받아들이는 프린터는 용지를 90도 돌려야 합니다.
+
+Q: 엑셀 주소록으로 인쇄할 수 있나요?
+A: 네. 줄을 붙여 넣거나 파일을 열면 한 줄이 봉투 한 장이 됩니다. 엑셀 주소록으로 봉투 인쇄하기를 참고하세요.
+
+## 엑셀 주소록으로 봉투 인쇄하기: 메일 머지 없이 붙여넣기만 (무료)
+
+URL: https://yomokit.com/ko/envelopes/from-excel/
+
+엑셀 주소록의 셀을 복사해 붙여 넣으면 한 줄이 봉투 한 장으로 인쇄됩니다. 한글·워드 서식과 메일 머지 없이, 설치와 가입 없이 무료로 씁니다.
+
+Q: 구글 스프레드시트도 되나요?
+A: 네. 셀을 복사해 같은 방법으로 붙여 넣거나, CSV 또는 엑셀 파일로 내려받아 열면 됩니다.
+
+Q: 한 번에 몇 장까지 되나요?
+A: 한 번에 2,000장까지 됩니다. 다만 프린터에는 봉투를 보통 10~20장씩만 넣을 수 있어서 나눠 넣게 됩니다.
+
+Q: 엑셀 파일이 서버로 올라가나요?
+A: 아니요. 파일은 사용 중인 브라우저가 직접 읽습니다. 보낼 서버가 없으므로 어디에도 전송되지 않습니다.
+
+Q: 같은 주소록으로 라벨을 인쇄할 수도 있나요?
+A: 네. 라벨 인쇄 도구에 같은 줄을 붙여 넣으면 라벨지에 인쇄됩니다. 두껍거나 큰 봉투에는 라벨이 더 쉽습니다.
+
+## 봉투 도안 인쇄: A4·B4·A3 한 장으로 주소까지 인쇄된 봉투 만들기 (무료)
+
+URL: https://yomokit.com/ko/envelopes/make-envelope/
+
+A4 용지에 봉투 도안과 주소를 함께 인쇄해, 자르고 접어 풀로 붙이면 봉투가 됩니다. 봉투가 없거나 프린터에 봉투가 들어가지 않을 때 씁니다. 무료, 설치·가입 없음.
+
+Q: 소봉투(규격봉투)도 A4로 만들 수 있나요?
+A: A4 한 장으로는 안 됩니다. 앞면과 뒷면만으로 세로 210 mm가 필요해서 덮개를 넣을 자리가 없습니다. B4나 A3 용지로는 소봉투를 만들 수 있고, A4로는 가로가 같은 긴 봉투(220 × 92 mm)나 C6(162 × 114 mm)를 만들 수 있습니다.
+
+Q: 어떤 종이를 써야 하나요?
+A: 일반 복사 용지(80g)로도 됩니다. 100~120g 종이가 더 튼튼하고 속이 덜 비칩니다.
+
+Q: 직접 만든 봉투도 우편으로 보낼 수 있나요?
+A: C6 크기(162 × 114 mm)는 우체국 규격 우편물 크기(가로 140~235 mm, 세로 90~130 mm) 안입니다. 옆과 덮개가 떨어지지 않게 풀로 잘 붙이세요. 접수가 걱정되면 우체국 창구에서 확인하는 것이 확실합니다.
+
+Q: 봉투가 도안보다 작게 나왔어요.
+A: 인쇄 창에서 “용지에 맞춤”이나 “축소”가 켜져 있었을 가능성이 큽니다. 배율을 100%(실제 크기)로 바꿔 다시 인쇄하세요.
+
+Q: 주소가 서버로 전송되나요?
+A: 아니요. 도안은 브라우저 안에서 만들어지며 어디에도 전송되지 않습니다.
+
+## 봉투 규격 사이즈 표: 소봉투·중봉투·대봉투와 국제 규격 크기
+
+URL: https://yomokit.com/ko/envelopes/sizes/
+
+소봉투(규격봉투), 중봉투, 대봉투의 크기와 들어가는 용지, DL·C5·C4 같은 국제 규격과 미국 규격 봉투 크기를 밀리미터와 인치로 정리한 표입니다.
+
+Q: 규격봉투 크기는 얼마인가요?
+A: 흔히 규격봉투나 소봉투라고 부르는 편지봉투는 220 × 105 mm입니다. A4를 3단으로 접으면 들어갑니다.
+
+Q: A4를 접지 않고 넣으려면 어떤 봉투가 필요한가요?
+A: 대봉투(330 × 245 mm)나 국제 규격 C4(229 × 324 mm)를 씁니다.
+
+Q: A4를 반으로 접으면 어떤 봉투에 들어가나요?
+A: 중봉투(260 × 190 mm)나 국제 규격 C5(162 × 229 mm)에 들어갑니다.
+
+## 프린터에 봉투 넣는 방향과 옆으로 인쇄될 때 해결 방법
+
+URL: https://yomokit.com/ko/envelopes/how-to-load-envelopes/
+
+프린터에 봉투를 어느 방향으로 넣는지 A4 한 장으로 확인하는 방법과, 주소가 옆으로 눕거나 거꾸로 인쇄될 때 바꿔야 할 설정을 정리했습니다.
+
+Q: 봉투는 인쇄면을 위로 넣나요, 아래로 넣나요?
+A: 프린터와 급지 위치에 따라 다릅니다. 뒤쪽 급지구와 앞쪽 용지함이 서로 반대인 경우가 많습니다. 위의 A4 시험으로 한 번에 알 수 있습니다.
+
+Q: 용지 크기가 맞지 않는다는 오류가 납니다.
+A: 인쇄 창에서 고른 크기와 프린터가 알고 있는 용지가 다를 때 나옵니다. 인쇄 창에서 봉투 규격을 고르고, 화면이 있는 프린터라면 프린터에서도 같은 크기로 확인해 주세요.
+
+Q: 모든 프린터가 봉투를 인쇄할 수 있나요?
+A: 소봉투 같은 흔한 규격은 대부분 됩니다. 아주 작거나 크거나 두꺼운 봉투는 급지가 안 될 수 있으며, 그럴 때는 라벨이 대안입니다.

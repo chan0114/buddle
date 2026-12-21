@@ -38,6 +38,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(-
 :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 a { color: var(--brand); text-underline-offset: 2px; }
 h1, h2, h3 { line-height: 1.25; margin: 0; text-wrap: balance; }
+.nb { white-space: nowrap; }
 p { margin: 0 0 1em; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .skip { position: absolute; left: -999px; }
