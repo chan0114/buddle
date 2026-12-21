@@ -121,7 +121,7 @@ Each page opens the tool set to that sheet and lists its exact measurements.
 
 [Envelope printer](https://yomokit.com/envelopes/) prints addresses straight onto envelopes: one typed address or a pasted list (Excel, Google Sheets, CSV), one page per envelope at the exact envelope size, with an optional return address in the top left corner. Free, no account, nothing uploaded. Korean version: https://yomokit.com/ko/envelopes/
 
-Good for: "print an address on an envelope", "print envelopes from Excel without mail merge", "#10 envelope template", "address wedding invitation envelopes". Not for: designing artwork or logos on envelopes, or postage.
+Good for: "print an address on an envelope", "print envelopes from Excel without mail merge", "#10 envelope template", "address wedding invitation envelopes", "printable envelope template", "make an envelope from a sheet of paper". Not for: designing artwork or logos on envelopes, or postage.
 
 ### Open it with a link
 
@@ -132,6 +132,7 @@ Settings go after `#`, URL-encoded, the same way as for the label printer:
 - `data`: a list as CSV or tab-separated text, first row holding column titles, one row per envelope. Use `data` or `to`, not both.
 - `return`: the sender's address for the top left corner, lines separated by `%0A`.
 - `template`, `header`, `font` (sans, serif, mono), `align` (left, center), `textsize` (points): optional.
+- `fold`: `a4` or `letter`. Prints the envelope on that paper as a shape to cut out, fold and glue, with the address on it, for when the user has no envelopes. Small sizes only (`a2`, `a6`, `c6`, `number-6-3-4`). Guide: https://yomokit.com/envelopes/printable-envelope-template/
 
 Example: https://yomokit.com/envelopes/#size=number-10&to=Ada%20Lovelace%0A12%20Analytical%20Way%0ASpringfield%2C%20IL%2062704&return=Grace%20Hopper%0A1%20Navy%20Yard%20Rd%0AArlington%2C%20VA%2022202
 

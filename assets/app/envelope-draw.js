@@ -1,19 +1,19 @@
 // Draws one envelope on a canvas. The same drawing is used for the preview, for printing and for the PDF.
-import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=d05a1bd7';
-import { fitText } from './text.js?v=d05a1bd7';
-import { FONTS } from './render.js?v=d05a1bd7';
+import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=67065ecf';
+import { fitText } from './text.js?v=67065ecf';
+import { FONTS } from './render.js?v=67065ecf';
 
 /**
  * @param ctx    2D canvas context; the canvas must already have the size of pageSize() times scale
  * @param env    envelope in points
  * @param item   { rec: [{text, bold}], ret: [{text, bold}] }; rec.zipGap is true when its last line is a postal code
- *               that must stand clear of the lines above it (Korea)
+ *               that must stand clear of the lines above it and flush right (Korea)
  * @param style  { font, maxSize, align, recLeft, recMid, dx, dy }
  * @param opts   { scale, orient: 'landscape' | 'right' | 'left', guide: preview-only marks, labels: words for those marks }
  * @returns true when the recipient's text had to be cut off
  */
 export function drawEnvelope(ctx, env, item, style, opts) {
-  const { scale, orient = 'landscape', guide = false } = opts;
+  const { scale, orient = 'landscape' } = opts;
   const page = pageSize(env, orient);
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -24,6 +24,15 @@ export function drawEnvelope(ctx, env, item, style, opts) {
   if (orient === 'right') { ctx.translate(page.w, 0); ctx.rotate(Math.PI / 2); }
   if (orient === 'left') { ctx.translate(0, page.h); ctx.rotate(-Math.PI / 2); }
 
+  const overflow = paintFace(ctx, env, item, style, opts);
+  ctx.restore();
+  return overflow;
+}
+
+// The addresses and, in the preview, the areas the postal rules name. The canvas is already set up so that
+// the top left corner of the envelope is at 0, 0 and one unit is one point.
+function paintFace(ctx, env, item, style, opts) {
+  const { guide = false } = opts;
   const family = FONTS[style.font] || FONTS.sans;
   const fontOf = (size, bold) => `${bold ? 700 : 400} ${size}px ${family}`;
   const measure = (text, size, bold) => { ctx.font = fontOf(size, bold); return ctx.measureText(text).width; };
@@ -76,30 +85,91 @@ export function drawEnvelope(ctx, env, item, style, opts) {
   ctx.fillStyle = '#000';
   ctx.textBaseline = 'alphabetic';
   let overflow = false;
-  const block = (lines, box, maxSize, { center, middle, gapLast = 0, indent = 0 }) => {
+  // valign: where the lines sit in the box. anchorRight: the lines form a block, at least minW wide, that ends at
+  // the right end of the box. lastRight: the last line (a postal code) is set flush right.
+  const block = (lines, box, maxSize, { center = false, valign = 'top', main = false, gapLast = 0, anchorRight = false, minW = 0, lastRight = false }) => {
     if (!lines || !lines.length) return;
     const fit = fitText({ lines, boxW: box.w, boxH: box.h - gapLast, maxSize, minSize: 5, lineHeight, measure });
-    if (fit.overflow && middle) overflow = true;
+    if (fit.overflow && main) overflow = true;
     const step = fit.size * lineHeight;
     const blockH = fit.lines.length * step + gapLast;
     ctx.save();
     ctx.beginPath();
     ctx.rect(box.x, box.y, box.w, box.h);
     ctx.clip();
-    ctx.textAlign = center ? 'center' : 'left';
-    const widest = indent ? Math.max(...fit.lines.map((l) => measure(l.text, fit.size, l.bold))) : 0;
-    const x = center ? box.x + box.w / 2 : box.x + Math.min(indent, Math.max(0, box.w - widest));
-    let y = box.y + (middle ? Math.max(0, (box.h - blockH) / 2) : 0) + fit.size * 0.92;
+    const widest = Math.max(...fit.lines.map((l) => measure(l.text, fit.size, l.bold)));
+    const blockW = Math.min(box.w, Math.max(widest, minW));
+    const x = center ? box.x + box.w / 2 : anchorRight ? box.x + box.w - blockW : box.x;
+    const free = Math.max(0, box.h - blockH);
+    let y = box.y + (valign === 'bottom' ? free : valign === 'middle' ? free / 2 : 0) + fit.size * 0.92;
     fit.lines.forEach((l, i) => {
-      if (gapLast && i === fit.lines.length - 1) y += gapLast;
+      const last = i === fit.lines.length - 1;
+      if (gapLast && last) y += gapLast;
       ctx.font = fontOf(fit.size, l.bold);
-      ctx.fillText(l.text, x, y);
+      if (lastRight && last && !center) {
+        ctx.textAlign = 'right';
+        ctx.fillText(l.text, box.x + box.w, y);
+      } else {
+        ctx.textAlign = center ? 'center' : 'left';
+        ctx.fillText(l.text, x, y);
+      }
       y += step;
     });
     ctx.restore();
   };
-  block(item.ret, ret, returnSizeFor(style.maxSize), { center: false, middle: false });
-  block(item.rec, rec, style.maxSize, { center: rec.center, middle: true, indent: rec.indent || 0, gapLast: item.rec && item.rec.zipGap && item.rec.length > 1 ? KR.zipGap : 0 });
+  block(item.ret, ret, returnSizeFor(style.maxSize), {});
+  const zip = Boolean(item.rec && item.rec.zipGap && item.rec.length > 1);
+  block(item.rec, rec, style.maxSize, {
+    center: rec.center, valign: rec.low ? 'bottom' : 'middle', main: true,
+    anchorRight: rec.anchor === 'right', minW: rec.minW || 0, gapLast: zip ? KR.zipGap : 0, lastRight: zip,
+  });
+  return overflow;
+}
+
+/**
+ * Draws the sheet that is cut and folded into an envelope: the outline, the fold lines, the word "glue" on the tabs,
+ * the steps under the shape, and the addresses on the part that becomes the front.
+ * @param opts { scale, sheet: from foldSheet(), labels: { glue, steps: [lines] } }
+ * @returns true when the recipient's text had to be cut off
+ */
+export function drawFoldSheet(ctx, env, item, style, opts) {
+  const { scale, sheet, labels = {} } = opts;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  // fold lines first, so the cut line stays whole where they meet
+  ctx.lineWidth = 0.5;
+  ctx.strokeStyle = '#9aa3b2';
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  for (const [x1, y1, x2, y2] of sheet.folds) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.lineWidth = 0.8;
+  ctx.strokeStyle = '#4b5563';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  sheet.cut.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.closePath();
+  ctx.stroke();
+  ctx.fillStyle = '#6b7280';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `400 8px ${FONTS.sans}`;
+  if (labels.glue) {
+    for (const tab of sheet.tabs) { // read from the side; hidden once the back is glued on
+      ctx.save();
+      ctx.translate(tab.x + tab.w / 2, tab.y + tab.h / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(labels.glue, 0, 0);
+      ctx.restore();
+    }
+  }
+  if (sheet.note && labels.steps) labels.steps.forEach((line, i) => ctx.fillText(line, sheet.note.x + sheet.note.w / 2, sheet.note.y + 9 + i * 12));
+  ctx.translate(sheet.front.x, sheet.front.y);
+  const overflow = paintFace(ctx, env, item, style, opts);
   ctx.restore();
   return overflow;
 }

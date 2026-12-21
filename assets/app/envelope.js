@@ -1,11 +1,11 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize } from './envelope-layout.js?v=d05a1bd7';
-import { drawEnvelope } from './envelope-draw.js?v=d05a1bd7';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=d05a1bd7';
-import { readXlsx, decodeText } from './xlsx.js?v=d05a1bd7';
-import { grayPixels } from './render.js?v=d05a1bd7';
-import { PdfWriter } from './pdf.js?v=d05a1bd7';
-import { parseLink, buildLink } from './link.js?v=d05a1bd7';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=67065ecf';
+import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=67065ecf';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=67065ecf';
+import { readXlsx, decodeText } from './xlsx.js?v=67065ecf';
+import { grayPixels } from './render.js?v=67065ecf';
+import { PdfWriter } from './pdf.js?v=67065ecf';
+import { parseLink, buildLink } from './link.js?v=67065ecf';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -31,6 +31,11 @@ const state = {
   })(),
   custom: saved.custom || (boot.locale === 'en' ? { unit: 'in', w: 9.5, h: 4.125 } : { unit: 'mm', w: 220, h: 105 }),
   orient: ['landscape', 'right', 'left'].includes(saved.orient) ? saved.orient : 'landscape',
+  // fold: print on plain paper, as a shape that is cut out and folded into the envelope
+  fold: root.dataset.fold ? true : !!saved.fold,
+  foldGiven: !!root.dataset.fold, // switched on by the page or a link, not by the visitor
+  foldTouched: false,
+  paper: PAPERS[saved.paper] ? saved.paper : boot.place.paper,
   mode: root.dataset.mode === 'list' ? 'list' : 'one',
   // each address is typed either into separate boxes (name, address, postal code) or as free text
   free: { one: false, return: !!savedReturn.free },
@@ -57,6 +62,8 @@ function persist() {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       sizes: { ...(saved.sizes || {}), ...(root.dataset.lock ? {} : { [boot.locale]: state.sizeId }) },
       custom: state.custom, orient: state.orient, style, nudge: state.nudge,
+      // a page or a link that switches folding on does not switch it on for later visits
+      fold: state.foldGiven && !state.foldTouched ? !!saved.fold : state.fold, paper: state.paper,
       sizeTouched: state.sizeTouched && !transient.has('maxSize'),
       useReturn: $('use-return').checked,
       remember: state.keepSaved ? saved.remember !== false : state.remember,
@@ -287,7 +294,24 @@ function scene() {
   const problems = checkEnvelope(env);
   const style = { ...state.style, recLeft: boot.place.recLeft, zone: zoneFor(spec), dx: (state.nudge.x || 0) * MM, dy: (state.nudge.y || 0) * MM };
   const ret = $('use-return').checked ? linesOf(blockText('return'), false) : [];
-  return { spec, env, problems, style, ret };
+  const sheet = state.fold && !problems.length ? foldSheet(env, PAPERS[state.paper]) : null;
+  return { spec, env, problems, style, ret, sheet: sheet && sheet.fits ? sheet : null, tooBig: sheet && !sheet.fits ? sheet : null };
+}
+
+const paperName = () => (state.paper === 'letter' ? 'Letter' : 'A4');
+const labels = () => ({
+  to: t('envGuideTo'), from: t('envGuideFrom'), stamp: t('envGuideStamp'), strip: t('envGuideStrip'), read: t('envGuideRead'),
+  glue: t('envFoldGlue'), steps: [t('envFoldSteps1'), t('envFoldSteps2')],
+});
+// one envelope: on the sheet to fold when that is chosen, otherwise at its own size
+function paint(ctx, s, item, scale, opts) {
+  if (s.sheet) return drawFoldSheet(ctx, s.env, item, s.style, { scale, sheet: s.sheet, labels: labels() });
+  return drawEnvelope(ctx, s.env, item, s.style, { scale, labels: labels(), ...opts });
+}
+function largestFold(tooBig) {
+  const mm = `${Math.floor(tooBig.maxW / MM)} × ${Math.floor(tooBig.maxH / MM)} mm`;
+  const inch = (v) => Math.floor((v / 72) * 10) / 10;
+  return boot.locale === 'en' ? `${inch(tooBig.maxH)} × ${inch(tooBig.maxW)} in (${mm})` : mm;
 }
 
 // redraws on the next frame; the timer covers browsers that hold frames back (a window that is covered, for example)
@@ -305,31 +329,45 @@ function draw() {
   const s = scene();
   $('spec-line').textContent = s.problems.length ? t('envProblem') : describe(s.spec);
   $('spec-line').classList.toggle('bad', s.problems.length > 0);
-  $('wide-note').hidden = !(envelopePoints(s.spec).H > 8.5 * 72 + 0.01) || s.problems.length > 0;
+  $('wide-note').hidden = !(envelopePoints(s.spec).H > 8.5 * 72 + 0.01) || s.problems.length > 0 || state.fold;
+  $('fold-options').hidden = !state.fold;
+  $('orient-block').hidden = state.fold;
+  $('fold-note').hidden = !s.tooBig;
+  if (s.tooBig) {
+    const to = catalog.find((e) => e.id === boot.place.foldSize);
+    $('fold-note-text').textContent = t('envFoldTooBig', { paper: paperName(), max: largestFold(s.tooBig) });
+    $('fold-switch').textContent = t('envFoldSwitch', { name: boot.locale === 'ko' || !to.nameEn ? to.name : to.nameEn });
+  }
+  $('print-tip').textContent = state.fold ? t('envFoldPrintTip', { paper: paperName() }) : t('envPrintTip');
+  $('preview-hint').textContent = t(s.sheet ? 'envFoldPreviewHint' : 'envPreviewHint');
   if (!state.sizeTouched) { state.style.maxSize = defaultAddressSize(s.env.H); s.style.maxSize = state.style.maxSize; $('max-size').value = state.style.maxSize; }
   const count = state.items.length;
   state.page = Math.min(state.page, Math.max(count - 1, 0));
 
   const canvas = $('preview');
-  const cssW = Math.min(canvas.parentElement.clientWidth || 560, 640);
+  // the preview shows the envelope the way it is read, or the whole sheet when it is to be folded
+  const box = s.sheet ? s.sheet.paper : { w: s.env.W, h: s.env.H };
+  const widest = s.sheet ? 440 : 640;
+  canvas.style.maxWidth = `${widest}px`;
+  const cssW = Math.min(canvas.parentElement.clientWidth || 560, widest);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const scale = (cssW * dpr) / s.env.W; // the preview always shows the envelope the way it is read
-  canvas.width = Math.round(s.env.W * scale);
-  canvas.height = Math.round(s.env.H * scale);
-  canvas.style.aspectRatio = `${s.env.W} / ${s.env.H}`;
+  const scale = (cssW * dpr) / box.w;
+  canvas.width = Math.round(box.w * scale);
+  canvas.height = Math.round(box.h * scale);
+  canvas.style.aspectRatio = `${box.w} / ${box.h}`;
   let overflow = false;
   if (!s.problems.length) {
     const rec = count ? state.items[state.page] : linesOf(t('envPlaceholder'), false);
     const ctx = canvas.getContext('2d');
     ctx.globalAlpha = 1;
-    overflow = drawEnvelope(ctx, s.env, { rec: count ? rec : [], ret: s.ret }, s.style, { scale, orient: 'landscape', guide: true, labels: { to: t('envGuideTo'), from: t('envGuideFrom'), stamp: t('envGuideStamp'), strip: t('envGuideStrip'), read: t('envGuideRead') } });
+    overflow = paint(ctx, s, { rec: count ? rec : [], ret: s.ret }, scale, { orient: 'landscape', guide: true });
     if (!count) { // a faint example shows where the address will go
       ctx.save();
       ctx.globalAlpha = 0.28;
       ctx.globalCompositeOperation = 'multiply';
       const ghost = document.createElement('canvas');
       ghost.width = canvas.width; ghost.height = canvas.height;
-      drawEnvelope(ghost.getContext('2d'), s.env, { rec, ret: [] }, s.style, { scale, orient: 'landscape' });
+      paint(ghost.getContext('2d'), s, { rec, ret: [] }, scale, { orient: 'landscape' });
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(ghost, 0, 0);
       ctx.restore();
@@ -342,7 +380,7 @@ function draw() {
   $('next').disabled = state.page >= count - 1;
   $('overflow').hidden = !overflow;
   $('overflow').textContent = overflow ? t('envOverflow') : '';
-  const ready = count > 0 && !s.problems.length;
+  const ready = count > 0 && !s.problems.length && !s.tooBig;
   $('print').disabled = !ready;
   $('pdf').disabled = !ready;
   persist();
@@ -352,12 +390,12 @@ function draw() {
 
 function renderPage(index, s) {
   const scale = PRINT_DPI / 72;
-  const page = pageSize(s.env, state.orient);
+  const page = s.sheet ? { w: s.sheet.paper.w, h: s.sheet.paper.h } : pageSize(s.env, state.orient);
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(page.w * scale);
   canvas.height = Math.round(page.h * scale);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  drawEnvelope(ctx, s.env, { rec: state.items[index], ret: s.ret }, s.style, { scale, orient: state.orient });
+  paint(ctx, s, { rec: state.items[index], ret: s.ret }, scale, { orient: state.orient });
   return { canvas, ctx, page };
 }
 
@@ -423,7 +461,7 @@ async function downloadPdf() {
     const url = URL.createObjectURL(new Blob([pdf.finish()], { type: 'application/pdf' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `envelopes-${state.sizeId}.pdf`;
+    a.download = `envelopes-${state.sizeId}${s.sheet ? '-to-fold' : ''}.pdf`;
     document.body.append(a);
     a.click();
     a.remove();
@@ -467,6 +505,7 @@ function applyLink() {
   if (p.align === 'left' || p.align === 'center') { state.style.align = p.align; transient.add('align'); later.used = true; }
   if (has('textsize') && Number.isFinite(parseFloat(p.textsize))) { state.style.maxSize = Math.min(Math.max(parseFloat(p.textsize), 6), 48); state.sizeTouched = true; transient.add('maxSize'); }
   if (['landscape', 'right', 'left'].includes(p.orient)) state.orient = p.orient;
+  if (PAPERS[p.fold]) { state.fold = true; state.foldGiven = true; state.paper = p.fold; later.used = true; }
   return later;
 }
 
@@ -476,6 +515,7 @@ function setupLink() {
   if (state.style.font !== 'sans') settings.font = state.style.font;
   if (state.style.align !== 'left') settings.align = state.style.align;
   if (state.sizeTouched) settings.textsize = state.style.maxSize;
+  if (state.fold) settings.fold = state.paper;
   return buildLink(boot.toolUrl, settings);
 }
 
@@ -493,6 +533,8 @@ function init() {
   fillSizeSelect();
   syncCustom();
   $('orient').value = state.orient;
+  $('fold').checked = state.fold;
+  $('paper').value = state.paper;
   $('font').value = state.style.font;
   $('max-size').value = state.style.maxSize;
   $('bold-first').checked = state.style.boldFirst;
@@ -503,6 +545,9 @@ function init() {
   $('size').addEventListener('change', (e) => { state.sizeId = e.target.value; syncCustom(); update(); });
   $('custom-fields').addEventListener('input', () => { readCustom(); update(); });
   $('orient').addEventListener('change', (e) => { state.orient = e.target.value; update(); });
+  $('fold').addEventListener('change', (e) => { state.fold = e.target.checked; state.foldTouched = true; update(); });
+  $('paper').addEventListener('change', (e) => { state.paper = e.target.value; update(); });
+  $('fold-switch').addEventListener('click', () => { state.sizeId = boot.place.foldSize; $('size').value = state.sizeId; syncCustom(); update(); });
 
   for (const b of document.querySelectorAll('[data-mode-tab]')) b.addEventListener('click', () => setMode(b.dataset.modeTab));
   $('data').addEventListener('input', onDataInput);
