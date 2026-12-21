@@ -148,3 +148,8 @@ details.more summary { cursor: pointer; font-size: 14.5px; font-weight: 600; }
 .prose pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; }
 .prose code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .93em; }
 @media print { .preview-hint { display: none; } }
+
+/* envelope printer */
+#preview.envelope { cursor: default; }
+.tip a { color: inherit; font-weight: 600; }
+@media (max-width: 560px) { .site-head nav { gap: 2px 14px; font-size: 14.5px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; } .site-head nav a { flex: none; } }

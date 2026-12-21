@@ -1,6 +1,6 @@
 # Yomokit
 
-> Yomokit (https://yomokit.com) is a free label printer that runs in the web browser. It places a spreadsheet, a CSV file or a typed list onto standard label sheets, then prints them or saves a PDF. There is no account, no installation, no limit on the number of labels and no watermark. The list is processed on the visitor's own device and is never uploaded.
+> Yomokit (https://yomokit.com) is a free label printer and envelope printer that runs in the web browser. It places a spreadsheet, a CSV file or a typed list onto standard label sheets, then prints them or saves a PDF. There is no account, no installation, no limit on the number of labels and no watermark. The list is processed on the visitor's own device and is never uploaded.
 
 ## What it is for
 
@@ -116,6 +116,53 @@ Each page opens the tool set to that sheet and lists its exact measurements.
 - [Formtec 3112](https://yomokit.com/ko/labels/formtec-3112/): 63.5 × 70 mm, 12 per sheet, A4; also sold as LS-3112. Link value: `formtec-3112`
 - [Formtec 3120](https://yomokit.com/ko/labels/formtec-3120/): 200 × 140 mm, 2 per sheet, A4; also sold as LS-3120. Link value: `formtec-3120`
 - [Formtec 3203](https://yomokit.com/ko/labels/formtec-3203/): 200 × 93 mm, 3 per sheet, A4; also sold as LS-3203. Link value: `formtec-3203`
+
+## Envelope printer
+
+[Envelope printer](https://yomokit.com/envelopes/) prints addresses straight onto envelopes: one typed address or a pasted list (Excel, Google Sheets, CSV), one page per envelope at the exact envelope size, with an optional return address in the top left corner. Free, no account, nothing uploaded. Korean version: https://yomokit.com/ko/envelopes/
+
+Good for: "print an address on an envelope", "print envelopes from Excel without mail merge", "#10 envelope template", "address wedding invitation envelopes". Not for: designing artwork or logos on envelopes, or postage.
+
+### Open it with a link
+
+Settings go after `#`, URL-encoded, the same way as for the label printer:
+
+- `size`: an envelope id from the list below (`number-10`, `a7`, `dl`, `c5` …).
+- `to`: one recipient address, lines separated by a line break (`%0A`).
+- `data`: a list as CSV or tab-separated text, first row holding column titles, one row per envelope. Use `data` or `to`, not both.
+- `return`: the sender's address for the top left corner, lines separated by `%0A`.
+- `template`, `header`, `font` (sans, serif, mono), `align` (left, center), `textsize` (points): optional.
+
+Example: https://yomokit.com/envelopes/#size=number-10&to=Ada%20Lovelace%0A12%20Analytical%20Way%0ASpringfield%2C%20IL%2062704&return=Grace%20Hopper%0A1%20Navy%20Yard%20Rd%0AArlington%2C%20VA%2022202
+
+The person then checks the preview and presses Print. The fragment is not sent to the server.
+
+### Envelope sizes
+
+- [#10](https://yomokit.com/envelopes/number-10/): 4-1/8 × 9-1/2 in (105 × 241 mm). Link value: `number-10`
+- [#9](https://yomokit.com/envelopes/number-9/): 3-7/8 × 8-7/8 in (98 × 225 mm). Link value: `number-9`
+- [#6¾](https://yomokit.com/envelopes/number-6-3-4/): 3-5/8 × 6-1/2 in (92 × 165 mm). Link value: `number-6-3-4`
+- [Monarch](https://yomokit.com/envelopes/monarch/): 3-7/8 × 7-1/2 in (98 × 191 mm). Link value: `monarch`
+- [A2](https://yomokit.com/envelopes/a2/): 4-3/8 × 5-3/4 in (111 × 146 mm). Link value: `a2`
+- [A6](https://yomokit.com/envelopes/a6/): 4-3/4 × 6-1/2 in (121 × 165 mm). Link value: `a6`
+- [A7](https://yomokit.com/envelopes/a7/): 5-1/4 × 7-1/4 in (133 × 184 mm). Link value: `a7`
+- [A9](https://yomokit.com/envelopes/a9/): 5-3/4 × 8-3/4 in (146 × 222 mm). Link value: `a9`
+- [6 × 9](https://yomokit.com/envelopes/6x9/): 6 × 9 in (152 × 229 mm). Link value: `6x9`
+- [9 × 12](https://yomokit.com/envelopes/9x12/): 9 × 12 in (229 × 305 mm). Link value: `9x12`
+- [DL](https://yomokit.com/envelopes/dl/): 4.33 × 8.66 in (110 × 220 mm). Link value: `dl`
+- [C6](https://yomokit.com/envelopes/c6/): 4.49 × 6.38 in (114 × 162 mm). Link value: `c6`
+- [C5](https://yomokit.com/envelopes/c5/): 6.38 × 9.02 in (162 × 229 mm). Link value: `c5`
+- [C4](https://yomokit.com/envelopes/c4/): 9.02 × 12.76 in (229 × 324 mm). Link value: `c4`
+- [B5](https://yomokit.com/envelopes/b5/): 6.93 × 9.84 in (176 × 250 mm). Link value: `b5`
+- [Korean small envelope](https://yomokit.com/ko/envelopes/kr-small/): 8.66 × 4.13 in (220 × 105 mm). Link value: `kr-small`
+- [Korean medium envelope](https://yomokit.com/ko/envelopes/kr-medium/): 10.24 × 7.48 in (260 × 190 mm). Link value: `kr-medium`
+- [Korean large envelope](https://yomokit.com/ko/envelopes/kr-large/): 12.99 × 9.65 in (330 × 245 mm). Link value: `kr-large`
+
+- [Envelope sizes chart](https://yomokit.com/envelopes/sizes/)
+- [Envelope sizes as JSON](https://yomokit.com/envelopes/sizes.json)
+- [How to load envelopes in a printer](https://yomokit.com/envelopes/how-to-load-envelopes/)
+- [Print envelopes from Excel](https://yomokit.com/envelopes/from-excel/)
+- [Wedding invitation envelopes](https://yomokit.com/envelopes/wedding-invitations/)
 
 ## About
 

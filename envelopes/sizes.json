@@ -1,0 +1,289 @@
+{
+ "about": "Envelope sizes supported by the Yomokit envelope printer. longSide and shortSide are in the unit given for each envelope.",
+ "tool": "https://yomokit.com/envelopes/",
+ "updated": "2026-12-21",
+ "envelopes": [
+  {
+   "id": "number-10",
+   "name": "#10",
+   "alsoCalled": [
+    "No. 10",
+    "Number 10",
+    "10"
+   ],
+   "unit": "in",
+   "longSide": 9.5,
+   "shortSide": 4.125,
+   "inches": "4-1/8 × 9-1/2 in",
+   "millimetres": "105 × 241 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/number-10/",
+   "open": "https://yomokit.com/envelopes/#size=number-10"
+  },
+  {
+   "id": "number-9",
+   "name": "#9",
+   "alsoCalled": [
+    "No. 9",
+    "Number 9",
+    "9"
+   ],
+   "unit": "in",
+   "longSide": 8.875,
+   "shortSide": 3.875,
+   "inches": "3-7/8 × 8-7/8 in",
+   "millimetres": "98 × 225 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/number-9/",
+   "open": "https://yomokit.com/envelopes/#size=number-9"
+  },
+  {
+   "id": "number-6-3-4",
+   "name": "#6¾",
+   "alsoCalled": [
+    "No. 6 3/4",
+    "6 3/4",
+    "6.75"
+   ],
+   "unit": "in",
+   "longSide": 6.5,
+   "shortSide": 3.625,
+   "inches": "3-5/8 × 6-1/2 in",
+   "millimetres": "92 × 165 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/number-6-3-4/",
+   "open": "https://yomokit.com/envelopes/#size=number-6-3-4"
+  },
+  {
+   "id": "monarch",
+   "name": "Monarch",
+   "alsoCalled": [
+    "#7¾",
+    "7 3/4"
+   ],
+   "unit": "in",
+   "longSide": 7.5,
+   "shortSide": 3.875,
+   "inches": "3-7/8 × 7-1/2 in",
+   "millimetres": "98 × 191 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/monarch/",
+   "open": "https://yomokit.com/envelopes/#size=monarch"
+  },
+  {
+   "id": "a2",
+   "name": "A2",
+   "alsoCalled": [
+    "A-2"
+   ],
+   "unit": "in",
+   "longSide": 5.75,
+   "shortSide": 4.375,
+   "inches": "4-3/8 × 5-3/4 in",
+   "millimetres": "111 × 146 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/a2/",
+   "open": "https://yomokit.com/envelopes/#size=a2"
+  },
+  {
+   "id": "a6",
+   "name": "A6",
+   "alsoCalled": [
+    "A-6"
+   ],
+   "unit": "in",
+   "longSide": 6.5,
+   "shortSide": 4.75,
+   "inches": "4-3/4 × 6-1/2 in",
+   "millimetres": "121 × 165 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/a6/",
+   "open": "https://yomokit.com/envelopes/#size=a6"
+  },
+  {
+   "id": "a7",
+   "name": "A7",
+   "alsoCalled": [
+    "A-7",
+    "5x7"
+   ],
+   "unit": "in",
+   "longSide": 7.25,
+   "shortSide": 5.25,
+   "inches": "5-1/4 × 7-1/4 in",
+   "millimetres": "133 × 184 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/a7/",
+   "open": "https://yomokit.com/envelopes/#size=a7"
+  },
+  {
+   "id": "a9",
+   "name": "A9",
+   "alsoCalled": [
+    "A-9"
+   ],
+   "unit": "in",
+   "longSide": 8.75,
+   "shortSide": 5.75,
+   "inches": "5-3/4 × 8-3/4 in",
+   "millimetres": "146 × 222 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/a9/",
+   "open": "https://yomokit.com/envelopes/#size=a9"
+  },
+  {
+   "id": "6x9",
+   "name": "6 × 9",
+   "alsoCalled": [
+    "6 x 9 booklet"
+   ],
+   "unit": "in",
+   "longSide": 9,
+   "shortSide": 6,
+   "inches": "6 × 9 in",
+   "millimetres": "152 × 229 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/6x9/",
+   "open": "https://yomokit.com/envelopes/#size=6x9"
+  },
+  {
+   "id": "9x12",
+   "name": "9 × 12",
+   "alsoCalled": [
+    "9 x 12 catalog"
+   ],
+   "unit": "in",
+   "longSide": 12,
+   "shortSide": 9,
+   "inches": "9 × 12 in",
+   "millimetres": "229 × 305 mm",
+   "fitsLetterOrA4Printers": false,
+   "page": "https://yomokit.com/envelopes/9x12/",
+   "open": "https://yomokit.com/envelopes/#size=9x12"
+  },
+  {
+   "id": "dl",
+   "name": "DL",
+   "alsoCalled": [
+    "110 x 220"
+   ],
+   "unit": "mm",
+   "longSide": 220,
+   "shortSide": 110,
+   "inches": "4.33 × 8.66 in",
+   "millimetres": "110 × 220 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/dl/",
+   "open": "https://yomokit.com/envelopes/#size=dl"
+  },
+  {
+   "id": "c6",
+   "name": "C6",
+   "alsoCalled": [
+    "114 x 162"
+   ],
+   "unit": "mm",
+   "longSide": 162,
+   "shortSide": 114,
+   "inches": "4.49 × 6.38 in",
+   "millimetres": "114 × 162 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/c6/",
+   "open": "https://yomokit.com/envelopes/#size=c6"
+  },
+  {
+   "id": "c5",
+   "name": "C5",
+   "alsoCalled": [
+    "162 x 229"
+   ],
+   "unit": "mm",
+   "longSide": 229,
+   "shortSide": 162,
+   "inches": "6.38 × 9.02 in",
+   "millimetres": "162 × 229 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/c5/",
+   "open": "https://yomokit.com/envelopes/#size=c5"
+  },
+  {
+   "id": "c4",
+   "name": "C4",
+   "alsoCalled": [
+    "229 x 324"
+   ],
+   "unit": "mm",
+   "longSide": 324,
+   "shortSide": 229,
+   "inches": "9.02 × 12.76 in",
+   "millimetres": "229 × 324 mm",
+   "fitsLetterOrA4Printers": false,
+   "page": "https://yomokit.com/envelopes/c4/",
+   "open": "https://yomokit.com/envelopes/#size=c4"
+  },
+  {
+   "id": "b5",
+   "name": "B5",
+   "alsoCalled": [
+    "176 x 250"
+   ],
+   "unit": "mm",
+   "longSide": 250,
+   "shortSide": 176,
+   "inches": "6.93 × 9.84 in",
+   "millimetres": "176 × 250 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/envelopes/b5/",
+   "open": "https://yomokit.com/envelopes/#size=b5"
+  },
+  {
+   "id": "kr-small",
+   "name": "Korean small envelope",
+   "alsoCalled": [
+    "규격봉투",
+    "편지봉투",
+    "220 x 105"
+   ],
+   "unit": "mm",
+   "longSide": 220,
+   "shortSide": 105,
+   "inches": "8.66 × 4.13 in",
+   "millimetres": "220 × 105 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/ko/envelopes/kr-small/",
+   "open": "https://yomokit.com/envelopes/#size=kr-small"
+  },
+  {
+   "id": "kr-medium",
+   "name": "Korean medium envelope",
+   "alsoCalled": [
+    "260 x 190"
+   ],
+   "unit": "mm",
+   "longSide": 260,
+   "shortSide": 190,
+   "inches": "10.24 × 7.48 in",
+   "millimetres": "260 × 190 mm",
+   "fitsLetterOrA4Printers": true,
+   "page": "https://yomokit.com/ko/envelopes/kr-medium/",
+   "open": "https://yomokit.com/envelopes/#size=kr-medium"
+  },
+  {
+   "id": "kr-large",
+   "name": "Korean large envelope",
+   "alsoCalled": [
+    "각대봉투",
+    "서류봉투",
+    "330 x 245"
+   ],
+   "unit": "mm",
+   "longSide": 330,
+   "shortSide": 245,
+   "inches": "12.99 × 9.65 in",
+   "millimetres": "330 × 245 mm",
+   "fitsLetterOrA4Printers": false,
+   "page": "https://yomokit.com/ko/envelopes/kr-large/",
+   "open": "https://yomokit.com/envelopes/#size=kr-large"
+  }
+ ]
+}
