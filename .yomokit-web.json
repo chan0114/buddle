@@ -3,6 +3,7 @@
  "CNAME",
  "about/index.html",
  "assets/app/app.js",
+ "assets/app/badge.js",
  "assets/app/barcode.js",
  "assets/app/calibrate.js",
  "assets/app/carry.js",

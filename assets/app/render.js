@@ -1,8 +1,9 @@
 // Draws one sheet of labels on a canvas. The same drawing is used for the on-screen preview,
 // for printing and for the PDF, so what you see is what gets printed.
-import { labelRect, perSheet } from './layout.js?v=678c6e2b';
-import { fitText } from './text.js?v=678c6e2b';
-import { encode } from './barcode.js?v=678c6e2b';
+import { labelRect, perSheet } from './layout.js?v=c2f73f65';
+import { fitText } from './text.js?v=c2f73f65';
+import { encode } from './barcode.js?v=c2f73f65';
+import { drawBadge, badgeFits, badgeParts } from './badge.js?v=c2f73f65';
 
 export const FONTS = {
   sans: 'Arial, "Helvetica Neue", Helvetica, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans", sans-serif',
@@ -23,7 +24,8 @@ function outline(ctx, r, round) {
  * @param sheet    sheet description in points (see layout.js)
  * @param slots    for each slot on the sheet, the lines to print ([{text, bold}]) or null for an empty label;
  *                 the list of lines may carry `code`: { type, value, place, show } for a barcode or QR code
- * @param style    { font, maxSize, align, pad }
+ * @param style    { font, maxSize, align, pad, badge: { design, color, title } for a name badge design }
+ *                 a list of lines may also carry `foot` (text for the bottom of a badge) and `footColor`
  * @param opts     { scale: pixels per point, outlines, nudgeX, nudgeY (points), guide: draw faint outlines for the preview only }
  * @returns { overflow: labels whose text had to be cut off, badCodes: values that cannot be made into the code,
  *            smallCodes: codes too small to scan reliably }
@@ -38,7 +40,8 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
 
   const family = FONTS[style.font] || FONTS.sans;
   const fontOf = (size, bold) => `${bold ? 700 : 400} ${size}px ${family}`;
-  const measure = (text, size, bold) => { ctx.font = fontOf(size, bold); return ctx.measureText(text).width; };
+  // `track` is extra space between letters, as a share of the text size
+  const measure = (text, size, bold, track = 0) => { ctx.font = fontOf(size, bold); return ctx.measureText(text).width + (track ? track * size * ([...text].length - 1) : 0); };
   const lineHeight = 1.22;
   let overflow = 0;
   let badCodes = 0;
@@ -71,6 +74,12 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
     ctx.save();
     outline(ctx, r, sheet.round);
     ctx.clip();
+    let align = style.align;
+    if (style.badge && style.badge.design && badgeFits(r, sheet.round)) {
+      const b = drawBadge(ctx, r, style.badge, lines.foot || '', lines.footColor, fontOf);
+      box = b.box;
+      if (b.align) align = b.align;
+    }
     ctx.fillStyle = '#000';
     if (code) {
       const sym = symbolOf(code);
@@ -84,7 +93,7 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
           ctx.setLineDash([]);
         }
       } else {
-        const p = placeCode(sym, box, lines.length > 0, { place: code.place, show: code.show, align: style.align });
+        const p = placeCode(sym, box, lines.length > 0, { place: code.place, show: code.show, align });
         drawCode(ctx, sym, p, family);
         if (p.small) smallCodes++;
         box = p.text;
@@ -94,21 +103,69 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
       const fit = fitText({ lines, boxW: box.w, boxH: box.h, maxSize: style.maxSize, minSize: 4, lineHeight, measure });
       if (fit.overflow) overflow++;
       ctx.textBaseline = 'alphabetic';
-      ctx.textAlign = style.align === 'center' ? 'center' : 'left';
+      ctx.textAlign = align === 'center' ? 'center' : 'left';
       const sizeOf = (l) => fit.size * (l.scale || 1);
       const blockH = fit.lines.reduce((h, l) => h + sizeOf(l) * lineHeight, 0);
-      const x = style.align === 'center' ? box.x + box.w / 2 : box.x;
+      const x = align === 'center' ? box.x + box.w / 2 : box.x;
       let y = box.y + Math.max(0, (box.h - blockH) / 2);
       for (const l of fit.lines) {
-        ctx.font = fontOf(sizeOf(l), l.bold);
-        ctx.fillText(l.text, x, y + sizeOf(l) * 0.92);
-        y += sizeOf(l) * lineHeight;
+        const size = sizeOf(l);
+        ctx.font = fontOf(size, l.bold);
+        if (l.track) { // letter by letter, with the extra space between
+          let at = align === 'center' ? x - measure(l.text, size, l.bold, l.track) / 2 : x;
+          ctx.textAlign = 'left';
+          for (const ch of l.text) { ctx.fillText(ch, at, y + size * 0.92); at += ctx.measureText(ch).width + l.track * size; }
+          ctx.textAlign = align === 'center' ? 'center' : 'left';
+        } else ctx.fillText(l.text, x, y + size * 0.92);
+        y += size * lineHeight;
       }
     }
     ctx.restore();
   }
+  if (outlines && style.badge && style.badge.design) {
+    // where the colour of one badge meets the colour of the next, the cutting line is drawn again: white with black inside
+    for (const [width, colour] of [[1.3, '#fff'], [0.45, '#000']]) {
+      ctx.lineWidth = width;
+      ctx.strokeStyle = colour;
+      for (let i = 0; i < perSheet(sheet); i++) {
+        const r = labelRect(sheet, i);
+        if (!badgeFits(r, sheet.round)) continue;
+        outline(ctx, r, false);
+        ctx.stroke();
+      }
+    }
+  }
   ctx.restore();
   return { overflow, badCodes, smallCodes };
+}
+
+/**
+ * One text size for a whole batch of badges, so that a short name does not print larger than its neighbours.
+ * It is the size most badges can take: a few very long names still shrink further on their own badge.
+ * Returns style.maxSize when there is nothing to even out.
+ */
+export function batchSize(ctx, sheet, items, style) {
+  const family = FONTS[style.font] || FONTS.sans;
+  const measure = (text, size, bold, track = 0) => { ctx.font = `${bold ? 700 : 400} ${size}px ${family}`; return ctx.measureText(text).width + (track ? track * size * ([...text].length - 1) : 0); };
+  const r = labelRect(sheet, 0);
+  const design = style.badge && style.badge.design && badgeFits(r, sheet.round) ? style.badge : null;
+  const pad = Math.min(style.pad, r.w / 4, r.h / 4) + (sheet.round ? Math.min(r.w, r.h) * 0.146 : 0);
+  const seen = new Map();
+  const sizes = [];
+  const step = Math.max(1, Math.floor(items.length / 400)); // a sample is enough for a very long list
+  for (let i = 0; i < items.length; i += step) {
+    const lines = items[i];
+    if (!lines || !lines.length) continue;
+    if (lines.code) return style.maxSize; // a code takes its own share of the label
+    const box = design ? badgeParts(r, design, lines.foot || '').box : { w: r.w - pad * 2, h: r.h - pad * 2 };
+    const key = lines.map((l) => l.text).join('\n') + '\n' + box.h;
+    if (!seen.has(key)) seen.set(key, fitText({ lines, boxW: box.w, boxH: box.h, maxSize: style.maxSize, minSize: 4, lineHeight: 1.22, measure }).size);
+    sizes.push(seen.get(key));
+  }
+  if (sizes.length < 2) return style.maxSize;
+  sizes.sort((a, b) => a - b);
+  const median = sizes[Math.floor(sizes.length / 2)];
+  return Math.max(sizes[0], Math.round(median * 0.8 * 2) / 2);
 }
 
 // ---------- barcodes and QR codes on a label ----------
@@ -221,4 +278,13 @@ export function grayPixels(ctx) {
     gray[j] = (rgba[i] * 77 + rgba[i + 1] * 150 + rgba[i + 2] * 29) >> 8;
   }
   return gray;
+}
+
+/** The picture as three bytes a pixel (red, green, blue), for a PDF page in colour. */
+export function rgbPixels(ctx) {
+  const { width, height } = ctx.canvas;
+  const rgba = ctx.getImageData(0, 0, width, height).data;
+  const rgb = new Uint8Array(width * height * 3);
+  for (let i = 0, j = 0; j < rgb.length; i += 4, j += 3) { rgb[j] = rgba[i]; rgb[j + 1] = rgba[i + 1]; rgb[j + 2] = rgba[i + 2]; }
+  return rgb;
 }

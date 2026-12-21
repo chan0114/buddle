@@ -1,15 +1,16 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect, fitCards } from './layout.js?v=678c6e2b';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn } from './data.js?v=678c6e2b';
-import { CODE_TYPES } from './barcode.js?v=678c6e2b';
-import { letterHere } from './region.js?v=678c6e2b';
-import { defaultMaxSize } from './text.js?v=678c6e2b';
-import { readXlsx, decodeText } from './xlsx.js?v=678c6e2b';
-import { drawSheet, grayPixels, symbolOf, FONTS } from './render.js?v=678c6e2b';
-import { drawCalibration } from './calibrate.js?v=678c6e2b';
-import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=678c6e2b';
-import { PdfWriter } from './pdf.js?v=678c6e2b';
-import { resolveSheet, parseLink, buildLink } from './link.js?v=678c6e2b';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect, fitCards } from './layout.js?v=c2f73f65';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn, roleOf, nameLine, orgFirstTemplate } from './data.js?v=c2f73f65';
+import { BADGE_DESIGNS, BADGE_COLORS, validColor, kindColor, nameTrack } from './badge.js?v=c2f73f65';
+import { CODE_TYPES } from './barcode.js?v=c2f73f65';
+import { letterHere } from './region.js?v=c2f73f65';
+import { defaultMaxSize } from './text.js?v=c2f73f65';
+import { readXlsx, decodeText } from './xlsx.js?v=c2f73f65';
+import { drawSheet, grayPixels, rgbPixels, symbolOf, FONTS, batchSize } from './render.js?v=c2f73f65';
+import { drawCalibration } from './calibrate.js?v=c2f73f65';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=c2f73f65';
+import { PdfWriter } from './pdf.js?v=c2f73f65';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=c2f73f65';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -24,7 +25,7 @@ const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) 
 const persist = () => {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      products: { ...(saved.products || {}), ...(root.dataset.lock ? {} : { [boot.locale]: state.productId }) }, custom: state.custom, style: styleToSave(), nudge: state.nudge, sizeTouched: state.sizeTouched && !transient.has('maxSize'),
+      products: { ...(saved.products || {}), ...(root.dataset.lock ? {} : { [boot.locale]: state.productId }) }, custom: state.custom, style: styleToSave(), badges: root.dataset.badge ? { ...(saved.badges || {}), [boot.locale]: state.style.badge } : saved.badges, nudge: state.nudge, sizeTouched: state.sizeTouched && !transient.has('maxSize'),
     }));
   } catch { /* storage unavailable: settings simply do not carry over */ }
 };
@@ -47,7 +48,10 @@ const state = {
   headers: [],
   templateTouched: false,
   // a page made for one job (wedding labels, badges) may ask for its own font and alignment
-  style: { font: 'sans', maxSize: 11, align: 'left', pad: 6, boldFirst: true, bigFirst: false, ...(saved.style || {}), ...(root.dataset.font ? { font: root.dataset.font } : {}), ...(root.dataset.align ? { align: root.dataset.align } : {}), ...(root.dataset.big ? { bigFirst: true } : {}) },
+  style: { font: 'sans', maxSize: 11, align: 'left', pad: 6, boldFirst: true, bigFirst: false, ...(saved.style || {}), ...(root.dataset.font ? { font: root.dataset.font } : {}), ...(root.dataset.align ? { align: root.dataset.align } : {}), ...(root.dataset.big ? { bigFirst: true } : {}),
+    // the design of a name badge belongs to the badge page: it is remembered there and does not follow the visitor to address labels
+    badge: { design: BADGE_DESIGNS.includes(root.dataset.badge) ? root.dataset.badge : '', color: BADGE_COLORS[0], title: '', foot: '', ...(root.dataset.badge ? (saved.badges || {})[boot.locale] || {} : {}) } },
+  footTouched: !!(root.dataset.badge && ((saved.badges || {})[boot.locale] || {}).foot),
   sizeTouched: !!saved.sizeTouched,
   nudge: saved.nudge || {},
   page: 0,
@@ -61,9 +65,20 @@ const state = {
 const presetTouched = { font: false, align: false, maxSize: false, bigFirst: false };
 const transient = new Set([...['font', 'align'].filter((key) => root.dataset[key]), ...(root.dataset.big ? ['bigFirst'] : [])]); // a link can add to this
 const SMALL = 0.6; // lines under a large first line, as a share of its size
-const lineOf = (text, i) => ({ text, bold: state.style.boldFirst && i === 0, ...(state.style.bigFirst && i > 0 ? { scale: SMALL } : {}) });
+// `main` marks the line with the person's name: bold, and on a badge large, with a short Korean name spaced out
+const lineOf = (text, main) => ({ text, bold: state.style.boldFirst && main, ...(state.style.bigFirst && !main ? { scale: SMALL } : {}), ...(state.style.bigFirst && main ? { keep: true, ...(nameTrack(text) ? { track: nameTrack(text) } : {}) } : {}) });
+// Badges of one batch share a text size. Working it out means fitting every badge, so it is kept until something changes.
+let batch = { key: '', items: null, size: 0 };
+function styleNow(s, ctx) {
+  if (!state.style.bigFirst || state.items.length < 2) return state.style;
+  const b = state.style.badge;
+  const key = [s.sheet.w, s.sheet.h, s.sheet.round, state.style.font, state.style.maxSize, state.style.pad, state.style.boldFirst, b.design, b.title].join('|');
+  if (batch.key !== key || batch.items !== state.items) batch = { key, items: state.items, size: batchSize(ctx, s.sheet, state.items, state.style) };
+  return { ...state.style, maxSize: batch.size };
+}
 function styleToSave() {
   const out = { ...state.style };
+  delete out.badge;
   for (const key of transient) {
     if (presetTouched[key]) continue;
     if (saved.style && saved.style[key] != null) out[key] = saved.style[key]; else delete out[key];
@@ -171,6 +186,13 @@ function applyLink() {
   if (has('size') && Number.isFinite(parseFloat(p.size))) { state.style.maxSize = Math.min(Math.max(parseFloat(p.size), 4), 96); state.sizeTouched = true; transient.add('maxSize'); }
   if (p.outlines === '1') $('outlines').checked = true;
   if (p.big === '1') { state.style.bigFirst = true; transient.add('bigFirst'); later.used = true; }
+  if (BADGE_DESIGNS.includes(p.design)) {
+    Object.assign(state.style.badge, { design: p.design, title: has('title') ? p.title : state.style.badge.title, ...(validColor(p.color) ? { color: validColor(p.color) } : {}) });
+    if (has('foot')) { state.style.badge.foot = p.foot; state.footTouched = true; }
+    state.style.bigFirst = true;
+    transient.add('bigFirst');
+    later.used = true;
+  }
   if (p.adjust === '1') later.adjust = true; // open the alignment options, where the ruler test sheet is
   if (CODE_TYPES.includes(p.code)) { state.code.type = p.code; later.used = true; }
   if (has('codefrom')) state.code.col = p.codefrom;
@@ -188,9 +210,23 @@ function setupLink() {
   if (state.style.align !== 'left') settings.align = state.style.align;
   if (state.sizeTouched) settings.size = state.style.maxSize;
   if (state.style.bigFirst) settings.big = 1;
+  if (state.style.badge.design) Object.assign(settings, { design: state.style.badge.design, color: state.style.badge.color.replace('#', ''), title: state.style.badge.title, foot: state.footTouched ? state.style.badge.foot : '' });
   if (state.code.type) Object.assign(settings, { code: state.code.type, codefrom: state.mode === 'list' ? state.code.col : '', codeplace: state.code.place });
   return buildLink(boot.toolUrl, settings);
 }
+
+function syncBadge() {
+  const b = state.style.badge;
+  $('badge-design').value = b.design;
+  $('badge-options').hidden = !b.design;
+  $('badge-title').value = b.title;
+  $('badge-foot').value = b.foot;
+  $('badge-color').value = b.color;
+  for (const s of document.querySelectorAll('[data-color]')) s.setAttribute('aria-pressed', s.dataset.color === b.color);
+}
+
+// the example list of a badge page comes with an example event name
+const sampleTitle = () => { if (root.dataset.badge && !state.style.badge.title && T.badgeSampleTitle) { state.style.badge.title = T.badgeSampleTitle; $('badge-title').value = T.badgeSampleTitle; } };
 
 function syncCustomFields() {
   $('custom-fields').hidden = state.productId !== 'custom';
@@ -274,7 +310,7 @@ function refreshData() {
     state.rows = rows;
     if (changed || !state.templateTouched) {
       if (changed) state.templateTouched = false;
-      $('template').value = autoTemplate(ci >= 0 && headers.length > 1 ? headers.filter((_, i) => i !== ci) : headers);
+      $('template').value = (boot.orgFirst && root.dataset.badge ? orgFirstTemplate : autoTemplate)(ci >= 0 && headers.length > 1 ? headers.filter((_, i) => i !== ci) : headers);
     }
     renderChips();
     if (rows.length) {
@@ -283,9 +319,37 @@ function refreshData() {
     }
     const template = $('template').value;
     const textToo = !(headers.length === 1 && codeSaysIt());
-    state.items = rows.map((r) => withCode(textToo ? fillTemplate(template, headers, r).map(lineOf) : [], ci >= 0 ? (r[ci] ?? '') : ''));
+    const badge = state.style.badge;
+    // a foot that names a column this list does not have (kept from an earlier list) gives way to this list's own
+    const lost = [...badge.foot.matchAll(/\{([^{}]+)\}/g)].some((m) => !headers.some((h) => h.toLowerCase() === m[1].trim().toLowerCase()));
+    if (lost) state.footTouched = false;
+    if (badge.design && !state.footTouched) { // a column such as "구분" or "Type" goes to the bottom of the badge by itself
+      const kind = headers.find((h) => roleOf(h) === 'kind');
+      badge.foot = kind ? `{${kind}}` : '';
+      $('badge-foot').value = badge.foot;
+    }
+    const main = state.style.bigFirst ? nameLine(template, headers) : 0;
+    const parts = template.split('\n');
+    const textOf = (r) => {
+      const got = parts.flatMap((line, at) => fillTemplate(line, headers, r).map((text) => [text, at]));
+      const mainAt = got.some(([, at]) => at === main) ? main : (got[0] || [])[1];
+      return got.map(([text, at]) => lineOf(text, at === mainAt));
+    };
+    const feet = rows.map((r) => (badge.design && badge.foot ? fillTemplate(badge.foot, headers, r).join(' ').replace(/\{[^{}]*\}/g, '').trim() : ''));
+    // the most common kind (usually the attendees) keeps the colour of the badge; the others get their own
+    const tally = new Map();
+    for (const f of feet) if (f) tally.set(f, (tally.get(f) || 0) + 1);
+    const kinds = [...tally.keys()].sort((x, y) => tally.get(y) - tally.get(x));
+    const ownColours = /\{/.test(badge.foot) && kinds.length > 1 && kinds.length <= 6;
+    state.items = rows.map((r, n) => {
+      const it = withCode(textToo ? textOf(r) : [], ci >= 0 ? (r[ci] ?? '') : '');
+      it.foot = feet[n];
+      it.footColor = ownColours ? kindColor(kinds.indexOf(feet[n]), badge.color) : '';
+      return it;
+    });
   } else if (state.mode === 'same') {
-    const lines = $('same-text').value.split('\n').map((l) => l.trim()).filter(Boolean).map(lineOf);
+    const lines = $('same-text').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => lineOf(l, i === 0));
+    if (state.style.badge.design) lines.foot = state.style.badge.foot.replace(/[{}]/g, '');
     const sheetCount = Math.min(Math.max(parseInt($('same-sheets').value, 10) || 1, 1), 200);
     const per = perSheet(toPoints(currentSpec()));
     const skip = paginate(0, per, parseInt($('start').value, 10) || 1).skip;
@@ -384,8 +448,8 @@ function draw() {
   const s = sheetState();
   $('spec-line').textContent = s.problems.length ? t('specProblem') : describe(s.spec);
   $('spec-line').classList.toggle('bad', s.problems.length > 0);
-  // a badge is read from a distance: with a large first line the automatic size goes up to 48 pt
-  if (!state.sizeTouched) { state.style.maxSize = state.style.bigFirst ? Math.min(48, Math.round(defaultMaxSize(s.sheet.h) * 1.6)) : defaultMaxSize(s.sheet.h); $('max-size').value = state.style.maxSize; }
+  // a badge is read from a distance: with a large name line the automatic size grows with the badge, up to 72 pt
+  if (!state.sizeTouched) { state.style.maxSize = state.style.bigFirst ? Math.min(72, Math.max(12, Math.round(s.sheet.h * 0.26))) : defaultMaxSize(s.sheet.h); $('max-size').value = state.style.maxSize; }
   $('start').max = s.per;
   state.page = Math.min(state.page, s.pages - 1);
 
@@ -399,7 +463,7 @@ function draw() {
   canvas.style.aspectRatio = `${s.sheet.pageW} / ${s.sheet.pageH}`;
   let drawn = { overflow: 0, badCodes: 0, smallCodes: 0 };
   if (!s.problems.length) {
-    drawn = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), state.style, { scale, guide: true, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf() });
+    drawn = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), styleNow(s, canvas.getContext('2d')), { scale, guide: true, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf() });
   }
   const notes = [
     drawn.overflow ? t('overflow', { n: drawn.overflow }) : '',
@@ -433,7 +497,7 @@ function renderPage(page, s) {
   canvas.width = Math.round(s.sheet.pageW * scale);
   canvas.height = Math.round(s.sheet.pageH * scale);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  drawSheet(ctx, s.sheet, slotsOf(page, s), state.style, { scale, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf() });
+  drawSheet(ctx, s.sheet, slotsOf(page, s), styleNow(s, ctx), { scale, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf() });
   return { canvas, ctx };
 }
 
@@ -516,7 +580,7 @@ async function downloadPdf() {
     for (let p = 0; p < s.pages; p++) {
       progress(p + 1, s.pages);
       const { canvas, ctx } = renderPage(p, s);
-      await pdf.addPage({ widthPt: s.sheet.pageW, heightPt: s.sheet.pageH, pxW: canvas.width, pxH: canvas.height, gray: grayPixels(ctx) });
+      await pdf.addPage({ widthPt: s.sheet.pageW, heightPt: s.sheet.pageH, pxW: canvas.width, pxH: canvas.height, ...(state.style.badge.design ? { rgb: rgbPixels(ctx) } : { gray: grayPixels(ctx) }) });
       await new Promise((r) => setTimeout(r));
     }
     const url = URL.createObjectURL(new Blob([pdf.finish()], { type: 'application/pdf' }));
@@ -551,6 +615,23 @@ function init() {
   $('bold-first').checked = state.style.boldFirst;
   $('big-first').checked = state.style.bigFirst;
   for (const b of document.querySelectorAll('[data-align]')) b.setAttribute('aria-pressed', b.dataset.align === state.style.align);
+  syncBadge();
+  $('badge-design').addEventListener('change', (e) => {
+    const b = state.style.badge;
+    const was = b.design;
+    b.design = BADGE_DESIGNS.includes(e.target.value) ? e.target.value : '';
+    if (b.design && !was) { // a design is a badge: the name goes large and the text to the middle, on this page only
+      if (!state.style.bigFirst) { state.style.bigFirst = true; transient.add('bigFirst'); $('big-first').checked = true; }
+      if (state.style.align !== 'center') { state.style.align = 'center'; transient.add('align'); for (const a of document.querySelectorAll('[data-align]')) a.setAttribute('aria-pressed', a.dataset.align === 'center'); }
+    }
+    syncBadge();
+    refreshData();
+  });
+  $('badge-title').addEventListener('input', (e) => { state.style.badge.title = e.target.value; update(); persist(); });
+  $('badge-foot').addEventListener('input', (e) => { state.style.badge.foot = e.target.value; state.footTouched = true; refreshData(); });
+  const pickColor = (c) => { if (!validColor(c)) return; state.style.badge.color = validColor(c); syncBadge(); refreshData(); };
+  for (const b of document.querySelectorAll('[data-color]')) b.addEventListener('click', () => pickColor(b.dataset.color));
+  $('badge-color').addEventListener('input', (e) => pickColor(e.target.value));
   const n = state.nudge[state.productId] || { x: 0, y: 0 };
   $('nudge-x').value = n.x || 0;
   $('nudge-y').value = n.y || 0;
@@ -581,7 +662,7 @@ function init() {
   for (const b of document.querySelectorAll('[data-mode-tab]')) b.addEventListener('click', () => setMode(b.dataset.modeTab));
   $('data').addEventListener('input', onDataInput);
   $('header').addEventListener('change', (e) => { state.hasHeader = e.target.checked; state.headerTouched = true; refreshData(); });
-  $('sample').addEventListener('click', () => { $('data').value = boot.sample; state.headerTouched = false; onDataInput(); });
+  $('sample').addEventListener('click', () => { $('data').value = boot.sample; state.headerTouched = false; sampleTitle(); onDataInput(); });
   $('empty-sample').addEventListener('click', () => $('sample').click());
   $('clear').addEventListener('click', () => { $('data').value = ''; state.headerTouched = false; onDataInput(); $('data').focus(); });
   $('file').addEventListener('change', (e) => { if (e.target.files[0]) loadFile(e.target.files[0]); e.target.value = ''; });
@@ -684,7 +765,7 @@ function init() {
   });
 
   setMode(state.mode);
-  if (new URLSearchParams(location.search).has('sample')) $('data').value = boot.sample; // ?sample opens with the example list
+  if (new URLSearchParams(location.search).has('sample')) { $('data').value = boot.sample; sampleTitle(); } // ?sample opens with the example list
   const carried = link.used ? null : takeCarried('labels');
   if (carried) {
     const text = (v) => (typeof v === 'string' ? v : '');

@@ -1022,7 +1022,16 @@ A: No. The codes are made in your browser and the list is not sent anywhere.
 
 URL: https://yomokit.com/labels/name-badges/
 
-Paste a list of names and print name badge labels, eight to a sheet on Avery 5395-compatible sheets. Free, no sign-up, nothing uploaded.
+Paste an attendee list and print name badges with the event name, a colour band and a large name. Staff and speakers can have their own colour. Free, no sign-up, nothing uploaded.
+
+Q: Can I put the event name and a colour on the badges?
+A: Yes. Choose a design under “Badge design”, type the event or company name for the top, and pick one of eight colours or your own.
+
+Q: Can staff and speakers have a different colour from attendees?
+A: Yes. Add a column titled Type to your list with values such as Attendee, Speaker and Staff. The text is printed at the bottom of each badge and each kind gets its own colour, for up to six kinds.
+
+Q: Can I add a logo?
+A: Not yet: pictures cannot be added. The event or company name is printed as text.
 
 Q: Can I print badges for late sign-ups on a part-used sheet?
 A: Yes. Set “Start at label number” to the first badge still on the sheet.
@@ -1870,13 +1879,22 @@ A: 아니요. QR 코드는 브라우저 안에서 만들어지고 목록은 어�
 
 URL: https://yomokit.com/ko/labels/name-badge/
 
-참가자 명단을 붙여 넣으면 명찰 케이스 속지 크기에 맞춰 이름표를 인쇄합니다. 이름은 크게, 소속은 작게 들어갑니다. 설치·가입 없이 무료이고 명단은 전송되지 않습니다.
+참가자 명단을 붙여 넣으면 행사명 색 띠와 큰 이름이 들어간 명찰 속지를 만들어 인쇄합니다. 구분(참가자·연사·스태프)별 색도 넣을 수 있습니다. 무료이고 명단은 전송되지 않습니다.
 
 Q: 속지 크기를 모르겠습니다.
 A: 케이스에 든 종이 속지를 자로 재세요. 속지가 없으면 케이스 안쪽의 가로와 세로를 재서 1~2mm 작게 넣으면 됩니다.
 
 Q: 이름만 크게 할 수 있나요?
-A: 네. 이 페이지에서는 “첫 줄만 크게”가 켜져 있어 첫 줄이 크게, 나머지 줄은 작게 인쇄됩니다. 끄면 모든 줄이 같은 크기가 됩니다.
+A: 네. 이 페이지에서는 “이름 줄은 크게”가 켜져 있어 이름이 든 줄이 크게, 나머지 줄은 작게 인쇄됩니다. 끄면 모든 줄이 같은 크기가 됩니다.
+
+Q: 행사명과 색을 넣을 수 있나요?
+A: 네. 3단계의 “명찰 디자인”에서 디자인을 고르고, 위쪽 글에 행사명이나 회사명을 적고 색을 고르세요. 색은 여덟 가지 가운데 고르거나 직접 정할 수 있습니다.
+
+Q: 스태프와 참가자 명찰 색을 다르게 할 수 있나요?
+A: 네. 명단에 “구분” 열을 만들어 참가자, 연사, 스태프처럼 적으면 아래쪽 띠에 그 글이 들어가고 구분마다 색이 달라집니다(여섯 가지까지).
+
+Q: 로고를 넣을 수 있나요?
+A: 아직 그림은 넣을 수 없습니다. 행사명이나 회사명을 글자로 넣을 수 있습니다.
 
 Q: 행사 당일에 온 사람 명찰을 추가로 만들려면요?
 A: “같은 내용”을 누르고 이름을 적은 뒤 한 장만 인쇄하거나, 명단에 줄을 더해 다시 인쇄하세요.

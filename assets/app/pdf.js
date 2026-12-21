@@ -1,4 +1,4 @@
-// Writes a PDF in which each page is one greyscale picture of a label sheet, placed at exact page size.
+// Writes a PDF in which each page is one picture of a label sheet (greyscale, or colour when asked), placed at exact page size.
 // A picture (rather than PDF text) keeps every language and font working with no font files to embed.
 
 const enc = new TextEncoder();
@@ -32,9 +32,13 @@ export class PdfWriter {
     this.write(`${id} 0 obj\n`);
   }
 
-  /** Adds one page. `gray` holds pxW * pxH bytes, one per pixel, 0 = black and 255 = white. */
-  async addPage({ widthPt, heightPt, pxW, pxH, gray }) {
-    if (gray.length !== pxW * pxH) throw new Error('pixel count does not match the picture size');
+  /**
+   * Adds one page. `gray` holds pxW * pxH bytes, one per pixel, 0 = black and 255 = white;
+   * or `rgb` holds three bytes per pixel for a page in colour.
+   */
+  async addPage({ widthPt, heightPt, pxW, pxH, gray, rgb }) {
+    const pixels = rgb || gray;
+    if (!pixels || pixels.length !== pxW * pxH * (rgb ? 3 : 1)) throw new Error('pixel count does not match the picture size');
     const base = this.offsets.length;
     const [pageId, contentId, imageId] = [base, base + 1, base + 2];
     this.offsets.length = base + 3;
@@ -47,9 +51,9 @@ export class PdfWriter {
     this.begin(contentId);
     this.write(`<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`);
 
-    const data = await deflate(gray);
+    const data = await deflate(pixels);
     this.begin(imageId);
-    this.write(`<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length ${data.length} >>\nstream\n`);
+    this.write(`<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace ${rgb ? '/DeviceRGB' : '/DeviceGray'} /BitsPerComponent 8 /Filter /FlateDecode /Length ${data.length} >>\nstream\n`);
     this.write(data);
     this.write('\nendstream\nendobj\n');
   }

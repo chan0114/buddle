@@ -71,7 +71,9 @@ const ROLES = [
   ['company', /company|organi[sz]ation|business|회사|상호|업체|empresa|会社/i],
   // what a name badge carries under the name
   ['org', /소속|부서|학교|학과|department|^dept\.?$|^team$|affiliation|school/i],
-  ['job', /직책|직위|직함|job[ _]?title|position|^role$/i],
+  ['job', /직책|직위|직함|job[ _]?title|position/i],
+  // the kind of visitor, printed at the bottom of a badge and never among the lines of a label
+  ['kind', /^(구분|역할|분류|참가 ?구분|참가 ?유형|type|role|category|group|ticket( type)?|badge( type)?)$/i],
   ['name', /name|recipient|이름|성명|수취인|받는|고객|nombre|氏名|名前|宛名/i],
 ];
 
@@ -130,12 +132,31 @@ export function autoTemplate(headers) {
       if (s >= 0) line += (line ? ', ' : '') + field(s);
       if (z >= 0) line += (line ? ' ' : '') + field(z);
       lines.push(line);
-    } else if (role || !hasRoles) {
+    } else if ((role && role !== 'kind') || !hasRoles) {
       used.add(i);
       lines.push(field(i));
     }
   });
   return lines.slice(0, 8).join('\n');
+}
+
+/** Which line of the layout holds the person's name, the line a badge prints large: 0 when no column looks like a name. */
+export function nameLine(template, headers) {
+  const names = headers.filter((h) => ['name', 'first', 'last'].includes(roleOf(h))).map((h) => h.toLowerCase());
+  const at = String(template).split('\n').findIndex((l) => [...l.matchAll(/\{([^{}]+)\}/g)].some((m) => names.includes(m[1].trim().toLowerCase())));
+  return Math.max(at, 0);
+}
+
+/** The layout for a badge where the affiliation is printed above the name, as is usual on Korean badges. */
+export function orgFirstTemplate(headers) {
+  const lines = autoTemplate(headers).split('\n');
+  const name = nameLine(lines.join('\n'), headers);
+  const orgs = headers.filter((h) => ['org', 'company'].includes(roleOf(h))).map((h) => `{${h}}`);
+  const org = lines.findIndex((l, i) => i > name && orgs.some((o) => l.includes(o)));
+  if (org < 0 || !headers.some((h) => ['name', 'first', 'last'].includes(roleOf(h)))) return lines.join('\n');
+  const [moved] = lines.splice(org, 1);
+  lines.splice(name, 0, moved);
+  return lines.join('\n');
 }
 
 /** Replaces {Column} with that row's value and returns the non-empty lines. */

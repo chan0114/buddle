@@ -39,6 +39,13 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(-
 a { color: var(--brand); text-underline-offset: 2px; }
 h1, h2, h3 { line-height: 1.25; margin: 0; text-wrap: balance; }
 .nb { white-space: nowrap; }
+#badge-block { margin-top: 12px; }
+#badge-options > label, #badge-options > .label { margin-top: 10px; }
+.swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 2px 0 8px; }
+.swatch { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); padding: 0; cursor: pointer; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--brand); }
+.swatch:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+#badge-color { width: 44px; height: 38px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
 p { margin: 0 0 1em; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .skip { position: absolute; left: -999px; }

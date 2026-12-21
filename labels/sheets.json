@@ -1369,6 +1369,27 @@
    "verticalPitch": 100,
    "page": "https://yomokit.com/labels/#sheet=card-70x100",
    "open": "https://yomokit.com/labels/#sheet=card-70x100"
+  },
+  {
+   "id": "card-95x120",
+   "name": "Card 95 × 120 mm to cut out, 4 per A4 sheet",
+   "brand": "Card",
+   "productNumber": null,
+   "alsoSoldAs": [],
+   "paper": "A4",
+   "unit": "mm",
+   "shape": "rectangle",
+   "labelWidth": 95,
+   "labelHeight": 120,
+   "across": 2,
+   "down": 2,
+   "perSheet": 4,
+   "topMargin": 28.5,
+   "leftMargin": 10,
+   "horizontalPitch": 95,
+   "verticalPitch": 120,
+   "page": "https://yomokit.com/labels/#sheet=card-95x120",
+   "open": "https://yomokit.com/labels/#sheet=card-95x120"
   }
  ]
 }

@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.">
 <meta name="twitter:image" content="https://yomokit.com/assets/og-en.png">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/styles.css?v=f4b16fa7">
+<link rel="stylesheet" href="../../assets/styles.css?v=849026e1">
 
 <script>try{var t=localStorage.getItem('yomokit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://yomokit.com/labels/open-with-a-link/#page","url":"https://yomokit.com/labels/open-with-a-link/","name":"Open the Label Printer From a Link: for Apps and AI Assistants","description":"How to build a link that opens the Yomokit label printer with a label sheet, a layout and a list already filled in. For spreadsheets, programs and AI assistants.","inLanguage":"en","dateModified":"2026-12-21","isPartOf":{"@type":"WebSite","@id":"https://yomokit.com/#website","name":"Yomokit","url":"https://yomokit.com/"},"publisher":{"@type":"Organization","@id":"https://yomokit.com/#org","name":"Yomokit","url":"https://yomokit.com/","logo":"https://yomokit.com/assets/logo.svg"},"primaryImageOfPage":"https://yomokit.com/assets/og-en.png"}</script>
@@ -73,6 +73,10 @@
 <tr><th scope="row"><code>outlines</code></th><td><code>1</code> prints label outlines, for a test on plain paper.</td><td><code>outlines=1</code></td></tr>
 <tr><th scope="row"><code>code</code></th><td>Adds a barcode or QR code to every label: <code>qr</code>, <code>code128</code>, <code>ean13</code> or <code>upca</code>. <code>codefrom</code> names the column that holds the value, and <code>codeplace</code> is <code>left</code> or <code>top</code>.</td><td><code>code=qr&amp;codefrom=Link</code></td></tr>
 <tr><th scope="row"><code>big</code></th><td><code>1</code> prints the first line large and the other lines smaller, as on a name badge.</td><td><code>big=1</code></td></tr>
+<tr><th scope="row"><code>design</code></th><td>A name badge design: <code>band</code> (colour bands at the top and bottom), <code>side</code> (colour bar on the left) or <code>line</code> (thin rules). Also switches <code>big</code> on.</td><td><code>design=band</code></td></tr>
+<tr><th scope="row"><code>title</code></th><td>With <code>design</code>: the text at the top of every badge, such as the name of the event or company.</td><td><code>title=Autumn%20Conference</code></td></tr>
+<tr><th scope="row"><code>foot</code></th><td>With <code>design</code>: the text at the bottom. A column title in braces prints that column’s value for each person. Left out, a column titled Type, Role or Category is used.</td><td><code>foot=%7BType%7D</code></td></tr>
+<tr><th scope="row"><code>color</code></th><td>With <code>design</code>: the colour as six hexadecimal digits, without #.</td><td><code>color=1f3a8a</code></td></tr>
 <tr><th scope="row"><code>adjust</code></th><td><code>1</code> opens the alignment options, where the ruler test sheet is printed.</td><td><code>adjust=1</code></td></tr>
 </tbody></table></div>
 <h2>Encoding the values</h2>
@@ -115,8 +119,7 @@
 </main>
 <footer class="site-foot"><div class="wrap">
 <nav aria-label="Footer"><a href="../../">Home</a><a href="../../labels/">Label printer</a><a href="../../envelopes/">Envelopes</a><a href="../../labels/sizes/">Label sizes</a><a href="../../labels/open-with-a-link/">Open with a link</a><a href="../../about/">About</a><a href="../../privacy/">Privacy</a></nav>
-<p>Avery® and Formtec® are trademarks of their respective owners. Yomokit is not affiliated with, sponsored by or endorsed by them; product numbers are used only to say which sheets a layout fits.</p>
-<p>Made by Yomokit, an independent developer. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a> · Page updated <time datetime="2026-12-21">2026-12-21</time></p>
+<p>Contact: <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a> · Updated <time datetime="2026-12-21">2026-12-21</time></p>
 </div></footer>
 <script>(function(){var b=document.getElementById('theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('yomokit-theme',n)}catch(e){}})})();</script>
 <script>(function(){var h=document.getElementById('lang-hint');if(!h)return;var K='yomokit-lang-hint',off=function(){try{localStorage.setItem(K,'1')}catch(e){}};try{if(localStorage.getItem(K))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0},want=h.dataset.for==='ko'?ko(l[0]):!l.some(ko);var a=document.querySelector('.lang a');if(a)a.addEventListener('click',off);if(!want)return;h.querySelector('a').addEventListener('click',off);h.querySelector('button').addEventListener('click',function(){off();h.hidden=true})})()</script>

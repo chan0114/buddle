@@ -11,7 +11,7 @@
 - Printing name badge inserts and other cards on plain paper with cutting lines, the name large and the other lines smaller.
 - Reusing a partly used sheet: printing can start at any label position.
 - Fixing misaligned prints: a ruler test sheet shows by how many millimetres to move the print, and the setting is remembered for each sheet.
-- Label sheets it knows (58): Avery-compatible US Letter sheets such as 5160, 5163 and 5167, Avery A4 sheets such as L7160 and L7163, plain A4 sheets divided edge to edge, and Formtec sheets sold in Korea. Any other sheet works by typing its measurements.
+- Label sheets it knows (59): Avery-compatible US Letter sheets such as 5160, 5163 and 5167, Avery A4 sheets such as L7160 and L7163, plain A4 sheets divided edge to edge, and Formtec sheets sold in Korea. Any other sheet works by typing its measurements.
 - Languages: English (https://yomokit.com/labels/) and Korean (https://yomokit.com/ko/labels/).
 
 ## What it does not do
@@ -31,7 +31,7 @@ A link can open the tool already set up, so the person only has to check the pre
 - Numbered labels: https://yomokit.com/labels/#sheet=5167&from=1&to=80&prefix=ASSET-&digits=4
 - QR code on every label, from the column named Link: https://yomokit.com/labels/#sheet=5160&code=qr&codefrom=Link&data=Name%2CLink%0AMenu%2Chttps%3A%2F%2Fexample.com%2Fmenu%0AMap%2Chttps%3A%2F%2Fexample.com%2Fmap
 - Barcodes: the same with `code=code128`, `code=ean13` or `code=upca`; `codefrom` names the column that holds the value and `codeplace` is `left` or `top`.
-- Name badges: https://yomokit.com/labels/#sheet=card-90x55&big=1&align=center&data=Name%2CCompany%0AAda%20Lovelace%2CAnalytical%20Engines (`big=1` prints the first line large and the others smaller)
+- Name badges: https://yomokit.com/labels/#sheet=card-90x55&design=band&title=Autumn%20Conference&align=center&data=Name%2CCompany%2CType%0AAda%20Lovelace%2CAnalytical%20Engines%2CSpeaker (`design` is band, side or line; `title` is printed at the top of every badge; a column titled Type, Role or Category is printed at the bottom, each kind in its own colour; `color=1f3a8a` sets the colour; without `design`, `big=1` prints plain text with the name large)
 - Open the alignment options with the ruler test sheet: https://yomokit.com/labels/#adjust=1
 - Other settings: template, header, sheets, suffix, start, copies, font, align, size, outlines. Full description: https://yomokit.com/labels/open-with-a-link/
 - Keep links that carry a list to about 100 rows. For longer lists give the sheet link and let the person paste the cells or open their file.
@@ -64,7 +64,7 @@ A link can open the tool already set up, so the person only has to check the pre
 - [Make a sheet of return address labels](https://yomokit.com/labels/return-address-labels/): Type your address once and every label on the sheet gets it. Choose the sheet, type, print.
 - [Print barcode labels from a list](https://yomokit.com/labels/barcode-labels/): Paste a list with SKUs or asset numbers and each label gets its own barcode, with the product name and price beside it if you want them.
 - [Print QR code labels from a list](https://yomokit.com/labels/qr-code-labels/): Paste a list of links and every label gets its own QR code. You can also fill a whole sheet with the same code.
-- [Print name badges from a list of names](https://yomokit.com/labels/name-badges/): Paste the attendee list and print badge labels, eight to a sheet. Names are sized as large as fits.
+- [Print name badges from a list of names](https://yomokit.com/labels/name-badges/): Paste the attendee list and print badges with the event name, a colour band and the name as large as fits, eight to a sheet.
 - [Print numbered labels in sequence](https://yomokit.com/labels/numbered-labels/): Set the first and last number, add a prefix if you need one, and print a run of labels.
 - [Print wedding address labels from your guest list](https://yomokit.com/labels/wedding-address-labels/): Paste the guest list you already keep in a spreadsheet and print the envelope labels in one go.
 - [Print Christmas card address labels](https://yomokit.com/labels/christmas-card-address-labels/): Keep one list, update it each year, and print the whole stack of labels in a minute.
@@ -76,7 +76,7 @@ A link can open the tool already set up, so the person only has to check the pre
 - [같은 내용을 라벨 한 장 가득 인쇄하기](https://yomokit.com/ko/labels/same-label/): 내용을 한 번만 입력하면 모든 칸에 들어갑니다. 보내는 사람 주소나 이름 스티커를 만들 때 씁니다.
 - [엑셀 목록으로 바코드 라벨 만들기](https://yomokit.com/ko/labels/barcode/): 상품코드나 관리번호가 든 목록을 붙여 넣으면 한 칸에 하나씩 바코드로 인쇄합니다. 상품명과 가격도 함께 넣을 수 있습니다.
 - [엑셀 목록으로 QR 코드 라벨 만들기](https://yomokit.com/ko/labels/qr-code/): 링크가 든 목록을 붙여 넣으면 라벨마다 다른 QR 코드를 인쇄합니다. 같은 QR 코드를 한 장 가득 인쇄할 수도 있습니다.
-- [엑셀 명단으로 명찰·이름표 만들기](https://yomokit.com/ko/labels/name-badge/): 행사·세미나 참가자 명단을 붙여 넣으면 명찰 속지를 한 번에 만듭니다. 일반 종이에 인쇄해서 선을 따라 자르면 됩니다.
+- [엑셀 명단으로 명찰·이름표 만들기](https://yomokit.com/ko/labels/name-badge/): 행사·세미나 참가자 명단을 붙여 넣으면 행사명과 색 띠가 들어간 명찰 속지를 한 번에 만듭니다. 일반 종이에 인쇄해서 선을 따라 자르면 됩니다.
 - [청첩장 주소 라벨 인쇄하기](https://yomokit.com/ko/labels/wedding/): 엑셀로 정리해 둔 하객 명단을 붙여 넣으면 봉투에 붙일 주소 라벨이 한 번에 나옵니다.
 - [라벨지 인쇄가 밀릴 때 해결 방법](https://yomokit.com/ko/labels/alignment/): 인쇄 배율, 용지 크기, 급지, 눈금 시험지로 위치 맞추기.
 
@@ -151,6 +151,7 @@ Each page opens the tool set to that sheet and lists its exact measurements.
 - [Card 90 × 60 mm to cut out, 8 per A4 sheet](https://yomokit.com/labels/#sheet=card-90x60): 90 × 60 mm, 8 per sheet, A4. Link value: `card-90x60`
 - [Card 100 × 70 mm to cut out, 8 per A4 sheet](https://yomokit.com/labels/#sheet=card-100x70): 100 × 70 mm, 8 per sheet, A4. Link value: `card-100x70`
 - [Card 70 × 100 mm to cut out, 4 per A4 sheet](https://yomokit.com/labels/#sheet=card-70x100): 70 × 100 mm, 4 per sheet, A4. Link value: `card-70x100`
+- [Card 95 × 120 mm to cut out, 4 per A4 sheet](https://yomokit.com/labels/#sheet=card-95x120): 95 × 120 mm, 4 per sheet, A4. Link value: `card-95x120`
 
 ## Envelope printer
 
