@@ -1,7 +1,7 @@
 // Draws one envelope on a canvas. The same drawing is used for the preview, for printing and for the PDF.
-import { layoutEnvelope, pageSize, returnSizeFor, KR, isKrStandard } from './envelope-layout.js?v=471538e8';
-import { fitText } from './text.js?v=471538e8';
-import { FONTS } from './render.js?v=471538e8';
+import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=d05a1bd7';
+import { fitText } from './text.js?v=d05a1bd7';
+import { FONTS } from './render.js?v=d05a1bd7';
 
 /**
  * @param ctx    2D canvas context; the canvas must already have the size of pageSize() times scale
@@ -9,7 +9,7 @@ import { FONTS } from './render.js?v=471538e8';
  * @param item   { rec: [{text, bold}], ret: [{text, bold}] }; rec.zipGap is true when its last line is a postal code
  *               that must stand clear of the lines above it (Korea)
  * @param style  { font, maxSize, align, recLeft, recMid, dx, dy }
- * @param opts   { scale, orient: 'landscape' | 'right' | 'left', guide: preview-only marks }
+ * @param opts   { scale, orient: 'landscape' | 'right' | 'left', guide: preview-only marks, labels: words for those marks }
  * @returns true when the recipient's text had to be cut off
  */
 export function drawEnvelope(ctx, env, item, style, opts) {
@@ -31,24 +31,44 @@ export function drawEnvelope(ctx, env, item, style, opts) {
   const { margin, ret, rec } = layoutEnvelope(env, style);
 
   if (guide) {
+    // preview only: the areas the postal rules name, so the placement can be checked by eye
+    const labels = opts.labels || {};
+    const areas = postalAreas(env, style.zone);
+    const tag = (text, r) => {
+      if (!text) return;
+      ctx.font = `400 7.5px ${FONTS.sans}`;
+      ctx.fillStyle = '#93a0b5';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(text, r.x + 4, r.y + 3);
+    };
     ctx.setLineDash([3, 2]);
     ctx.lineWidth = 0.6;
-    ctx.strokeStyle = '#c9d1e0';
-    if ((style.zone === 'kr' || style.zone === 'upu') && isKrStandard(env)) {
-      // the zones of the postal diagram: the stamp's corner and, in Korea, the strip the sorting machines print on
-      if (style.zone === 'kr') {
-        ctx.fillStyle = '#eef1f6';
-        ctx.fillRect(0, env.H - KR.strip, env.W, KR.strip);
-      }
+    ctx.strokeStyle = '#c3cbdb';
+    if (areas.strip) {
+      ctx.fillStyle = '#eef1f6';
+      ctx.fillRect(areas.strip.x, areas.strip.y, areas.strip.w, areas.strip.h);
+      tag(labels.strip, areas.strip);
+    }
+    if (areas.stamp) {
+      // one line under the top band, one beside the stamp's corner
       ctx.beginPath();
-      ctx.moveTo(env.W - KR.stampW, 0);
-      ctx.lineTo(env.W - KR.stampW, KR.top);
-      ctx.lineTo(env.W, KR.top);
+      ctx.moveTo(0, areas.stamp.h);
+      ctx.lineTo(env.W, areas.stamp.h);
+      ctx.moveTo(areas.stamp.x, 0);
+      ctx.lineTo(areas.stamp.x, areas.stamp.h);
       ctx.stroke();
+      tag(labels.stamp, areas.stamp);
+      tag(labels.from, areas.from);
     } else {
       // where the stamp goes, so the preview reads as an envelope
       const s = Math.min(env.H * 0.2, 64);
       ctx.strokeRect(env.W - margin - s * 0.85, margin, s * 0.85, s);
+    }
+    for (const [key, r] of [['to', areas.to], ['read', areas.read]]) {
+      if (!r) continue;
+      ctx.strokeRect(r.x, r.y, r.w, r.h);
+      tag(labels[key], r);
     }
     ctx.setLineDash([]);
   }
@@ -56,7 +76,7 @@ export function drawEnvelope(ctx, env, item, style, opts) {
   ctx.fillStyle = '#000';
   ctx.textBaseline = 'alphabetic';
   let overflow = false;
-  const block = (lines, box, maxSize, { center, middle, gapLast = 0 }) => {
+  const block = (lines, box, maxSize, { center, middle, gapLast = 0, indent = 0 }) => {
     if (!lines || !lines.length) return;
     const fit = fitText({ lines, boxW: box.w, boxH: box.h - gapLast, maxSize, minSize: 5, lineHeight, measure });
     if (fit.overflow && middle) overflow = true;
@@ -67,7 +87,8 @@ export function drawEnvelope(ctx, env, item, style, opts) {
     ctx.rect(box.x, box.y, box.w, box.h);
     ctx.clip();
     ctx.textAlign = center ? 'center' : 'left';
-    const x = center ? box.x + box.w / 2 : box.x;
+    const widest = indent ? Math.max(...fit.lines.map((l) => measure(l.text, fit.size, l.bold))) : 0;
+    const x = center ? box.x + box.w / 2 : box.x + Math.min(indent, Math.max(0, box.w - widest));
     let y = box.y + (middle ? Math.max(0, (box.h - blockH) / 2) : 0) + fit.size * 0.92;
     fit.lines.forEach((l, i) => {
       if (gapLast && i === fit.lines.length - 1) y += gapLast;
@@ -78,7 +99,7 @@ export function drawEnvelope(ctx, env, item, style, opts) {
     ctx.restore();
   };
   block(item.ret, ret, returnSizeFor(style.maxSize), { center: false, middle: false });
-  block(item.rec, rec, style.maxSize, { center: rec.center, middle: true, gapLast: item.rec && item.rec.zipGap && item.rec.length > 1 ? KR.zipGap : 0 });
+  block(item.rec, rec, style.maxSize, { center: rec.center, middle: true, indent: rec.indent || 0, gapLast: item.rec && item.rec.zipGap && item.rec.length > 1 ? KR.zipGap : 0 });
   ctx.restore();
   return overflow;
 }

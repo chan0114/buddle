@@ -1,11 +1,11 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize } from './envelope-layout.js?v=471538e8';
-import { drawEnvelope } from './envelope-draw.js?v=471538e8';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=471538e8';
-import { readXlsx, decodeText } from './xlsx.js?v=471538e8';
-import { grayPixels } from './render.js?v=471538e8';
-import { PdfWriter } from './pdf.js?v=471538e8';
-import { parseLink, buildLink } from './link.js?v=471538e8';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize } from './envelope-layout.js?v=d05a1bd7';
+import { drawEnvelope } from './envelope-draw.js?v=d05a1bd7';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=d05a1bd7';
+import { readXlsx, decodeText } from './xlsx.js?v=d05a1bd7';
+import { grayPixels } from './render.js?v=d05a1bd7';
+import { PdfWriter } from './pdf.js?v=d05a1bd7';
+import { parseLink, buildLink } from './link.js?v=d05a1bd7';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -322,7 +322,7 @@ function draw() {
     const rec = count ? state.items[state.page] : linesOf(t('envPlaceholder'), false);
     const ctx = canvas.getContext('2d');
     ctx.globalAlpha = 1;
-    overflow = drawEnvelope(ctx, s.env, { rec: count ? rec : [], ret: s.ret }, s.style, { scale, orient: 'landscape', guide: true });
+    overflow = drawEnvelope(ctx, s.env, { rec: count ? rec : [], ret: s.ret }, s.style, { scale, orient: 'landscape', guide: true, labels: { to: t('envGuideTo'), from: t('envGuideFrom'), stamp: t('envGuideStamp'), strip: t('envGuideStrip'), read: t('envGuideRead') } });
     if (!count) { // a faint example shows where the address will go
       ctx.save();
       ctx.globalAlpha = 0.28;

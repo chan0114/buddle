@@ -40,7 +40,7 @@ const MM = 72 / 25.4;
 // USPS, letter-size mail (DMM 202.2.1, Publication 25): the address belongs in the "OCR read area", between
 // 5/8 in and 2-3/4 in from the bottom edge, 1/2 in from the left and (recommended) 3/4 in from the right;
 // other printing, such as the return address, stays above it.
-export const KR = { left: 10 * MM, top: 40 * MM, stampW: 74 * MM, recFromRight: 140 * MM, right: 20 * MM, strip: 17 * MM, zipGap: 4 * MM, maxW: 240 * MM, maxH: 135 * MM };
+export const KR = { left: 10 * MM, top: 40 * MM, stampW: 74 * MM, recFromRight: 140 * MM, right: 20 * MM, strip: 17 * MM, zipGap: 4 * MM, indent: 20 * MM, maxW: 240 * MM, maxH: 135 * MM };
 const BOTTOM_CLEAR = 20 * MM; // clears the Korean strip (17 mm) and the USPS limit (5/8 in)
 const RIGHT_CLEAR = 15 * MM;
 const USPS_LETTER_MAX = 6.125 * 72;
@@ -49,6 +49,29 @@ const USPS_RIGHT = 0.75 * 72;
 
 /** True for the envelopes the Korea Post diagram is drawn for (up to 235 x 130 mm, with its tolerance). */
 export const isKrStandard = (env) => env.W <= KR.maxW && env.H <= KR.maxH;
+/** True for the letters the USPS read area applies to. */
+export const isUspsLetter = (env) => env.H <= 6.125 * 72;
+
+/**
+ * The areas the postal rules name, for showing in the preview. Each is { x, y, w, h } in points, or missing.
+ * zone: 'kr' | 'upu' | 'usps'
+ */
+export function postalAreas(env, zone) {
+  const { W, H } = env;
+  if ((zone === 'kr' || zone === 'upu') && isKrStandard(env)) {
+    const right = zone === 'kr' ? KR.right : 15 * MM;
+    const bottom = zone === 'kr' ? KR.strip : 15 * MM;
+    const x = Math.max(0, W - KR.recFromRight);
+    return {
+      stamp: { x: W - KR.stampW, y: 0, w: KR.stampW, h: KR.top },
+      from: { x: 0, y: 0, w: W - KR.stampW, h: KR.top },
+      to: { x, y: KR.top, w: W - right - x, h: H - bottom - KR.top },
+      strip: zone === 'kr' ? { x: 0, y: H - KR.strip, w: W, h: KR.strip } : undefined,
+    };
+  }
+  if (zone === 'usps' && isUspsLetter(env)) return { read: { x: 36, y: H - 2.75 * 72, w: W - 72, h: 2.75 * 72 - 0.625 * 72 } };
+  return {};
+}
 
 /**
  * Boxes for the return address (top left) and the recipient.
@@ -83,7 +106,9 @@ export function layoutEnvelope(env, opts = {}) {
   if (block) {
     // the recipient's block of the diagram; a centred address is centred inside it
     const x = Math.min(Math.max(W - KR.recFromRight + dx, margin), W - right - 72);
-    rec = { x, y: top, w: W - right - x, h, center };
+    // a short address is set in from the left end of the block, so that it sits to the lower right as people expect;
+    // a long one may use the whole block
+    rec = { x, y: top, w: W - right - x, h, center, indent: center ? 0 : KR.indent };
   } else if (center) {
     const w = W * 0.7;
     const x = Math.min(Math.max((W - w) / 2 + dx, margin), W - margin - w);
