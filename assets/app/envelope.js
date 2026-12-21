@@ -1,11 +1,11 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=96b4a529';
-import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=96b4a529';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=96b4a529';
-import { readXlsx, decodeText } from './xlsx.js?v=96b4a529';
-import { grayPixels } from './render.js?v=96b4a529';
-import { PdfWriter } from './pdf.js?v=96b4a529';
-import { parseLink, buildLink } from './link.js?v=96b4a529';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=e8978597';
+import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=e8978597';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=e8978597';
+import { readXlsx, decodeText } from './xlsx.js?v=e8978597';
+import { grayPixels } from './render.js?v=e8978597';
+import { PdfWriter } from './pdf.js?v=e8978597';
+import { parseLink, buildLink } from './link.js?v=e8978597';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -385,7 +385,8 @@ function draw() {
   // the preview shows the envelope the way it is read, or the whole sheet when it is to be folded
   const box = s.sheet ? s.sheet.page : { w: s.env.W, h: s.env.H };
   const widest = s.sheet && !s.sheet.turned ? 440 : 640;
-  canvas.style.maxWidth = `${widest}px`;
+  canvas.style.setProperty('--w', `${widest}px`); // the style sheet also keeps it inside the window
+  $('zoom-row').hidden = !s.sheet; // only a whole sheet of paper is tall enough to need it
   const cssW = Math.min(canvas.parentElement.clientWidth || 560, widest);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const scale = (cssW * dpr) / box.w;
@@ -411,6 +412,7 @@ function draw() {
     }
   }
   $('summary').textContent = count ? t('envSummary', { n: count }) : t('envSummaryEmpty');
+  root.toggleAttribute('data-filled', count > 0);
   $('pager').hidden = count < 2;
   $('page-label').textContent = t('envPageOf', { page: state.page + 1, pages: count });
   $('prev').disabled = state.page === 0;

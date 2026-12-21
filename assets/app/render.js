@@ -1,7 +1,7 @@
 // Draws one sheet of labels on a canvas. The same drawing is used for the on-screen preview,
 // for printing and for the PDF, so what you see is what gets printed.
-import { labelRect, perSheet } from './layout.js?v=96b4a529';
-import { fitText } from './text.js?v=96b4a529';
+import { labelRect, perSheet } from './layout.js?v=e8978597';
+import { fitText } from './text.js?v=e8978597';
 
 export const FONTS = {
   sans: 'Arial, "Helvetica Neue", Helvetica, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans", sans-serif',

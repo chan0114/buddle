@@ -1,11 +1,11 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=96b4a529';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows } from './data.js?v=96b4a529';
-import { defaultMaxSize } from './text.js?v=96b4a529';
-import { readXlsx, decodeText } from './xlsx.js?v=96b4a529';
-import { drawSheet, grayPixels } from './render.js?v=96b4a529';
-import { PdfWriter } from './pdf.js?v=96b4a529';
-import { resolveSheet, parseLink, buildLink } from './link.js?v=96b4a529';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect } from './layout.js?v=e8978597';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows } from './data.js?v=e8978597';
+import { defaultMaxSize } from './text.js?v=e8978597';
+import { readXlsx, decodeText } from './xlsx.js?v=e8978597';
+import { drawSheet, grayPixels } from './render.js?v=e8978597';
+import { PdfWriter } from './pdf.js?v=e8978597';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=e8978597';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -342,7 +342,10 @@ function draw() {
     overflow = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), state.style, { scale, guide: true, outlines: $('outlines').checked, ...nudgeOf() });
   }
   const sheets = state.items.length ? s.pages : 0;
-  $('summary').textContent = state.items.length ? t('summary', { labels: state.items.length, sheets, per: s.per }) : t('summaryEmpty');
+  const waiting = !state.items.length && state.mode === 'list'; // nothing to show yet: the preview itself says so and offers the example
+  $('summary').textContent = state.items.length ? t('summary', { labels: state.items.length, sheets, per: s.per }) : waiting ? '' : t('summaryEmpty');
+  $('empty').hidden = !waiting;
+  root.toggleAttribute('data-filled', state.items.length > 0);
   $('pager').hidden = s.pages < 2;
   $('page-label').textContent = t('pageOf', { page: state.page + 1, pages: s.pages });
   $('prev').disabled = state.page === 0;
@@ -469,6 +472,7 @@ function init() {
   $('data').addEventListener('input', onDataInput);
   $('header').addEventListener('change', (e) => { state.hasHeader = e.target.checked; state.headerTouched = true; refreshData(); });
   $('sample').addEventListener('click', () => { $('data').value = boot.sample; state.headerTouched = false; onDataInput(); });
+  $('empty-sample').addEventListener('click', () => $('sample').click());
   $('clear').addEventListener('click', () => { $('data').value = ''; state.headerTouched = false; onDataInput(); $('data').focus(); });
   $('file').addEventListener('change', (e) => { if (e.target.files[0]) loadFile(e.target.files[0]); e.target.value = ''; });
   const drop = $('data');

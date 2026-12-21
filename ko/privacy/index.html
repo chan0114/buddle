@@ -18,7 +18,8 @@
 <meta property="og:image" content="https://yomokit.com/assets/og-ko.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/styles.css?v=f4a7f9f5">
+<link rel="stylesheet" href="../../assets/styles.css?v=47a019d5">
+<script>try{var t=localStorage.getItem('yomokit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 
 
 </head>
@@ -32,7 +33,7 @@
 <a href="../../ko/labels/alignment/">인쇄 밀림 해결</a>
 <a href="../../ko/about/">소개</a>
 </nav>
-<span class="lang"><a href="../../privacy/" lang="en" hreflang="en">English</a></span>
+<span class="head-tools"><button type="button" class="theme" id="theme" aria-label="밝은 화면 / 어두운 화면 전환" title="밝은 화면 / 어두운 화면 전환"><svg class="icon moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><span class="lang"><a href="../../privacy/" lang="en" hreflang="en">English</a></span></span>
 </div></header>
 <main>
 <div class="wrap hero"><h1>개인정보 처리 안내</h1><p>Yomokit 웹사이트가 데이터를 어떻게 다루는지 안내합니다. 붙여 넣은 목록은 브라우저 밖으로 나가지 않습니다.</p></div><div class="wrap prose">
@@ -51,6 +52,7 @@
 <p>Formtec(폼텍)과 Avery는 각 소유자의 상표입니다. Yomokit은 이들 회사와 제휴·후원 관계가 없으며, 제품 번호는 어떤 용지에 맞는 배치인지 알리는 용도로만 씁니다.</p>
 <p>1인 개발자 Yomokit이 만듭니다. · <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a></p>
 </div></footer>
+<script>(function(){var b=document.getElementById('theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('yomokit-theme',n)}catch(e){}})})();</script>
 
 </body>
 </html>
