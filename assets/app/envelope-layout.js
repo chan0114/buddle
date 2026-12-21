@@ -23,27 +23,74 @@ export function checkEnvelope(env) {
   return problems;
 }
 
+const MM = 72 / 25.4;
+// Postal rules the addresses are kept inside.
+//
+// Korea Post, standard envelopes (the diagram in "통상우편물의 규격요건 및 외부기재사항"):
+// - sender: top left, starting 10 mm from the left edge, inside the top 40 mm; its postal code goes under it
+// - stamp: the top right corner, 74 mm wide and 40 mm high
+// - recipient: a block 120 mm wide that ends 20 mm from the right edge, under the top 40 mm;
+//   the postal code goes under the address and name with at least 4 mm between them
+// - the strip 17 mm high along the bottom stays empty for sorting machines
+//
+// Universal Postal Union (the rule most countries that use DL and C envelopes follow, and the one the Korean
+// diagram is built on): the address at least 40 mm from the top, at least 15 mm from the right and bottom edges,
+// and no further than 140 mm from the right edge. The Korean block satisfies all of it, so zone 'upu' uses it.
+//
+// USPS, letter-size mail (DMM 202.2.1, Publication 25): the address belongs in the "OCR read area", between
+// 5/8 in and 2-3/4 in from the bottom edge, 1/2 in from the left and (recommended) 3/4 in from the right;
+// other printing, such as the return address, stays above it.
+export const KR = { left: 10 * MM, top: 40 * MM, stampW: 74 * MM, recFromRight: 140 * MM, right: 20 * MM, strip: 17 * MM, zipGap: 4 * MM, maxW: 240 * MM, maxH: 135 * MM };
+const BOTTOM_CLEAR = 20 * MM; // clears the Korean strip (17 mm) and the USPS limit (5/8 in)
+const RIGHT_CLEAR = 15 * MM;
+const USPS_LETTER_MAX = 6.125 * 72;
+const USPS_READ_TOP = 2.75 * 72;
+const USPS_RIGHT = 0.75 * 72;
+
+/** True for the envelopes the Korea Post diagram is drawn for (up to 235 x 130 mm, with its tolerance). */
+export const isKrStandard = (env) => env.W <= KR.maxW && env.H <= KR.maxH;
+
 /**
  * Boxes for the return address (top left) and the recipient.
- * opts: { align: 'left' | 'center', recLeft, recMid: fractions of the width and height, dx, dy: points }
+ * opts: { align: 'left' | 'center', zone: 'kr' | 'upu' | 'usps' | nothing, recLeft: fraction of the width, dx, dy: points }
  */
 export function layoutEnvelope(env, opts = {}) {
   const { W, H } = env;
+  const kr = opts.zone === 'kr';
+  const block = kr || opts.zone === 'upu'; // the recipient goes in the block on the right
+  const usps = opts.zone === 'usps' && H <= USPS_LETTER_MAX;
   const margin = Math.max(0.3 * 72, H * 0.07); // also keeps clear of the part of the paper a printer cannot reach
   const dx = opts.dx || 0;
   const dy = opts.dy || 0;
-  const ret = { x: margin, y: margin, w: W * 0.38 - margin, h: H * 0.26 };
-  const recH = H * 0.46;
-  const mid = H * (opts.recMid ?? 0.56) + dy;
-  const top = Math.min(Math.max(mid - recH / 2, margin), H - margin - recH);
+  const left = kr ? Math.max(margin, KR.left) : margin;
+  const ret = { x: left, y: margin, w: W * 0.38 - left, h: H * 0.26 };
+  if (block && isKrStandard(env)) ret.h = Math.min(ret.h, KR.top - margin); // the sender stays inside the top 40 mm
+  if (usps) ret.h = Math.max(Math.min(ret.h, H - USPS_READ_TOP - margin), 36); // and above the read area, where there is room
+  const center = opts.align === 'center';
+
+  // top and bottom of the recipient's box
+  const low = Math.max(margin, BOTTOM_CLEAR);
+  let bottom = H - low;
+  let top = usps ? H - USPS_READ_TOP : Math.max(H * 0.38, KR.top);
+  top = Math.max(top, margin);
+  if (center && !block) top = Math.max(top, ret.y + ret.h + 4); // a centred address must not run into the return address
+  if (bottom - top < 0.9 * 72) { top = Math.max(margin, Math.min(H * 0.4, H - low - 0.9 * 72)); bottom = H - Math.min(low, margin); } // a very small envelope
+  const h = bottom - top;
+  top = Math.min(Math.max(top + dy, margin), H - margin - h);
+
+  const right = Math.max(margin, block ? KR.right : usps ? USPS_RIGHT : RIGHT_CLEAR);
   let rec;
-  if (opts.align === 'center') {
+  if (block) {
+    // the recipient's block of the diagram; a centred address is centred inside it
+    const x = Math.min(Math.max(W - KR.recFromRight + dx, margin), W - right - 72);
+    rec = { x, y: top, w: W - right - x, h, center };
+  } else if (center) {
     const w = W * 0.7;
     const x = Math.min(Math.max((W - w) / 2 + dx, margin), W - margin - w);
-    rec = { x, y: top, w, h: recH, center: true };
+    rec = { x, y: top, w, h, center: true };
   } else {
-    const x = Math.min(Math.max(W * (opts.recLeft ?? 0.4) + dx, margin), W - margin - 72);
-    rec = { x, y: top, w: W - margin - x, h: recH, center: false };
+    const x = Math.min(Math.max(W * (opts.recLeft ?? 0.4) + dx, margin), W - right - 72);
+    rec = { x, y: top, w: W - right - x, h, center: false };
   }
   return { margin, ret, rec };
 }

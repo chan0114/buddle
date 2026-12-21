@@ -153,3 +153,10 @@ details.more summary { cursor: pointer; font-size: 14.5px; font-weight: 600; }
 #preview.envelope { cursor: default; }
 .tip a { color: inherit; font-weight: 600; }
 @media (max-width: 560px) { .site-head nav { gap: 2px 14px; font-size: 14.5px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; } .site-head nav a { flex: none; } }
+/* boxes for the parts of an address */
+.fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 10px; }
+.fields > div { grid-column: span 6; min-width: 0; }
+.fields > .s1 { grid-column: span 1; } .fields > .s2 { grid-column: span 2; } .fields > .s3 { grid-column: span 3; } .fields > .s4 { grid-column: span 4; }
+.fields input, .fields select { width: 100%; }
+.fields .s1 input { padding-left: 6px; padding-right: 6px; text-align: center; }
+.fields label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

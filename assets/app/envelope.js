@@ -1,11 +1,11 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize } from './envelope-layout.js?v=8815e26d';
-import { drawEnvelope } from './envelope-draw.js?v=8815e26d';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=8815e26d';
-import { readXlsx, decodeText } from './xlsx.js?v=8815e26d';
-import { grayPixels } from './render.js?v=8815e26d';
-import { PdfWriter } from './pdf.js?v=8815e26d';
-import { parseLink, buildLink } from './link.js?v=8815e26d';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize } from './envelope-layout.js?v=471538e8';
+import { drawEnvelope } from './envelope-draw.js?v=471538e8';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=471538e8';
+import { readXlsx, decodeText } from './xlsx.js?v=471538e8';
+import { grayPixels } from './render.js?v=471538e8';
+import { PdfWriter } from './pdf.js?v=471538e8';
+import { parseLink, buildLink } from './link.js?v=471538e8';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -19,6 +19,8 @@ const STORE_KEY = 'yomokit-envelopes-v1';
 const MM = 72 / 25.4;
 
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } })();
+// the sender's address is kept per language, because the boxes differ (street, city, state against 주소, 상세 주소)
+const savedReturn = (saved.ret || {})[boot.locale] || (saved.returnText ? { text: saved.returnText, free: true } : {});
 const transient = new Set(['font', 'align'].filter((key) => root.dataset[key])); // set by the page or a link, not by the visitor
 const touched = { font: false, align: false, maxSize: false };
 
@@ -30,6 +32,8 @@ const state = {
   custom: saved.custom || (boot.locale === 'en' ? { unit: 'in', w: 9.5, h: 4.125 } : { unit: 'mm', w: 220, h: 105 }),
   orient: ['landscape', 'right', 'left'].includes(saved.orient) ? saved.orient : 'landscape',
   mode: root.dataset.mode === 'list' ? 'list' : 'one',
+  // each address is typed either into separate boxes (name, address, postal code) or as free text
+  free: { one: false, return: !!savedReturn.free },
   keepSaved: false, // true while the return address on screen came from a link: the saved one is left alone
   hasHeader: false,
   headerTouched: false,
@@ -56,8 +60,8 @@ function persist() {
       sizeTouched: state.sizeTouched && !transient.has('maxSize'),
       useReturn: $('use-return').checked,
       remember: state.keepSaved ? saved.remember !== false : state.remember,
-      // the sender's own address is kept on this device only, and only while "remember" is ticked
-      returnText: state.keepSaved ? saved.returnText || '' : state.remember ? $('return').value : '',
+      // the sender's own address (ret) is kept on this device only, and only while "remember" is ticked
+      ret: !state.keepSaved && !state.remember ? {} : { ...(saved.ret || {}), [boot.locale]: state.keepSaved ? savedReturn : { text: $('return').value, fields: readFields('return'), free: state.free.return } },
     }));
   } catch { /* storage unavailable: settings simply do not carry over */ }
 }
@@ -132,6 +136,38 @@ function setMode(mode) {
   refreshData();
 }
 
+// ---------- address blocks: a box for each part of the address, or one free text box ----------
+
+const fieldInputs = (block) => [...document.querySelectorAll(`#${block}-fields [data-field]`)];
+function readFields(block) {
+  const v = {};
+  for (const el of fieldInputs(block)) v[el.dataset.field] = el.value.trim();
+  return v;
+}
+function writeFields(block, values) {
+  for (const el of fieldInputs(block)) if (typeof values[el.dataset.field] === 'string') el.value = values[el.dataset.field];
+}
+/** The lines of an address, in the order the country writes them. */
+function composeLines(v) {
+  const join = (...parts) => parts.filter(Boolean).join(' ');
+  if (boot.fields.compose === 'kr') return [v.addr, v.detail, join(v.name, v.name ? v.title : ''), v.zip];
+  const tail = join(v.state, v.zip);
+  return [v.name, v.company, join(v.street, v.line2), v.city && tail ? `${v.city}, ${tail}` : v.city || tail];
+}
+const blockText = (block) => (state.free[block] ? $(block).value : composeLines(readFields(block)).filter(Boolean).join('\n'));
+function setFree(block, free) {
+  if (free && !state.free[block] && !$(block).value.trim()) $(block).value = blockText(block); // carry over what was typed
+  state.free[block] = free;
+  $(`${block}-fields`).hidden = free;
+  $(`${block}-free`).hidden = !free;
+  $(`${block}-toggle`).textContent = t(free ? 'envUseFields' : 'envUseFree');
+  zipHint(block);
+}
+function zipHint(block) {
+  const zip = state.free[block] ? '' : readFields(block).zip;
+  $(`${block}-hint`).hidden = !(zip && boot.fields.zipPattern && !new RegExp(boot.fields.zipPattern).test(zip));
+}
+
 const linesOf = (text, boldFirst) => text.split('\n').map((l) => l.trim()).filter(Boolean).map((line, i) => ({ text: line, bold: boldFirst && i === 0 }));
 
 // The starting layout. Where envelopes carry the address first and the name under it (Korea), the name line moves down.
@@ -169,9 +205,17 @@ function refreshData() {
       if (rows.length > MAX_ENVELOPES) status += ' ' + t('envTooMany', { max: MAX_ENVELOPES });
     }
     const template = $('template').value;
-    state.items = rows.slice(0, MAX_ENVELOPES).map((r) => fillTemplate(template, headers, r).map((text, i) => ({ text, bold: boldFirst && i === 0 })));
+    // Korea: a postal code on the last line stands clear of the address and name above it
+    const lastField = /^\{([^}]+)\}$/.exec(template.trim().split('\n').pop().trim());
+    const zipCol = boot.place.zone === 'kr' && lastField && roleOf(lastField[1]) === 'zip' ? headers.indexOf(lastField[1]) : -1;
+    state.items = rows.slice(0, MAX_ENVELOPES).map((r) => {
+      const lines = fillTemplate(template, headers, r).map((text, i) => ({ text, bold: boldFirst && i === 0 }));
+      if (zipCol >= 0 && String(r[zipCol] || '').trim()) lines.zipGap = true;
+      return lines;
+    });
   } else {
-    const lines = linesOf($('one').value, boldFirst);
+    const lines = linesOf(blockText('one'), boldFirst);
+    if (boot.place.zone === 'kr' && !state.free.one && readFields('one').zip) lines.zipGap = true;
     state.items = lines.length ? [lines] : [];
   }
   state.items = state.items.filter((it) => it.length);
@@ -231,14 +275,18 @@ async function loadFile(file) {
   }
 }
 
+// Which postal rules place the addresses: Korea Post on the Korean pages; elsewhere USPS for US envelopes and for
+// sizes typed in inches, and the Universal Postal Union's rule for everything else.
+const zoneFor = (spec) => (boot.place.zone === 'kr' ? 'kr' : spec.region === 'us' || (spec.id === 'custom' && spec.unit === 'in') ? 'usps' : 'upu');
+
 // ---------- preview ----------
 
 function scene() {
   const spec = currentSpec();
   const env = envelopePoints(spec);
   const problems = checkEnvelope(env);
-  const style = { ...state.style, recLeft: boot.place.recLeft, recMid: boot.place.recMid, dx: (state.nudge.x || 0) * MM, dy: (state.nudge.y || 0) * MM };
-  const ret = $('use-return').checked ? linesOf($('return').value, false) : [];
+  const style = { ...state.style, recLeft: boot.place.recLeft, zone: zoneFor(spec), dx: (state.nudge.x || 0) * MM, dy: (state.nudge.y || 0) * MM };
+  const ret = $('use-return').checked ? linesOf(blockText('return'), false) : [];
   return { spec, env, problems, style, ret };
 }
 
@@ -411,10 +459,10 @@ function applyLink() {
     if (id) { state.sizeId = id; later.used = true; } else later.warn = t('envLinkNoSize', { name: p.size.slice(0, 40) });
   }
   if (has('data')) { $('data').value = p.data; state.mode = 'list'; later.used = true; }
-  if (has('to')) { $('one').value = p.to; state.mode = 'one'; later.used = true; }
+  if (has('to')) { $('one').value = p.to; state.free.one = true; state.mode = 'one'; later.used = true; }
   if (p.header === '1' || p.header === '0') { state.hasHeader = p.header === '1'; state.headerTouched = true; }
   if (has('template')) { later.template = p.template; later.used = true; }
-  if (has('return')) { $('return').value = p.return; $('use-return').checked = true; later.linkReturn = true; later.used = true; }
+  if (has('return')) { $('return').value = p.return; state.free.return = true; $('use-return').checked = true; later.linkReturn = true; later.used = true; }
   if (['sans', 'serif', 'mono'].includes(p.font)) { state.style.font = p.font; transient.add('font'); later.used = true; }
   if (p.align === 'left' || p.align === 'center') { state.style.align = p.align; transient.add('align'); later.used = true; }
   if (has('textsize') && Number.isFinite(parseFloat(p.textsize))) { state.style.maxSize = Math.min(Math.max(parseFloat(p.textsize), 6), 48); state.sizeTouched = true; transient.add('maxSize'); }
@@ -434,11 +482,14 @@ function setupLink() {
 // ---------- wiring ----------
 
 function init() {
-  $('return').value = saved.returnText || '';
+  $('return').value = savedReturn.text || '';
+  writeFields('return', savedReturn.fields || {});
   $('use-return').checked = saved.useReturn !== false;
   $('remember').checked = state.remember;
   const link = applyLink();
   if (link.linkReturn) state.keepSaved = true; // an address that arrived in a link is not kept, and does not replace the saved one
+  setFree('one', state.free.one);
+  setFree('return', state.free.return);
   fillSizeSelect();
   syncCustom();
   $('orient').value = state.orient;
@@ -456,6 +507,12 @@ function init() {
   for (const b of document.querySelectorAll('[data-mode-tab]')) b.addEventListener('click', () => setMode(b.dataset.modeTab));
   $('data').addEventListener('input', onDataInput);
   $('one').addEventListener('input', refreshData);
+  for (const type of ['input', 'change']) {
+    $('one-fields').addEventListener(type, () => { zipHint('one'); refreshData(); });
+    $('return-fields').addEventListener(type, () => { state.keepSaved = false; zipHint('return'); update(); });
+  }
+  $('one-toggle').addEventListener('click', () => { setFree('one', !state.free.one); refreshData(); });
+  $('return-toggle').addEventListener('click', () => { setFree('return', !state.free.return); update(); });
   $('header').addEventListener('change', (e) => { state.hasHeader = e.target.checked; state.headerTouched = true; refreshData(); });
   $('sample').addEventListener('click', () => { $('data').value = boot.sample; state.headerTouched = false; onDataInput(); });
   $('clear').addEventListener('click', () => { $('data').value = ''; state.headerTouched = false; onDataInput(); $('data').focus(); });
