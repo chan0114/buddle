@@ -260,27 +260,31 @@ details.more[open] summary::before { transform: rotate(45deg); }
 .faq details > p { margin: 0; padding: 0 16px 14px; color: var(--ink); }
 
 /* ---------- home ---------- */
-.home-hero { padding-top: 48px; padding-bottom: 12px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 40px; align-items: center; }
-.home-hero h1 { font-size: clamp(30px, 5.4vw, 46px); letter-spacing: -.025em; max-width: 18ch; }
+.home-top { background: radial-gradient(900px 420px at 88% 0%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%), linear-gradient(180deg, var(--surface), var(--bg)); border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.home-hero { padding-top: 52px; padding-bottom: 44px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 28px 44px; align-items: center; }
+.home-hero h1 { font-size: clamp(31px, 5.4vw, 50px); letter-spacing: -.03em; max-width: 16ch; }
+.hero-shot { width: 100%; height: auto; display: block; }
 .home-hero p { color: var(--muted); font-size: 19px; margin: 14px 0 0; max-width: 54ch; }
-.art { width: 100%; height: auto; display: block; overflow: visible; }
-.art .p { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
-.art .e { filter: drop-shadow(0 6px 14px rgba(16, 24, 40, .16)); }
-.art .c { fill: var(--surface-2); }
-.art .s { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 1.5; }
-.art path { fill: none; stroke-width: 4; stroke-linecap: round; }
-.art .l { stroke: var(--line-strong); }
-.art .k { stroke: var(--muted); }
-.art .b { stroke: var(--brand); }
-@media (max-width: 860px) { .home-hero { grid-template-columns: minmax(0, 1fr); } .art { display: none; } }
+@media (max-width: 860px) { .home-hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 28px; } .hero-shot { max-width: 460px; margin: 0 auto; } }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 18px !important; }
 .cta .btn { min-height: 50px; padding: 0 22px; font-size: 16.5px; }
-.tiles { grid-template-columns: repeat(auto-fit, minmax(236px, 1fr)); gap: 14px !important; }
-.tile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; align-content: start; height: 100%; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px !important; }
+.tile { display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; color: var(--ink); }
 .tile:hover { border-color: var(--brand); box-shadow: var(--shadow); }
-.tile .pic, .points .pic { grid-row: span 3; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--badge-ink); }
+.tile .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(160deg, var(--brand-soft), var(--surface-2)); border-bottom: 1px solid var(--line); }
+.tile .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .25s ease; }
+.tile:hover .shot img { transform: scale(1.03); }
+.tile .body { display: grid; gap: 2px; align-content: start; padding: 14px 16px 16px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px !important; } }
+@media (max-width: 520px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tile { flex-direction: row; }
+  .tile .shot { flex: 0 0 38%; aspect-ratio: auto; min-height: 104px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .tile .body { align-content: center; padding: 12px 14px; }
+}
+.points .pic { border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--badge-ink); }
 .tile strong { font-size: 17px; }
-.tile span { color: var(--muted); font-size: 14.5px; }
+.tile .body > span { color: var(--muted); font-size: 14.5px; }
 .tile em { font-style: normal; color: var(--brand); font-weight: 600; font-size: 14.5px; margin-top: 6px; }
 .tile:hover em { text-decoration: underline; }
 .steps3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); counter-reset: step; }
