@@ -28,12 +28,17 @@ export const weekdayOf = (col, mondayFirst) => (mondayFirst ? (col + 1) % 7 : co
  * Lines someone typed, one date each: "3/14 결혼기념일", "2027-03-14 결혼기념일", "3.14 결혼기념일", "3월 14일 결혼기념일".
  * A line without a year repeats every year. Returns { list: [{ year, month, day, text }], bad: [line numbers] }.
  */
-export function parseEvents(text) {
+export function parseEvents(text, english = null) {
   const list = [];
   const bad = [];
   String(text || '').split(/\r?\n/).forEach((raw, i) => {
     const line = raw.trim();
     if (!line) return;
+    if (english) {
+      const e = englishDate(line, english);
+      if (e) list.push(e); else bad.push(i + 1);
+      return;
+    }
     const m = /^(?:(\d{4})\s*[-./년]\s*)?(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?[\s:,]+(.+)$/.exec(line);
     const month = m && Number(m[2]);
     const day = m && Number(m[3]);
@@ -41,6 +46,33 @@ export function parseEvents(text) {
     list.push({ year: m[1] ? Number(m[1]) : null, month, day, text: m[4].trim() });
   });
   return { list, bad };
+}
+
+/**
+ * One line with an English date: "Mar 14 Anniversary", "March 14, 2027 Trip", "14 March Anniversary", "2027-10-02 Trip",
+ * "3/14 Anniversary". `months` are the twelve month names; `order` says how two numbers are read: 'md' (month/day) or 'dm'.
+ */
+export function englishDate(line, { months, order = 'md' }) {
+  const monthOf = (word) => {
+    const w = word.toLowerCase();
+    return w.length < 3 ? 0 : months.findIndex((name) => name.toLowerCase().startsWith(w) || (w === 'sept' && name.toLowerCase().startsWith('sep'))) + 1;
+  };
+  let year = null;
+  let month = 0;
+  let day = 0;
+  let text = '';
+  let m;
+  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})[\s:,]+(.+)$/.exec(line))) [year, month, day, text] = [Number(m[1]), Number(m[2]), Number(m[3]), m[4]];
+  else if ((m = /^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?[\s:,-]+(.+)$/.exec(line))) [year, month, day, text] = [m[3] ? Number(m[3]) : null, monthOf(m[1]), Number(m[2]), m[4]];
+  else if ((m = /^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?(?:,?\s+(\d{4}))?[\s:,-]+(.+)$/.exec(line))) [year, month, day, text] = [m[3] ? Number(m[3]) : null, monthOf(m[2]), Number(m[1]), m[4]];
+  else if ((m = /^(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{4}))?[\s:,]+(.+)$/.exec(line))) {
+    const [a, b] = [Number(m[1]), Number(m[2])];
+    [month, day] = order === 'dm' ? [b, a] : [a, b];
+    year = m[3] ? Number(m[3]) : null;
+    text = m[4];
+  } else return null;
+  if (month < 1 || month > 12 || day < 1 || day > new Date(year || 2024, month, 0).getDate()) return null;
+  return { year, month, day, text: text.trim() };
 }
 
 /** What is written on each day of a year: { 'MM-DD': { holiday: [names], notes: [texts] } }. */
@@ -60,14 +92,34 @@ export function clip(text, maxW, size, bold, measure) {
   return out.join('') + '…';
 }
 
-const dayColor = (weekday, holiday, mono) => (mono ? null : holiday || weekday === 0 ? RED : weekday === 6 ? BLUE : null);
+const WEEKEND = '#6b7280';
+const dayColor = (weekday, holiday, mono, style = 'kr') => {
+  if (mono) return null;
+  if (holiday) return RED;
+  if (style === 'plain') return weekday === 0 || weekday === 6 ? WEEKEND : null;
+  return weekday === 0 ? RED : weekday === 6 ? BLUE : null;
+};
+
+/** A text broken between words into at most `maxLines` lines; what does not fit is cut with …. */
+export function wrapWords(text, maxW, size, bold, measure, maxLines = 2) {
+  const out = [];
+  let cur = '';
+  for (const word of String(text).split(' ')) {
+    const next = cur ? `${cur} ${word}` : word;
+    if (!cur || measure(next, size, bold) <= maxW) cur = next; else { out.push(cur); cur = word; }
+  }
+  if (cur) out.push(cur);
+  const kept = out.length > maxLines ? [...out.slice(0, maxLines - 1), out.slice(maxLines - 1).join(' ')] : out;
+  return kept.map((line) => clip(line, maxW, size, bold, measure));
+}
 
 /**
  * One month on one page. page: { w, h } in points. opts: { mondayFirst, mono, notes (ruled lines under the grid), names: weekday names from Sunday,
- * title: (year, month) => text }.
+ * title: (year, month) => text, head: (year, month) => { big, small } for a heading in words ("January" "2027"),
+ * wrap: break long names over two lines, weekend: 'kr' (Sunday red, Saturday blue) or 'plain' }.
  */
 export function monthPage(year, month, marks, page, opts, measure) {
-  const { mondayFirst = false, mono = false, names, title } = opts;
+  const { mondayFirst = false, mono = false, names, title, weekend = 'kr' } = opts;
   const ops = [];
   const m = Math.min(page.w, page.h) * 0.055;
   const x0 = m;
@@ -83,15 +135,17 @@ export function monthPage(year, month, marks, page, opts, measure) {
   const colW = w / 7;
 
   // heading: a large month number and the year beside it
-  const big = portrait ? 56 : 50;
-  ops.push({ k: 'text', x: x0, y: m + headH / 2 - 4, text: String(month), size: big, bold: true, align: 'left' });
-  const numW = measure(String(month), big, true);
-  ops.push({ k: 'text', x: x0 + numW + 10, y: m + headH / 2 + big * 0.12, text: title(year, month), size: 15, bold: true, align: 'left', color: GRAY });
+  const head = opts.head ? opts.head(year, month) : null;
+  const big = head ? (portrait ? 40 : 38) : portrait ? 56 : 50;
+  const bigText = head ? head.big : String(month);
+  ops.push({ k: 'text', x: x0, y: m + headH / 2 - 4, text: bigText, size: big, bold: true, align: 'left' });
+  const numW = measure(bigText, big, true);
+  ops.push({ k: 'text', x: x0 + numW + (head ? 12 : 10), y: m + headH / 2 + (head ? big * 0.06 : big * 0.12), text: head ? head.small : title(year, month), size: head ? 22 : 15, bold: true, align: 'left', color: GRAY });
 
   // weekday names
   for (let c = 0; c < 7; c++) {
     const wd = weekdayOf(c, mondayFirst);
-    ops.push({ k: 'text', x: x0 + colW * (c + 0.5), y: m + headH + wkH / 2, text: names[wd], size: 11, bold: true, align: 'center', ...(dayColor(wd, false, mono) ? { color: dayColor(wd, false, mono) } : {}) });
+    ops.push({ k: 'text', x: x0 + colW * (c + 0.5), y: m + headH + wkH / 2, text: names[wd], size: 11, bold: true, align: 'center', ...(dayColor(wd, false, mono, weekend) ? { color: dayColor(wd, false, mono, weekend) } : {}) });
   }
   ops.push({ k: 'line', x1: x0, y1: gridTop, x2: x0 + w, y2: gridTop, w: 1.2 });
 
@@ -103,10 +157,11 @@ export function monthPage(year, month, marks, page, opts, measure) {
       if (!day) return;
       const wd = weekdayOf(c, mondayFirst);
       const mark = marks[keyOf(month, day)] || { holiday: [], notes: [] };
-      const color = dayColor(wd, mark.holiday.length > 0, mono);
+      const color = dayColor(wd, mark.holiday.length > 0, mono, weekend);
       const cx = x0 + colW * c;
-      ops.push({ k: 'text', x: cx + 6, y: top + 5 + numSize / 2, text: String(day), size: numSize, bold: mark.holiday.length > 0 || wd === 0, align: 'left', ...(color ? { color } : {}) });
-      const lines = [...mark.holiday.map((text) => ({ text, color: mono ? null : RED, bold: mono })), ...mark.notes.map((text) => ({ text }))];
+      ops.push({ k: 'text', x: cx + 6, y: top + 5 + numSize / 2, text: String(day), size: numSize, bold: mark.holiday.length > 0 || (weekend === 'kr' && wd === 0), align: 'left', ...(color ? { color } : {}) });
+      const items = [...mark.holiday.map((text) => ({ text, color: mono ? null : RED, bold: mono })), ...mark.notes.map((text) => ({ text }))];
+      const lines = opts.wrap ? items.flatMap((it) => wrapWords(it.text, colW - 10, small, !!it.bold, measure, 2).map((text) => ({ ...it, text }))) : items;
       const room = Math.max(1, Math.floor((rowH - numSize - 12) / (small * 1.3)));
       lines.slice(0, room).forEach((line, i) => {
         const shown = i === room - 1 && lines.length > room ? `${clip(line.text, colW - 22, small, false, measure)} +${lines.length - room}` : clip(line.text, colW - 10, small, !!line.bold, measure);
@@ -128,15 +183,25 @@ export function monthPage(year, month, marks, page, opts, measure) {
 
 /** Twelve small months on one page, with the holidays listed underneath when there is room. */
 export function yearPage(year, marksByMonth, page, opts, measure) {
-  const { mondayFirst = false, mono = false, names, monthName, holidayList = [] } = opts;
+  const { mondayFirst = false, mono = false, names, monthName, holidayList = [], weekend = 'kr' } = opts;
   const ops = [];
   const m = Math.min(page.w, page.h) * 0.06;
   const portrait = page.h > page.w;
   const cols = portrait ? 3 : 4;
   const rows = 12 / cols;
   const headH = 58;
-  const listH = holidayList.length ? (portrait ? 78 : 40) : 0;
   const w = page.w - m * 2;
+  // the holidays under the months, as many lines as they need (a long list takes a little more room from the months)
+  const listSize = 8.5;
+  const listLineH = listSize * 1.5;
+  const listLines = [];
+  let listCur = '';
+  for (const item of holidayList) {
+    const next = listCur ? `${listCur}   ·   ${item}` : item;
+    if (listCur && measure(next, listSize, false) > w) { listLines.push(listCur); listCur = item; } else listCur = next;
+  }
+  if (listCur) listLines.push(listCur);
+  const listH = listLines.length ? Math.max(portrait ? 78 : 40, 14 + Math.min(listLines.length, 6) * listLineH) : 0;
   const top = m + headH;
   const h = page.h - m - listH - top;
   const gapX = 18;
@@ -157,7 +222,7 @@ export function yearPage(year, marksByMonth, page, opts, measure) {
     const size = Math.min(10.5, rh * 0.62, cw * 0.52);
     for (let c = 0; c < 7; c++) {
       const wd = weekdayOf(c, mondayFirst);
-      ops.push({ k: 'text', x: bx + cw * (c + 0.5), y: by + titleH + 4 + rh / 2, text: names[wd], size: size * 0.86, bold: false, align: 'center', color: dayColor(wd, false, mono) || GRAY });
+      ops.push({ k: 'text', x: bx + cw * (c + 0.5), y: by + titleH + 4 + rh / 2, text: names[wd], size: size * 0.86, bold: false, align: 'center', color: dayColor(wd, false, mono, weekend) || GRAY });
     }
     monthGrid(year, month, mondayFirst).forEach((week, r) => week.forEach((day, c) => {
       if (!day) return;
@@ -165,7 +230,7 @@ export function yearPage(year, marksByMonth, page, opts, measure) {
       const mark = marksByMonth[keyOf(month, day)];
       const holiday = !!(mark && mark.holiday.length);
       const noted = !!(mark && mark.notes.length);
-      const color = dayColor(wd, holiday, mono);
+      const color = dayColor(wd, holiday, mono, weekend);
       const cx = bx + cw * (c + 0.5);
       const cy = by + titleH + 4 + rh * (r + 1.5);
       if (noted) ops.push({ k: 'rect', x: cx - cw * 0.42, y: cy - rh * 0.44, w: cw * 0.84, h: rh * 0.88, stroke: 0.6, color: color || '#000' });
@@ -174,17 +239,8 @@ export function yearPage(year, marksByMonth, page, opts, measure) {
   }
 
   if (listH) {
-    const size = 8.5;
-    const lineH = size * 1.5;
-    const maxLines = Math.floor((listH - 12) / lineH);
-    const lines = [];
-    let cur = '';
-    for (const item of holidayList) {
-      const next = cur ? `${cur}   ·   ${item}` : item;
-      if (measure(next, size, false) > w) { lines.push(cur); cur = item; } else cur = next;
-    }
-    if (cur) lines.push(cur);
-    lines.slice(0, maxLines).forEach((text, i) => ops.push({ k: 'text', x: m, y: page.h - m - listH + 14 + lineH * (i + 0.5), text, size, bold: false, align: 'left', color: mono ? '#000' : RED }));
+    const maxLines = Math.floor((listH - 12) / listLineH);
+    listLines.slice(0, maxLines).forEach((text, i) => ops.push({ k: 'text', x: m, y: page.h - m - listH + 14 + listLineH * (i + 0.5), text, size: listSize, bold: false, align: 'left', color: mono ? '#000' : RED }));
   }
   return ops;
 }

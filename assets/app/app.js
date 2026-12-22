@@ -1,18 +1,18 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect, fitCards, pageCss } from './layout.js?v=bce65ec4';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn, roleOf, nameLine, orgFirstTemplate, qtyColumn, qtyOf } from './data.js?v=bce65ec4';
-import { wireLists } from './lists.js?v=bce65ec4';
-import { pictureFromFile, keptLogo, keepLogo, loadKept } from './logo.js?v=bce65ec4';
-import { BADGE_DESIGNS, BADGE_COLORS, validColor, kindColor, nameTrack } from './badge.js?v=bce65ec4';
-import { CODE_TYPES } from './barcode.js?v=bce65ec4';
-import { letterHere } from './region.js?v=bce65ec4';
-import { defaultMaxSize } from './text.js?v=bce65ec4';
-import { readXlsx, decodeText } from './xlsx.js?v=bce65ec4';
-import { drawSheet, grayPixels, rgbPixels, symbolOf, FONTS, batchSize } from './render.js?v=bce65ec4';
-import { drawCalibration } from './calibrate.js?v=bce65ec4';
-import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=bce65ec4';
-import { PdfWriter } from './pdf.js?v=bce65ec4';
-import { resolveSheet, parseLink, buildLink } from './link.js?v=bce65ec4';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect, fitCards, pageCss } from './layout.js?v=41c4e230';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn, roleOf, nameLine, orgFirstTemplate, qtyColumn, qtyOf } from './data.js?v=41c4e230';
+import { wireLists } from './lists.js?v=41c4e230';
+import { pictureFromFile, keptLogo, keepLogo, loadKept } from './logo.js?v=41c4e230';
+import { BADGE_DESIGNS, BADGE_COLORS, validColor, kindColor, nameTrack } from './badge.js?v=41c4e230';
+import { CODE_TYPES } from './barcode.js?v=41c4e230';
+import { letterHere } from './region.js?v=41c4e230';
+import { defaultMaxSize } from './text.js?v=41c4e230';
+import { readXlsx, decodeText } from './xlsx.js?v=41c4e230';
+import { drawSheet, grayPixels, rgbPixels, symbolOf, FONTS, batchSize } from './render.js?v=41c4e230';
+import { drawCalibration } from './calibrate.js?v=41c4e230';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=41c4e230';
+import { PdfWriter } from './pdf.js?v=41c4e230';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=41c4e230';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;

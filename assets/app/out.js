@@ -1,6 +1,6 @@
 // What the newer tools share: finding elements, a short message, printing pages and saving them as a PDF.
-import { PdfWriter } from './pdf.js?v=bce65ec4';
-import { grayPixels, rgbPixels } from './render.js?v=bce65ec4';
+import { PdfWriter } from './pdf.js?v=41c4e230';
+import { grayPixels, rgbPixels } from './render.js?v=41c4e230';
 
 export const $ = (id) => document.getElementById(id);
 export const PRINT_DPI = 300;
@@ -73,13 +73,13 @@ export async function printPages(count, page, render, progress = () => {}) {
   window.print();
 }
 
-/** Saves `count` pages as one PDF file. `render(i)` returns { canvas, ctx }. */
-export async function savePdf(count, page, render, filename, { colour = false, progress = () => {} } = {}) {
+/** Saves `count` pages as one PDF file. `render(i)` returns { canvas, ctx }; `texts(i)` (optional) the words of page i for the hidden text layer. */
+export async function savePdf(count, page, render, filename, { colour = false, progress = () => {}, texts = null } = {}) {
   const pdf = new PdfWriter();
   for (let i = 0; i < count; i++) {
     progress(i + 1, count);
     const { canvas, ctx } = render(i);
-    await pdf.addPage({ widthPt: page.w, heightPt: page.h, pxW: canvas.width, pxH: canvas.height, ...(colour ? { rgb: rgbPixels(ctx) } : { gray: grayPixels(ctx) }) });
+    await pdf.addPage({ widthPt: page.w, heightPt: page.h, pxW: canvas.width, pxH: canvas.height, ...(colour ? { rgb: rgbPixels(ctx) } : { gray: grayPixels(ctx) }), texts: texts ? texts(i) : null });
     await new Promise((r) => setTimeout(r));
   }
   saveBlob(new Blob([pdf.finish()], { type: 'application/pdf' }), filename);

@@ -1,14 +1,14 @@
 # Yomokit: every page, with its questions and answers
 
-> Yomokit (https://yomokit.com) is a free website of printing tools that run in the browser: labels from a list, barcode and QR code labels, name badges, envelopes, and passport and ID photos cropped to official sizes. No account, nothing uploaded. This file repeats the description and the questions and answers of every page. The short guide is https://yomokit.com/llms.txt.
+> Yomokit (https://yomokit.com) is a free website of printing tools that run in the browser: labels from a list, barcode and QR code labels, name badges, envelopes, calendars, forms to fill in and print (resume, invoice, quote, resignation letter and more), and passport and ID photos cropped to official sizes. No account, nothing uploaded. This file repeats the description and the questions and answers of every page. The short guide is https://yomokit.com/llms.txt.
 
 # English pages
 
-## Yomokit: Free Label, Envelope, Barcode and Name Badge Printing
+## Yomokit: Free Tools to Print Labels, Envelopes, Forms and Calendars
 
 URL: https://yomokit.com/
 
-Free printing tools that run in your browser: print labels from Excel, barcode and QR code labels, name badges and envelopes, and crop ID photos to official sizes. No sign-up, and nothing is uploaded.
+Free tools that run in your browser: print labels from Excel, envelopes, name badges and calendars, fill in a resume or invoice, and crop ID photos. No sign-up, nothing uploaded.
 
 ## Free Label Printer: Print Labels From Excel or a List, No Sign-Up
 
@@ -1848,6 +1848,192 @@ A: Not every office accepts a photo online, and some publish only the printed si
 
 Q: How current are these sizes?
 A: Each row shows the date it was checked against the official page. Open the source before you apply; offices change their rules without notice.
+
+## Free Printable Forms: Resume, Invoice, Resignation Letter
+
+URL: https://yomokit.com/forms/
+
+Fill in a resume, invoice, quote, resignation letter, loan agreement or authorization letter in your browser, then print it or save a PDF. Free, no sign-up, nothing uploaded.
+
+Q: Do I need Word or another program?
+A: No. The forms are filled in on this website and printed or saved as a PDF from your browser. They work on a phone too.
+
+Q: Is what I type sent to a server?
+A: No. Everything is processed in your browser and nothing is uploaded. The text is remembered only until you close the tab, so a refresh does not lose it.
+
+Q: Can I use US Letter and A4 paper?
+A: Yes. Each form has a paper choice. It starts on US Letter in the Americas and on A4 elsewhere, and you can change it.
+
+Q: Is there a watermark or a sign-up?
+A: No. The forms are free, with no account and no watermark.
+
+## Free Resume Builder: Fill In, Print or Save as PDF
+
+URL: https://yomokit.com/forms/resume/
+
+Type your details and get a clean one-page resume (CV) to print or save as a PDF with selectable text. US Letter or A4. Free, no sign-up, no watermark, nothing uploaded.
+
+Q: Is this resume builder really free?
+A: Yes. There is no account, no watermark and no charge to download. You fill in the form, then print the page or save it as a PDF.
+
+Q: Can I download my resume as a PDF?
+A: Yes. Press “Save PDF”. The file keeps your words as text that can be selected and searched.
+
+Q: How long should a resume be?
+A: One page suits most people early in their career, and two pages are common with more experience. If yours runs over, the tool continues on a second page.
+
+Q: What is the difference between a résumé and a CV?
+A: In the United States and Canada the usual word is résumé; in the United Kingdom, Ireland and many other countries the same kind of document is called a CV. In American universities, “CV” often means a longer academic record.
+
+Q: Is my information stored anywhere?
+A: It is not sent to a server. Your browser remembers it only until you close the tab, so an accidental refresh does not lose your work.
+
+## Resignation Letter Template: Fill In and Print (Free)
+
+URL: https://yomokit.com/forms/resignation-letter/
+
+Write a short, polite resignation letter in a minute: fill in your name, job, manager and last day, then print it or save a PDF. US Letter or A4. Free, no sign-up.
+
+Q: What should a resignation letter say?
+A: That you are resigning, which job you are leaving and the date of your last day, followed by the date and your signature. A reason and a line of thanks are optional.
+
+Q: How much notice do I have to give?
+A: Check your contract first. In the United Kingdom you must give at least a week’s notice if you have been in the job for more than a month (GOV.UK). In the United States two weeks is the usual custom.
+
+Q: Do I have to give a reason for leaving?
+A: You can leave the reason out. Most letters simply say that you are resigning and give your last day.
+
+Q: Can I send a resignation letter by email?
+A: If your employer accepts it. Save the letter as a PDF and attach it, and check whether your contract asks for notice in writing.
+
+Q: Does the letter fit US Letter and A4 paper?
+A: Yes. Choose the paper under “Paper, style and print”. The date is written the American way (January 15, 2027) or the British way (15 January 2027), as you choose.
+
+## Free Invoice Generator: Fill In, Print or Save as PDF
+
+URL: https://yomokit.com/forms/invoice/
+
+Make an invoice in your browser: list your items and the subtotal, tax and total are worked out for you. Print it or save a PDF with no watermark. Free, no sign-up.
+
+Q: Is the invoice generator free, with no watermark?
+A: Yes. There is no account, no watermark and no limit on how many invoices you make.
+
+Q: Does it work out tax such as VAT, GST or sales tax?
+A: Yes. Enter the name of the tax and its rate. Choose whether your prices already include the tax or whether it is added on top, and the subtotal, tax and total are worked out.
+
+Q: Which currencies can I use?
+A: US, Canadian, Australian and New Zealand dollars, pounds sterling and euros. “Other” prints the amounts without a currency symbol.
+
+Q: Can I add my logo?
+A: Not yet. The invoice shows your business name in large type at the top.
+
+Q: Are my invoices saved?
+A: Not on a server. What you type stays in this browser tab until you close it, so you can change the items and make several invoices in a row. Save a PDF of each one.
+
+## Free Quote Template: Totals Worked Out, Print or PDF
+
+URL: https://yomokit.com/forms/quote/
+
+Make a price quote or estimate in your browser: list the items and the subtotal, tax and total are worked out for you. Print it or save a PDF. Free, no sign-up, no watermark.
+
+Q: Does the quote template add up the total?
+A: Yes. Enter a quantity and a unit price for each item and the amounts, tax and total are worked out as you type.
+
+Q: Can I show prices that already include tax?
+A: Yes. Under “The prices above”, choose “already include the tax”. The quote then shows the amount before tax and the tax inside the total.
+
+Q: Can I use it as an estimate?
+A: Yes. The layout is the same. Write in the terms that the figure is an estimate and what could change it.
+
+Q: How long should a quote be valid?
+A: That is your choice. Many businesses give 30 days. Enter the date in “Valid until”.
+
+## Simple Loan Agreement Template for Family and Friends
+
+URL: https://yomokit.com/forms/loan-agreement/
+
+Write down a personal loan between two people: the amount in words and figures, interest, the repayment date and both signatures. Print or save a PDF. Free. Not legal advice.
+
+Q: What is the difference between an IOU, a promissory note and a loan agreement?
+A: Roughly: an IOU only records that money is owed; a promissory note is the borrower’s written promise to repay, signed by the borrower; a loan agreement sets out the terms and is signed by both sides. This form is the third kind.
+
+Q: Do we need a witness or a notary?
+A: That depends on where you live and how the document will be used. The form can add a line for a witness. If the agreement has to stand up in a particular court or for tax, check the local rule.
+
+Q: Can we charge interest?
+A: If you both agree, and the form has a box for the yearly rate. Many places limit the rate a private lender may charge, and tax rules can apply to loans, so check before you choose a figure.
+
+Q: Is the agreement legally binding?
+A: A signed, written agreement is evidence of what was agreed. Whether and how it can be enforced depends on the law where you live. This site does not give legal advice.
+
+Q: Why is the amount written in words as well?
+A: A figure is easy to misread or change; the words confirm it. The form writes both for you, for example “Five thousand dollars ($5,000.00)”.
+
+## Authorization Letter Template: Fill In and Print (Free)
+
+URL: https://yomokit.com/forms/authorization-letter/
+
+Write a letter that lets someone act for you: collect a document, pick up a parcel or deal with an office. Fill in the names, the task and the dates, then print or save a PDF.
+
+Q: What should an authorization letter include?
+A: Your name and address, the name of the person acting for you, exactly what they may do, the dates the permission is valid, the date and your signature. Add a copy of your ID if the organisation asks for one.
+
+Q: Is an authorization letter the same as a power of attorney?
+A: No. A power of attorney is a formal legal document with its own rules in each country and state. An authorization letter is for a simple, one-off task such as collecting a document.
+
+Q: Does it need to be notarized?
+A: Some organisations ask for that and many do not. Ask the one that will receive the letter.
+
+Q: How long is an authorization letter valid?
+A: For the dates you write in it. Give an end date; the organisation may also set its own limit.
+
+Q: Can I get British spelling?
+A: Yes. Choose the date style “15 January 2027” and the letter uses “authorise” and “authorisation”.
+
+## Free Printable Calendar Maker: Monthly or Yearly, PDF
+
+URL: https://yomokit.com/calendar/
+
+Make a printable calendar for any month or year on US Letter or A4. Add US federal or UK bank holidays and your own dates, then print it or save a PDF. Free, no sign-up.
+
+Q: Is the printable calendar free?
+A: Yes. Choose a year and a month, then print or save a PDF. There is no account and no watermark.
+
+Q: Can I add my own birthdays and events?
+A: Yes. Type one per line, such as “Mar 14 Anniversary”, and each appears in its day box. A date without a year repeats every year.
+
+Q: Which holidays can it show?
+A: US federal holidays, or UK bank holidays for England and Wales, Scotland or Northern Ireland, for 2027 and 2028, taken from the official lists. You can also show none and add your own.
+
+Q: Can the week start on Monday?
+A: Yes. Choose Monday under “Week starts on”.
+
+Q: Does it print on US Letter and A4?
+A: Yes, both, in landscape or portrait. Choose the same paper size in your printer’s window and print at 100%.
+
+Q: Are my dates stored on a server?
+A: No. They are saved in this browser on your device so they are there next time, and they are not sent anywhere.
+
+## 2027 Calendar Printable: US and UK Holidays, Free PDF
+
+URL: https://yomokit.com/calendar/2027/
+
+Print a 2027 calendar as twelve monthly pages or one yearly page, with US federal holidays or UK bank holidays marked. US Letter or A4, PDF or print. Free, no sign-up.
+
+Q: How many US federal holidays are there in 2027?
+A: 11, from New Year’s Day on Friday, January 1 to Christmas Day on Saturday, December 25 (observed on Friday, December 24). Source: U.S. Office of Personnel Management.
+
+Q: When is Thanksgiving in 2027?
+A: Thursday, November 25, 2027.
+
+Q: Is July 5, 2027 a federal holiday?
+A: Independence Day falls on Sunday, July 4, 2027, so federal employees observe it on Monday, July 5.
+
+Q: When are the Easter bank holidays in 2027?
+A: Good Friday is 26 March 2027 and Easter Monday is 29 March 2027. Easter Monday is a bank holiday in England, Wales and Northern Ireland, not in Scotland.
+
+Q: Can I get the 2027 calendar as a PDF?
+A: Yes. Press “Save PDF” and the calendar you chose is saved as a PDF file.
 
 # Korean pages (한국어 페이지)
 

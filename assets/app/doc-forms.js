@@ -1,6 +1,6 @@
 // The paper forms (Korean): what to ask for each one and how the page is set.
 // Used by the site builder (to write the form) and by the tool (to draw the page), so it must not touch the page itself.
-import { amountLine, commas, dateText, hangulAmount, parseMoney, taxOf } from './money.js?v=bce65ec4';
+import { amountLine, commas, dateText, hangulAmount, parseMoney, taxOf } from './money.js?v=41c4e230';
 
 const s = (x) => String(x ?? '').trim();
 const H = (text, more = {}) => ({ text, head: true, ...more });

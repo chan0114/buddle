@@ -13,6 +13,23 @@ export function usesLetterPaper(timeZone, language) {
   return LETTER_LANGS.test(lang);
 }
 
+const US_ZONES = /^(America\/(New_York|Detroit|Kentucky\/|Indiana\/|Indianapolis|Louisville|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak)|US\/|Pacific\/Honolulu$)/;
+const GB_ZONES = /^(Europe\/(London|Belfast)$|GB)/;
+
+/** 'us', 'gb' or '' (somewhere else, or unknown): which country's public holidays a calendar should start with. */
+export function countryOf(timeZone, language) {
+  if (timeZone) return US_ZONES.test(timeZone) ? 'us' : GB_ZONES.test(timeZone) ? 'gb' : '';
+  const m = /-(us|gb)\b/i.exec(String(language || ''));
+  return m ? m[1].toLowerCase() : '';
+}
+
+/** The same question for the browser the page is open in. */
+export function countryHere() {
+  let zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* no zone: fall back to the language */ }
+  return countryOf(zone, typeof navigator === 'undefined' ? '' : navigator.language);
+}
+
 /** The same question for the browser the page is open in. */
 export function letterHere() {
   let zone = '';

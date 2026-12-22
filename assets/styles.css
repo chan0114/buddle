@@ -395,6 +395,6 @@ input[type="date"] { min-width: 0; -webkit-appearance: none; appearance: none; }
 .topicnav { margin: 6px 0 0; }
 .topic { scroll-margin-top: 16px; }
 @media (max-width: 640px) { .cta.four .btn { flex: 1 1 calc(50% - 5px); padding: 0 8px; font-size: 15.5px; } }
-@media (max-width: 400px) { .site-head nav a { padding: 8px 8px; } }
+@media (max-width: 400px) { .site-head nav a { padding: 8px 6px; font-size: 14px; } }
 .row.pair { align-items: start; }
 @media (max-width: 480px) { .doc-tool .row.pair > * { flex-basis: 100%; } .doc-tool .row.pair { gap: 12px; } }

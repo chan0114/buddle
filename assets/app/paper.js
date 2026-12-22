@@ -5,14 +5,18 @@
 //   { k: 'line', x1, y1, x2, y2, w, color, dash }
 //   { k: 'img', x, y, w, h, key }                         a picture, cut to fill the box
 // `measure(text, size, bold)` returns the width of a text in points.
-import { wrapLine } from './text.js?v=bce65ec4';
+import { wrapLine } from './text.js?v=41c4e230';
 
 export const A4 = { w: 595.28, h: 841.89 };
+export const LETTER = { w: 612, h: 792 };
+export const PAPERS = { a4: A4, letter: LETTER };
 export const MM = 72 / 25.4;
 
 export const FACES = {
   gothic: '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", sans-serif',
   myeongjo: 'Batang, AppleMyungjo, "Noto Serif CJK KR", "Noto Serif KR", "Nanum Myeongjo", serif',
+  sans: 'Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif',
+  serif: '"Times New Roman", Times, "Liberation Serif", "Noto Serif", serif',
 };
 
 const linesOf = (text, size, bold, maxW, measure) => String(text ?? '').split('\n')

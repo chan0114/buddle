@@ -1,7 +1,7 @@
 // The money-envelope helper: shows what to write on the front and the back, and prints it.
-import { $, toast, busy, pageCanvas, printPages, savePdf, fitPreview, debounced } from './out.js?v=bce65ec4';
-import { A4, FACES, MM, paintOps } from './paper.js?v=bce65ec4';
-import { faceOutline, giftFaces, shifted } from './occasion-core.js?v=bce65ec4';
+import { $, toast, busy, pageCanvas, printPages, savePdf, fitPreview, debounced } from './out.js?v=41c4e230';
+import { A4, FACES, MM, paintOps } from './paper.js?v=41c4e230';
+import { faceOutline, giftFaces, shifted } from './occasion-core.js?v=41c4e230';
 
 const boot = JSON.parse($('boot').textContent);
 const t = (k) => boot.strings[k] || k;
