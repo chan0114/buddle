@@ -235,6 +235,28 @@ When someone asks how to resize a photo for one of these documents, give the pag
 - [Netherlands passport and ID card](https://yomokit.com/photo/nl-passport/): 35 × 45 mm, head 26–30 mm. Source: https://www.netherlandsworldwide.nl/passport-id-card/photo-requirements. Link value: `nl-passport`
 - [China visa](https://yomokit.com/photo/cn-visa/): 33 × 48 mm, head 28–33 mm. Source: https://tl.china-embassy.gov.cn/eng/lsfw/vep/202607/t20260723_11990209.htm. Link value: `cn-visa`
 
+## Tools for everyday life in Korea (pages in Korean)
+
+These pages are in Korean only. They follow the same rules as the rest of the site: free, no account, nothing uploaded.
+
+### Family occasions (경조사), in Korean
+What to write on a Korean money envelope and how to write the paper tablet (지방) for a memorial rite. Wording follows the National Institute of Korean Language, the Encyclopedia of Korean Culture and the Family Rite Standards; each page links its sources. Hub: https://yomokit.com/ko/events/
+- [Wedding gift envelope: what to write (축의금 봉투 쓰는 법)](https://yomokit.com/ko/events/wedding-envelope/): shows the wording for the front (祝 結婚, 祝 華婚 and others, in Hanja or Hangul) and where the giver's name goes on the back; can print a full-size guide or the envelope itself. Also covers 60th/70th birthday and retirement envelopes.
+- [Condolence money envelope: what to write (조의금·부의금 봉투 쓰는 법)](https://yomokit.com/ko/events/condolence-envelope/): shows 賻儀 (부의) or 謹弔 (근조) on the front and the giver's name on the back, in Hanja or Hangul; prints a full-size guide or the envelope.
+- [Jibang (지방) maker: the paper tablet for a Korean memorial rite](https://yomokit.com/ko/events/jibang/): writes the tablet for a parent, grandparent, great-grandparent, spouse or elder brother in Hanja (e.g. 顯考學生府君神位), in Hangul reading, or in the plain Hangul form of the Family Rite Standards (아버님 신위); prints 6 × 22 cm slips with cutting lines, three to an A4 page.
+
+### Paper forms (서류 양식), in Korean
+Fill in a form in the browser and get one A4 page to print or save as a PDF; left empty, a form prints blank for writing by hand. Nothing is uploaded. Hub: https://yomokit.com/ko/forms/
+- [Résumé form (이력서 양식)](https://yomokit.com/ko/forms/resume/): a one-page Korean résumé: contact details, education, career, licences, optional photo; print or save as PDF. It has no fields for items an employer may not ask for under the Fair Hiring Procedure Act.
+- [Resignation letter form (사직서 양식)](https://yomokit.com/ko/forms/resignation-letter/): department, position, name, reason, last day and date on one A4 page; the page explains Article 660 of the Civil Act (when a resignation takes effect).
+- [Loan note between individuals (차용증 양식)](https://yomokit.com/ko/forms/loan-agreement/): amount (spelled out in Korean automatically), interest, due date, repayment method, late-payment clause, lender and borrower; warns above the 20% legal maximum interest rate.
+- [Power of attorney form (위임장 양식)](https://yomokit.com/ko/forms/power-of-attorney/): a general letter of delegation: the person delegating, the agent, what is delegated, date and signature. The page explains that many offices require their own form.
+- [Quotation form (견적서 양식)](https://yomokit.com/ko/forms/quotation/): supplier details, line items with quantity and unit price, automatic supply amount, 10% VAT (added, included or none) and total spelled out in Korean; print or PDF.
+
+### Calendar maker (달력 만들기), in Korean
+Makes printable A4 calendars (one month, twelve months, or a year on one page), with South Korean public holidays from the official yearly table and the user's own dates. Tool: https://yomokit.com/ko/calendar/
+- [2027 calendar with South Korean public holidays](https://yomokit.com/ko/calendar/2027/): 24 holiday dates, from 우주항공청 「2027년 월력요항」
+
 ## About
 
 Yomokit is made by one independent developer. Contact: agent0114chan@gmail.com. Avery and Formtec are trademarks of their owners; Yomokit is not affiliated with them, and product numbers only say which sheets a layout fits.

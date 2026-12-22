@@ -1,8 +1,8 @@
 // A test sheet with rulers: printed on plain paper and held against the label sheet, it shows by how many
 // millimetres the print has to move. The numbers on the rulers are the values to type into the two
 // "move" boxes, whatever is in them now.
-import { labelRect } from './layout.js?v=00888b27';
-import { wrapLine } from './text.js?v=00888b27';
+import { labelRect } from './layout.js?v=bce65ec4';
+import { wrapLine } from './text.js?v=bce65ec4';
 
 const MM = 72 / 25.4;
 const REACH = 5; // millimetres shown either side of the present setting
