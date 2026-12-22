@@ -37,6 +37,18 @@ A: Excel workbooks (.xlsx), CSV files and plain text. From any other program, co
 Q: My label sheet is not in the list.
 A: Choose “My sheet is not listed” and type the measurements from the pack: label size, how many across and down, and the margins. Print a test with outlines on plain paper first.
 
+Q: Each product needs a different number of labels. Can every row print its own count?
+A: Yes. Give the list a column titled Qty, Quantity or Copies and each row prints that many labels. A row with 0 is skipped, and any other column can be chosen as the count in step 4.
+
+Q: Can I print only some rows of my list?
+A: Yes. Open “Choose which rows to print” under the list and untick the rows to leave out. You can search first and untick everything found, or print identical rows only once.
+
+Q: Do I have to paste my address list every time?
+A: No. Save it under a name in “Saved lists” and open it with one click next time. It is kept in this browser on your device, is never uploaded, and is also available in the envelope printer.
+
+Q: Does it work with a roll label printer (thermal printer)?
+A: Yes, when the printer is installed as a normal printer and appears in the print dialog. Choose a size under “Roll label printers” in the sheet list: each label prints as one page, and you choose the same paper size in the print dialog. Printers that print only from their own app are not supported.
+
 Q: ZIP codes starting with zero lost the zero in Excel. Will they print wrong?
 A: In a column titled ZIP or Postal code, three- and four-digit values are padded back to five digits, so 2134 prints as 02134.
 
@@ -971,7 +983,7 @@ URL: https://yomokit.com/labels/return-address-labels/
 Type your address once and fill a whole sheet of return address labels. Works with Avery 5167, 5160 and other sheets. Free, no sign-up.
 
 Q: Can I add a picture or a logo?
-A: Not yet. Labels are text only for now.
+A: Yes. Under “Logo or picture” in step 3, choose a picture file and it is printed on every label, to the left or right of the text or above it, at the size you set.
 
 Q: Can I print two different addresses on one sheet?
 A: Yes. Switch to “A list”, type the two addresses separated by a blank line, and set “Copies of each label”.
@@ -1013,7 +1025,7 @@ Q: Can the code hold plain text instead of a link?
 A: Yes. Any text works, and the phone shows it when the code is scanned.
 
 Q: Can I put a logo in the middle?
-A: Not yet. The page prints black QR codes and text.
+A: Not in the middle of the code. A logo can be printed beside the QR code with “Logo or picture”.
 
 Q: Is my list of links stored anywhere?
 A: No. The codes are made in your browser and the list is not sent anywhere.
@@ -1031,7 +1043,7 @@ Q: Can staff and speakers have a different colour from attendees?
 A: Yes. Add a column titled Type to your list with values such as Attendee, Speaker and Staff. The text is printed at the bottom of each badge and each kind gets its own colour, for up to six kinds.
 
 Q: Can I add a logo?
-A: Not yet: pictures cannot be added. The event or company name is printed as text.
+A: Yes. Choose a picture under “Logo or picture” and it is printed on every badge. The event or company name can also be printed as text.
 
 Q: Can I print badges for late sign-ups on a part-used sheet?
 A: Yes. Set “Start at label number” to the first badge still on the sheet.
@@ -1875,6 +1887,18 @@ A: “목록에 없는 용지”를 고르고 포장에 적힌 치수(라벨 크
 Q: 엑셀에서 저장한 CSV의 한글이 깨지지 않나요?
 A: 엑셀이 저장하는 옛 한글 인코딩(EUC-KR)과 UTF-8을 모두 읽습니다.
 
+Q: 상품마다 라벨 수량이 다릅니다. 줄마다 다른 매수로 인쇄할 수 있나요?
+A: 네. 목록에 “수량” 열을 두면 그 숫자만큼 인쇄합니다. 수량이 0인 줄은 건너뛰고, 다른 이름의 열도 4단계에서 수량 열로 고를 수 있습니다.
+
+Q: 목록 가운데 몇 줄만 인쇄할 수 있나요?
+A: 네. 목록 아래의 “인쇄할 줄 고르기”를 펼쳐 인쇄하지 않을 줄의 체크를 지우면 됩니다. 찾기로 좁힌 뒤 한꺼번에 빼거나, 똑같은 줄을 한 번만 인쇄하게 할 수도 있습니다.
+
+Q: 자주 쓰는 주소록을 매번 붙여 넣어야 하나요?
+A: 아니요. “저장한 목록”에서 이름을 붙여 저장하면 다음에 눌러서 불러옵니다. 이 기기의 브라우저에만 저장되고 어디로도 보내지 않으며, 봉투 인쇄 도구에서도 같은 목록을 쓸 수 있습니다.
+
+Q: 롤 라벨 프린터(감열 프린터)로도 인쇄할 수 있나요?
+A: 컴퓨터에 프린터로 설치되어 인쇄 창에 나타나는 라벨 프린터라면 됩니다. 용지 목록에서 “롤 라벨 프린터”의 크기를 고르면 라벨 한 장이 한 쪽으로 인쇄되고, 인쇄 창에서 같은 용지 크기를 고르면 됩니다. 전용 앱으로만 인쇄하는 프린터는 지원하지 않습니다.
+
 ## 폼텍 3108 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
 
 URL: https://yomokit.com/ko/labels/formtec-3108/
@@ -2125,7 +2149,7 @@ URL: https://yomokit.com/ko/labels/same-label/
 내용을 한 번 입력하면 라벨 용지의 모든 칸에 같은 내용이 인쇄됩니다. 보내는 사람 주소, 이름 스티커, 취급주의 라벨에 씁니다.
 
 Q: 그림이나 로고를 넣을 수 있나요?
-A: 아직은 글자만 인쇄됩니다.
+A: 네. 3단계의 “로고·그림 넣기”에서 그림 파일을 고르면 모든 라벨에 들어갑니다. 글의 왼쪽·오른쪽·위에 놓을 수 있고 크기도 조절됩니다.
 
 Q: 한 장에 두 사람 이름을 나눠 인쇄할 수 있나요?
 A: 네. “목록”으로 바꿔 이름을 한 줄에 하나씩 적고 “라벨마다 인쇄 매수”를 정하면 됩니다.
@@ -2170,7 +2194,7 @@ Q: 링크 말고 글자도 넣을 수 있나요?
 A: 네. 한글을 포함한 글자를 그대로 넣을 수 있습니다. 휴대폰으로 찍으면 그 글자가 보입니다.
 
 Q: QR 코드 가운데에 로고를 넣을 수 있나요?
-A: 아직은 넣을 수 없습니다. 검은색 QR 코드와 글자만 인쇄됩니다.
+A: QR 코드 가운데에는 넣을 수 없습니다. 대신 “로고·그림 넣기”로 QR 코드 옆에 로고를 인쇄할 수 있습니다.
 
 Q: 링크 목록이 서버에 저장되나요?
 A: 아니요. QR 코드는 브라우저 안에서 만들어지고 목록은 어디로도 전송되지 않습니다.
@@ -2194,7 +2218,7 @@ Q: 스태프와 참가자 이름표 색을 다르게 할 수 있나요?
 A: 네. 명단에 “구분” 열을 만들어 참가자, 연사, 스태프처럼 적으면 아래쪽 띠에 그 글이 들어가고 구분마다 색이 달라집니다(여섯 가지까지).
 
 Q: 로고를 넣을 수 있나요?
-A: 아직 그림은 넣을 수 없습니다. 행사명이나 회사명을 글자로 넣을 수 있습니다.
+A: 네. “로고·그림 넣기”에서 그림 파일을 고르면 이름표마다 로고가 들어갑니다. 행사명이나 회사명은 글자로도 넣을 수 있습니다.
 
 Q: 행사 당일에 온 사람 이름표를 추가로 만들려면요?
 A: “같은 내용”을 누르고 이름을 적은 뒤 한 장만 인쇄하거나, 명단에 줄을 더해 다시 인쇄하세요.

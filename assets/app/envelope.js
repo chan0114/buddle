@@ -1,13 +1,15 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=4ff40e94';
-import { letterHere } from './region.js?v=4ff40e94';
-import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=4ff40e94';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=4ff40e94';
-import { readXlsx, decodeText } from './xlsx.js?v=4ff40e94';
-import { grayPixels } from './render.js?v=4ff40e94';
-import { PdfWriter } from './pdf.js?v=4ff40e94';
-import { parseLink, buildLink } from './link.js?v=4ff40e94';
-import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=4ff40e94';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=00888b27';
+import { letterHere } from './region.js?v=00888b27';
+import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=00888b27';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=00888b27';
+import { readXlsx, decodeText } from './xlsx.js?v=00888b27';
+import { grayPixels, rgbPixels } from './render.js?v=00888b27';
+import { wireLists } from './lists.js?v=00888b27';
+import { pictureFromFile, keptLogo, keepLogo, loadKept } from './logo.js?v=00888b27';
+import { PdfWriter } from './pdf.js?v=00888b27';
+import { parseLink, buildLink } from './link.js?v=00888b27';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=00888b27';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -55,6 +57,8 @@ const state = {
   sizeTouched: !!saved.sizeTouched,
   nudge: saved.nudge || { x: 0, y: 0 },
   remember: saved.remember !== false,
+  logoImg: null, // the picture kept for labels and envelopes
+  useLogo: saved.logo === true, // printed beside the sender only when asked for here
   page: 0,
   items: [],
 };
@@ -74,6 +78,7 @@ function persist() {
       paper: state.paperGiven && !state.paperTouched ? saved.paper : state.paper,
       sizeTouched: state.sizeTouched && !transient.has('maxSize'),
       useReturn: $('use-return').checked,
+      logo: state.useLogo,
       remember: state.keepSaved ? saved.remember !== false : state.remember,
       // the sender's own address (ret) is kept on this device only, and only while "remember" is ticked
       ret: !state.keepSaved && !state.remember ? {} : { ...(saved.ret || {}), [boot.locale]: state.keepSaved ? savedReturn : { text: $('return').value, fields: readFields('return'), free: state.free.return } },
@@ -303,7 +308,8 @@ function scene() {
   const style = { ...state.style, recLeft: boot.place.recLeft, zone: zoneFor(spec), dx: (state.nudge.x || 0) * MM, dy: (state.nudge.y || 0) * MM };
   const ret = $('use-return').checked ? linesOf(blockText('return'), false) : [];
   const sheet = state.fold && !problems.length ? foldSheet(env, PAPERS[state.paper]) : null;
-  return { spec, env, problems, style, ret, sheet: sheet && sheet.fits ? sheet : null, tooBig: sheet && !sheet.fits ? sheet : null };
+  const logo = state.useLogo && state.logoImg ? { src: state.logoImg, aspect: state.logoImg.width / state.logoImg.height } : null;
+  return { spec, env, problems, style, ret, logo, sheet: sheet && sheet.fits ? sheet : null, tooBig: sheet && !sheet.fits ? sheet : null };
 }
 
 const paperName = () => PAPERS[state.paper].name;
@@ -313,8 +319,9 @@ const labels = () => ({
 });
 // one envelope: on the sheet to fold when that is chosen, otherwise at its own size
 function paint(ctx, s, item, scale, opts) {
-  if (s.sheet) return drawFoldSheet(ctx, s.env, item, s.style, { scale, sheet: s.sheet, labels: labels(), turn: !!opts.print && s.sheet.turned });
-  return drawEnvelope(ctx, s.env, item, s.style, { scale, labels: labels(), ...opts });
+  const logo = opts.ghost ? null : s.logo;
+  if (s.sheet) return drawFoldSheet(ctx, s.env, item, s.style, { scale, sheet: s.sheet, labels: labels(), turn: !!opts.print && s.sheet.turned, logo });
+  return drawEnvelope(ctx, s.env, item, s.style, { scale, labels: labels(), logo, ...opts });
 }
 function largestFold(tooBig) {
   const one = (m) => {
@@ -414,7 +421,7 @@ function draw() {
       ctx.globalCompositeOperation = 'multiply';
       const ghost = document.createElement('canvas');
       ghost.width = canvas.width; ghost.height = canvas.height;
-      paint(ghost.getContext('2d'), s, { rec, ret: [] }, scale, { orient: 'landscape' });
+      paint(ghost.getContext('2d'), s, { rec, ret: [] }, scale, { orient: 'landscape', ghost: true });
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(ghost, 0, 0);
       ctx.restore();
@@ -506,7 +513,7 @@ async function downloadPdf() {
     for (let i = 0; i < total; i++) {
       progress(i + 1, total);
       const { canvas, ctx, page } = renderPage(i, s);
-      await pdf.addPage({ widthPt: page.w, heightPt: page.h, pxW: canvas.width, pxH: canvas.height, gray: grayPixels(ctx) });
+      await pdf.addPage({ widthPt: page.w, heightPt: page.h, pxW: canvas.width, pxH: canvas.height, ...(s.logo ? { rgb: rgbPixels(ctx) } : { gray: grayPixels(ctx) }) });
       await new Promise((r) => setTimeout(r));
     }
     const url = URL.createObjectURL(new Blob([pdf.finish()], { type: 'application/pdf' }));
@@ -627,6 +634,27 @@ function init() {
   $('return').addEventListener('input', () => { state.keepSaved = false; update(); });
   $('use-return').addEventListener('change', update);
   $('remember').addEventListener('change', (e) => { state.remember = e.target.checked; state.keepSaved = false; update(); });
+  // a logo beside the sender: the same picture the label tool keeps
+  const syncLogo = () => { $('logo-use-row').hidden = !state.logoImg; $('logo-use').checked = state.useLogo; };
+  $('logo-file').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const p = await pictureFromFile(file);
+      const kept = keptLogo() || {};
+      state.logoImg = p.canvas;
+      state.useLogo = true;
+      keepLogo({ place: 'left', size: 80, ...kept, url: p.url });
+      syncLogo();
+      update();
+      toast(t('envLogoAdded'));
+    } catch { toast(t('logoBad')); }
+  });
+  $('logo-use').addEventListener('change', (e) => { state.useLogo = e.target.checked; update(); });
+  loadKept().then((p) => { if (!p) return; state.logoImg = p.canvas; syncLogo(); update(); });
+  syncLogo();
+  wireLists({ $, t, toast, getData: () => $('data').value, setData: (text) => { $('data').value = text; state.headerTouched = false; if (state.mode !== 'list') setMode('list'); onDataInput(); } });
 
   $('font').addEventListener('change', (e) => { state.style.font = e.target.value; touched.font = true; update(); });
   $('max-size').addEventListener('input', (e) => {

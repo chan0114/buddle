@@ -1,7 +1,7 @@
 // Draws one envelope on a canvas. The same drawing is used for the preview, for printing and for the PDF.
-import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=4ff40e94';
-import { fitText } from './text.js?v=4ff40e94';
-import { FONTS } from './render.js?v=4ff40e94';
+import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=00888b27';
+import { fitText } from './text.js?v=00888b27';
+import { FONTS } from './render.js?v=00888b27';
 
 /**
  * @param ctx    2D canvas context; the canvas must already have the size of pageSize() times scale
@@ -117,7 +117,23 @@ function paintFace(ctx, env, item, style, opts) {
     });
     ctx.restore();
   };
-  block(item.ret, ret, returnSizeFor(style.maxSize), {});
+  // a logo sits in the sender's corner, as tall as the sender's lines, and the lines move to its right
+  let from = ret;
+  const logo = opts.logo && opts.logo.src && opts.logo.aspect > 0 ? opts.logo : null;
+  if (logo) {
+    const lines = item.ret ? item.ret.length : 0;
+    const size = returnSizeFor(style.maxSize);
+    let h = Math.min(ret.h, size * lineHeight * Math.min(Math.max(lines, 2.5), 4));
+    let w = h * logo.aspect;
+    const maxW = ret.w * (lines ? 0.4 : 1);
+    if (w > maxW) { w = maxW; h = w / logo.aspect; }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(logo.src, ret.x, ret.y, w, h);
+    const gap = Math.min(8, ret.w * 0.05);
+    from = { x: ret.x + w + gap, y: ret.y, w: Math.max(0, ret.w - w - gap), h: ret.h };
+  }
+  if (from.w > 1) block(item.ret, from, returnSizeFor(style.maxSize), {});
   const zip = Boolean(item.rec && item.rec.zipGap && item.rec.length > 1);
   block(item.rec, rec, style.maxSize, {
     center: rec.center, valign: rec.low ? 'bottom' : 'middle', main: true,

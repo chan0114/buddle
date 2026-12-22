@@ -1,16 +1,18 @@
 // The label tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect, fitCards } from './layout.js?v=4ff40e94';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn, roleOf, nameLine, orgFirstTemplate } from './data.js?v=4ff40e94';
-import { BADGE_DESIGNS, BADGE_COLORS, validColor, kindColor, nameTrack } from './badge.js?v=4ff40e94';
-import { CODE_TYPES } from './barcode.js?v=4ff40e94';
-import { letterHere } from './region.js?v=4ff40e94';
-import { defaultMaxSize } from './text.js?v=4ff40e94';
-import { readXlsx, decodeText } from './xlsx.js?v=4ff40e94';
-import { drawSheet, grayPixels, rgbPixels, symbolOf, FONTS, batchSize } from './render.js?v=4ff40e94';
-import { drawCalibration } from './calibrate.js?v=4ff40e94';
-import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=4ff40e94';
-import { PdfWriter } from './pdf.js?v=4ff40e94';
-import { resolveSheet, parseLink, buildLink } from './link.js?v=4ff40e94';
+import { toPoints, customSpec, perSheet, paginate, slotsForPage, checkSpec, labelRect, fitCards, pageCss } from './layout.js?v=00888b27';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, sequenceRows, codeColumn, roleOf, nameLine, orgFirstTemplate, qtyColumn, qtyOf } from './data.js?v=00888b27';
+import { wireLists } from './lists.js?v=00888b27';
+import { pictureFromFile, keptLogo, keepLogo, loadKept } from './logo.js?v=00888b27';
+import { BADGE_DESIGNS, BADGE_COLORS, validColor, kindColor, nameTrack } from './badge.js?v=00888b27';
+import { CODE_TYPES } from './barcode.js?v=00888b27';
+import { letterHere } from './region.js?v=00888b27';
+import { defaultMaxSize } from './text.js?v=00888b27';
+import { readXlsx, decodeText } from './xlsx.js?v=00888b27';
+import { drawSheet, grayPixels, rgbPixels, symbolOf, FONTS, batchSize } from './render.js?v=00888b27';
+import { drawCalibration } from './calibrate.js?v=00888b27';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=00888b27';
+import { PdfWriter } from './pdf.js?v=00888b27';
+import { resolveSheet, parseLink, buildLink } from './link.js?v=00888b27';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;
@@ -20,6 +22,7 @@ const $ = (id) => document.getElementById(id);
 const t = (key, vars = {}) => (T[key] || key).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 const PRINT_DPI = 300;
 const STORE_KEY = 'yomokit-labels-v1';
+const MAX_LABELS = 20000; // more than this in one go is a slip of the finger, and no browser prints it
 
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } })();
 const persist = () => {
@@ -58,7 +61,16 @@ const state = {
   items: [],
   // a barcode or QR code on each label: off unless the page or a link asks for one, and never carried to other pages
   code: { type: CODE_TYPES.includes(root.dataset.code) ? root.dataset.code : '', col: '', place: '', show: true },
+  // the column that says how many labels each row gets; `touched` once the visitor has chosen it (or "none") themselves
+  qty: { col: '', touched: false },
+  off: new Set(), // rows the visitor took out of this print run, remembered by what they say
+  dedupe: false,
+  picked: [],
+  logoImg: null, // a logo or picture printed on every label
+  logoUrl: '',
+  logoOpt: { place: 'left', size: 80 },
 };
+if (state.custom.pw == null) Object.assign(state.custom, state.custom.unit === 'in' ? { pw: 4, ph: 6 } : { pw: 100, ph: 150 });
 
 // A page's own font or alignment (wedding labels, badges) must not follow the visitor to other pages,
 // unless they picked it themselves on that page.
@@ -97,7 +109,7 @@ function currentSpec() {
 function describe(spec) {
   const unit = spec.unit === 'in' ? '″' : ' mm';
   const n = (v) => String(Math.round(v * 1000) / 1000);
-  return t('specLine', { w: n(spec.w) + unit, h: n(spec.h) + unit, count: spec.cols * spec.rows, cols: spec.cols, rows: spec.rows, paper: spec.paper === 'letter' ? 'US Letter' : 'A4' });
+  return t('specLine', { w: n(spec.w) + unit, h: n(spec.h) + unit, count: spec.cols * spec.rows, cols: spec.cols, rows: spec.rows, paper: spec.paper === 'custom' ? `${n(spec.pageW)} × ${n(spec.pageH)}${unit}` : spec.paper === 'letter' ? 'US Letter' : 'A4' });
 }
 
 const flat = (v) => String(v).toLowerCase().replace(/[\s"″-]+/g, '').replace(/×/g, 'x');
@@ -114,8 +126,10 @@ function fillProductSelect(query = '') {
   const order = boot.locale === 'ko' ? ['kr', 'cut', 'a4g', 'a4', 'us'] : ['us', 'a4', 'a4g', 'cut', 'kr'];
   const q = flat(query);
   const found = q ? catalog.filter((l) => matchesSearch(l, q)) : catalog;
-  const shown = found.length ? found : catalog; // nothing matches: keep the full list rather than an empty one
-  $('search-none').hidden = !(q && !found.length);
+  // roll label printers: one label is one sheet, so these set up a paper of the label's own size
+  const rolls = (T.rollSizes || []).filter(([name]) => !q || flat(`${name} ${t('rollWords')}`).includes(q));
+  const onlyRolls = !!q && !found.length && rolls.length > 0;
+  const shown = found.length ? found : onlyRolls ? [] : catalog; // nothing matches: keep the full list rather than an empty one
   sel.textContent = '';
   for (const region of order) {
     const items = shown.filter((l) => l.region === region);
@@ -134,10 +148,26 @@ function fillProductSelect(query = '') {
     }
     sel.append(og);
   }
+  if (rolls.length) {
+    const og = document.createElement('optgroup');
+    og.label = t('groupRoll');
+    for (const [name, value] of rolls) { const o = document.createElement('option'); o.value = 'roll:' + value; o.textContent = name; og.append(o); }
+    sel.append(og);
+  }
+  $('search-none').hidden = !(q && !found.length && !rolls.length);
   const o = document.createElement('option');
   o.value = 'custom';
   o.textContent = t('customOption');
   sel.append(o);
+  if (onlyRolls) { // only roll sizes match: the visitor picks one, nothing changes before that
+    const p = document.createElement('option');
+    p.value = '';
+    p.textContent = t('cRollPick');
+    p.disabled = true;
+    sel.prepend(p);
+    sel.value = '';
+    return;
+  }
   if (q && found.length && !found.some((l) => l.id === state.productId)) state.productId = found[0].id; // jump to the best match
   sel.value = state.productId;
   if (sel.value !== state.productId) { state.productId = (shown[0] || catalog[0]).id; sel.value = state.productId; }
@@ -149,6 +179,16 @@ function onProductChange() {
   $('nudge-y').value = nn.y || 0;
   syncCustomFields();
   refreshData();
+}
+
+/** A roll label printer: one label is one sheet of paper. */
+function oneLabelPerPage(w, h, unit) {
+  Object.assign(state.custom, { paper: 'custom', unit, pw: w, ph: h, cols: 1, rows: 1, w, h, top: 0, left: 0, gapX: 0, gapY: 0 });
+  $('start').value = 1;
+  syncCustomFields();
+  refreshData();
+  const show = (v) => `${v}${unit === 'in' ? '″' : ' mm'}`;
+  toast(t('cRollDone', { w: show(w), h: show(h) }));
 }
 
 // ---------- links ----------
@@ -230,16 +270,18 @@ const sampleTitle = () => { if (root.dataset.badge && !state.style.badge.title &
 
 function syncCustomFields() {
   $('custom-fields').hidden = state.productId !== 'custom';
-  for (const key of ['paper', 'unit', 'cols', 'rows', 'w', 'h', 'top', 'left', 'gapX', 'gapY']) $('c-' + key).value = state.custom[key];
+  for (const key of ['paper', 'unit', 'cols', 'rows', 'w', 'h', 'top', 'left', 'gapX', 'gapY', 'pw', 'ph']) $('c-' + key).value = state.custom[key];
+  $('c-page').hidden = state.custom.paper !== 'custom';
 }
 
 function readCustomFields() {
-  for (const key of ['cols', 'rows', 'w', 'h', 'top', 'left', 'gapX', 'gapY']) {
+  for (const key of ['cols', 'rows', 'w', 'h', 'top', 'left', 'gapX', 'gapY', 'pw', 'ph']) {
     const v = parseFloat($('c-' + key).value.replace(',', '.'));
     state.custom[key] = Number.isFinite(v) ? (key === 'cols' || key === 'rows' ? Math.max(1, Math.round(v)) : Math.max(0, v)) : 0;
   }
   state.custom.paper = $('c-paper').value;
   state.custom.unit = $('c-unit').value;
+  $('c-page').hidden = state.custom.paper !== 'custom';
 }
 
 // ---------- data ----------
@@ -303,14 +345,21 @@ function refreshData() {
       if (ci < 0) ci = codeColumn(headers, state.code.type);
       state.code.col = headers[ci] ?? '';
     }
-    const key = headers.join('\u0001') + '\u0002' + ci;
+    // a column such as "수량" or "Qty" says how many labels its row gets, and stays out of the text
+    const heads = headers.join('\u0001');
+    if (heads !== state.headsKey) { state.headsKey = heads; state.qty.touched = false; }
+    let qi = -1;
+    if (state.kind === 'table' && headers.length > 1) qi = state.qty.touched ? headers.indexOf(state.qty.col) : qtyColumn(headers);
+    if (qi === ci) qi = -1;
+    state.qty.col = qi >= 0 ? headers[qi] : '';
+    const key = heads + '\u0002' + ci + '\u0002' + qi;
     const changed = key !== state.headersKey;
     state.headersKey = key;
     state.headers = headers;
     state.rows = rows;
     if (changed || !state.templateTouched) {
       if (changed) state.templateTouched = false;
-      $('template').value = (boot.orgFirst && root.dataset.badge ? orgFirstTemplate : autoTemplate)(ci >= 0 && headers.length > 1 ? headers.filter((_, i) => i !== ci) : headers);
+      $('template').value = (boot.orgFirst && root.dataset.badge ? orgFirstTemplate : autoTemplate)(headers.length > 1 ? headers.filter((_, i) => i !== ci && i !== qi) : headers);
     }
     renderChips();
     if (rows.length) {
@@ -341,12 +390,26 @@ function refreshData() {
     for (const f of feet) if (f) tally.set(f, (tally.get(f) || 0) + 1);
     const kinds = [...tally.keys()].sort((x, y) => tally.get(y) - tally.get(x));
     const ownColours = /\{/.test(badge.foot) && kinds.length > 1 && kinds.length <= 6;
-    state.items = rows.map((r, n) => {
+    // rows taken out by hand, and (when asked) rows that say exactly the same as an earlier one, are not printed
+    const seen = new Set();
+    state.picked = rows.map((r) => {
+      const k = r.join('\u0001');
+      if (state.off.has(k) || (state.dedupe && seen.has(k))) return false;
+      seen.add(k);
+      return true;
+    });
+    state.rowLabel = (n) => (textToo ? textOf(rows[n]).map((l) => l.text).join(' · ') : '') || rows[n].filter(Boolean).join(' · ');
+    state.items = [];
+    rows.forEach((r, n) => {
+      if (!state.picked[n]) return;
       const it = withCode(textToo ? textOf(r) : [], ci >= 0 ? (r[ci] ?? '') : '');
       it.foot = feet[n];
       it.footColor = ownColours ? kindColor(kinds.indexOf(feet[n]), badge.color) : '';
-      return it;
+      for (let k = qi >= 0 ? qtyOf(r[qi]) : 1; k > 0 && state.items.length < MAX_LABELS; k--) state.items.push(it);
     });
+    const on = state.picked.filter(Boolean).length;
+    if (rows.length && on < rows.length) status += ' ' + t('statusPicked', { on, rows: rows.length });
+    if (rows.length && qi >= 0) status += ' ' + t('statusQty', { name: headers[qi] });
   } else if (state.mode === 'same') {
     const lines = $('same-text').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l, i) => lineOf(l, i === 0));
     if (state.style.badge.design) lines.foot = state.style.badge.foot.replace(/[{}]/g, '');
@@ -354,20 +417,38 @@ function refreshData() {
     const per = perSheet(toPoints(currentSpec()));
     const skip = paginate(0, per, parseInt($('start').value, 10) || 1).skip;
     withCode(lines, $('code-text').value.trim());
-    state.items = lines.length || (lines.code && lines.code.value) ? Array.from({ length: sheetCount * per - skip }, () => lines) : [];
+    state.items = lines.length || (lines.code && lines.code.value) || state.logoImg ? Array.from({ length: sheetCount * per - skip }, () => lines) : [];
   } else {
     const rows = sequenceRows({ from: $('seq-from').value, to: $('seq-to').value, prefix: $('seq-prefix').value, suffix: $('seq-suffix').value, digits: parseInt($('seq-digits').value, 10) || 0 });
     state.items = rows.map((r) => withCode(codeSaysIt() ? [] : [{ text: r[0], bold: state.style.boldFirst }], r[0]));
   }
   const copies = Math.min(Math.max(parseInt($('copies').value, 10) || 1, 1), 100);
   if (copies > 1 && state.mode !== 'same') state.items = state.items.flatMap((it) => Array(copies).fill(it));
-  state.items = state.items.filter((it) => it.length || (it.code && String(it.code.value).trim()));
+  state.items = state.items.filter((it) => it.length || (it.code && String(it.code.value).trim()) || state.logoImg);
+  state.capped = state.items.length >= MAX_LABELS;
+  if (state.capped) state.items.length = MAX_LABELS;
   const coded = state.items.filter((it) => it.code && String(it.code.value).trim());
   state.codeBad = coded.filter((it) => !symbolOf(it.code)).length;
   state.codeAllBad = coded.length > 0 && state.codeBad === coded.length; // nothing worth printing
   $('data-status').textContent = status;
   syncCode();
+  syncQty();
+  rowsSummary();
+  if (!keepRowList) renderRows();
   update();
+}
+
+function syncQty() {
+  const show = state.mode === 'list' && state.kind === 'table' && state.headers.length > 1;
+  $('qty-wrap').hidden = !show;
+  if (!show) return;
+  const sel = $('qty-col');
+  const want = ['', ...state.headers];
+  if ([...sel.options].map((o) => o.value).join('\u0001') !== want.join('\u0001')) {
+    sel.textContent = '';
+    for (const h of want) { const o = document.createElement('option'); o.value = h; o.textContent = h || t('qtyNone'); sel.append(o); }
+  }
+  sel.value = state.qty.col;
 }
 
 function renderChips() {
@@ -417,6 +498,85 @@ function onDataInput() {
   refreshData();
 }
 
+// ---------- which rows to print ----------
+
+const rowKey = (r) => r.join('\u0001');
+const rowsFound = () => {
+  const q = $('rows-find').value.trim().toLowerCase();
+  return state.rows.map((r, n) => [r, n]).filter(([r]) => !q || r.join(' ').toLowerCase().includes(q));
+};
+let keepRowList = false; // ticking one row must not rebuild the list under the visitor's finger
+
+function rowsSummary() {
+  const rows = state.mode === 'list' ? state.rows : [];
+  $('rows-box').hidden = rows.length < 2;
+  const on = state.picked.filter(Boolean).length;
+  $('rows-count').textContent = rows.length > 1 && on < rows.length ? t('rowsCount', { on, rows: rows.length }) : '';
+}
+
+function renderRows() {
+  const box = $('rows-box');
+  const ul = $('rows-list');
+  if (box.hidden || !box.open) return;
+  ul.textContent = '';
+  const found = rowsFound();
+  for (const [r, n] of found.slice(0, 300)) {
+    const li = document.createElement('li');
+    const label = document.createElement('label');
+    label.className = 'check';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = !state.off.has(rowKey(r));
+    input.addEventListener('change', () => {
+      if (input.checked) state.off.delete(rowKey(r)); else state.off.add(rowKey(r));
+      keepRowList = true;
+      try { refreshData(); } finally { keepRowList = false; }
+    });
+    const text = document.createElement('span');
+    text.textContent = state.rowLabel ? state.rowLabel(n) : r.join(' · ');
+    label.append(input, text);
+    li.append(label);
+    ul.append(li);
+  }
+  $('rows-more').hidden = found.length <= 300;
+  $('rows-more').textContent = found.length > 300 ? t('rowsMore', { n: found.length - 300 }) : '';
+}
+
+// ---------- a logo or picture on every label ----------
+
+const logoNow = () => (state.logoImg ? { src: state.logoImg, aspect: state.logoImg.width / state.logoImg.height, ...state.logoOpt } : null);
+
+function syncLogo() {
+  $('logo-options').hidden = !state.logoImg;
+  $('logo-remove').hidden = !state.logoImg;
+  $('logo-place').value = state.logoOpt.place;
+  $('logo-size').value = state.logoOpt.size;
+}
+
+const storeLogo = () => keepLogo(state.logoImg ? { url: state.logoUrl, ...state.logoOpt } : null);
+
+async function loadLogo(file) {
+  try {
+    const p = await pictureFromFile(file);
+    state.logoImg = p.canvas;
+    state.logoUrl = p.url;
+    storeLogo();
+    syncLogo();
+    refreshData();
+    toast(t('logoAdded'));
+  } catch {
+    toast(t('logoBad'));
+  }
+}
+
+function restoreLogo() {
+  const kept = keptLogo();
+  if (!kept) return;
+  if (['left', 'right', 'top'].includes(kept.place)) state.logoOpt.place = kept.place;
+  if (Number.isFinite(kept.size)) state.logoOpt.size = Math.min(Math.max(kept.size, 20), 100);
+  loadKept().then((p) => { if (!p) return; state.logoImg = p.canvas; state.logoUrl = p.url; syncLogo(); refreshData(); });
+}
+
 // ---------- preview ----------
 
 function sheetState() {
@@ -463,12 +623,13 @@ function draw() {
   canvas.style.aspectRatio = `${s.sheet.pageW} / ${s.sheet.pageH}`;
   let drawn = { overflow: 0, badCodes: 0, smallCodes: 0 };
   if (!s.problems.length) {
-    drawn = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), styleNow(s, canvas.getContext('2d')), { scale, guide: true, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf() });
+    drawn = drawSheet(canvas.getContext('2d'), s.sheet, slotsOf(state.page, s), styleNow(s, canvas.getContext('2d')), { scale, guide: true, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf(), logo: logoNow() });
   }
   const notes = [
     drawn.overflow ? t('overflow', { n: drawn.overflow }) : '',
     state.codeAllBad ? `${t('codeAllBad')} ${t('codeHint_' + state.code.type)}` : state.codeBad ? `${t('codeBad', { n: state.codeBad })} ${t('codeHint_' + state.code.type)}` : '',
     drawn.smallCodes ? t('codeSmall', { n: drawn.smallCodes }) : '',
+    state.capped ? t('tooMany', { n: MAX_LABELS.toLocaleString() }) : '',
   ].filter(Boolean);
   const sheets = state.items.length ? s.pages : 0;
   const waiting = !state.items.length && state.mode === 'list'; // nothing to show yet: the preview itself says so and offers the example
@@ -497,7 +658,7 @@ function renderPage(page, s) {
   canvas.width = Math.round(s.sheet.pageW * scale);
   canvas.height = Math.round(s.sheet.pageH * scale);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  drawSheet(ctx, s.sheet, slotsOf(page, s), styleNow(s, ctx), { scale, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf() });
+  drawSheet(ctx, s.sheet, slotsOf(page, s), styleNow(s, ctx), { scale, outlines: $('outlines').checked || s.sheet.cut, ...nudgeOf(), logo: logoNow() });
   return { canvas, ctx };
 }
 
@@ -537,7 +698,7 @@ async function printPages(spec, count, render, progress) {
     div.append(img);
     holder.append(div);
   }
-  const paper = spec.paper === 'letter' ? { size: '8.5in 11in', w: '8.5in', h: '11in' } : { size: '210mm 297mm', w: '210mm', h: '297mm' };
+  const paper = pageCss(spec);
   $('print-style').textContent = `@page{size:${paper.size};margin:0}@media print{#print-root .sheet{width:${paper.w};height:${paper.h}}}`;
   const cleanup = () => { urls.forEach((u) => URL.revokeObjectURL(u)); holder.textContent = ''; window.removeEventListener('afterprint', cleanup); };
   window.addEventListener('afterprint', cleanup);
@@ -570,6 +731,7 @@ function calibrationCanvas(s) {
 async function printCalibration() {
   const s = sheetState();
   if (s.problems.length) { toast(t('calNoSheet')); return; }
+  if (s.sheet.pageW < 420 || s.sheet.pageH < 420) { toast(t('calSmall')); return; } // the rulers need about an A5 sheet
   await busy($('calibrate'), (progress) => printPages(s.spec, 1, () => calibrationCanvas(s), progress));
 }
 
@@ -580,7 +742,7 @@ async function downloadPdf() {
     for (let p = 0; p < s.pages; p++) {
       progress(p + 1, s.pages);
       const { canvas, ctx } = renderPage(p, s);
-      await pdf.addPage({ widthPt: s.sheet.pageW, heightPt: s.sheet.pageH, pxW: canvas.width, pxH: canvas.height, ...(state.style.badge.design ? { rgb: rgbPixels(ctx) } : { gray: grayPixels(ctx) }) });
+      await pdf.addPage({ widthPt: s.sheet.pageW, heightPt: s.sheet.pageH, pxW: canvas.width, pxH: canvas.height, ...(state.style.badge.design || state.logoImg ? { rgb: rgbPixels(ctx) } : { gray: grayPixels(ctx) }) });
       await new Promise((r) => setTimeout(r));
     }
     const url = URL.createObjectURL(new Blob([pdf.finish()], { type: 'application/pdf' }));
@@ -636,7 +798,13 @@ function init() {
   $('nudge-x').value = n.x || 0;
   $('nudge-y').value = n.y || 0;
 
-  $('product').addEventListener('change', (e) => { state.productId = e.target.value; onProductChange(); });
+  $('product').addEventListener('change', (e) => {
+    const roll = e.target.value.startsWith('roll:') ? e.target.value.slice(5).split(',') : null;
+    state.productId = roll ? 'custom' : e.target.value;
+    if (roll) e.target.value = 'custom';
+    onProductChange();
+    if (roll) oneLabelPerPage(Number(roll[0]), Number(roll[1]), roll[2]);
+  });
   $('product-search').addEventListener('input', (e) => {
     const before = state.productId;
     fillProductSelect(e.target.value);
@@ -647,7 +815,7 @@ function init() {
   $('c-auto').addEventListener('click', () => {
     readCustomFields();
     const c = state.custom;
-    const page = c.paper === 'letter' ? { w: 8.5, h: 11, unit: 'in' } : { w: 210, h: 297, unit: 'mm' };
+    const page = c.paper === 'custom' ? { w: c.pw, h: c.ph, unit: c.unit } : c.paper === 'letter' ? { w: 8.5, h: 11, unit: 'in' } : { w: 210, h: 297, unit: 'mm' };
     const k = page.unit === c.unit ? 1 : c.unit === 'mm' ? 25.4 : 1 / 25.4;
     const fit = fitCards({ pageW: page.w * k, pageH: page.h * k, w: c.w, h: c.h, gapX: c.gapX, gapY: c.gapY, margin: c.unit === 'in' ? 0.2 : 5 });
     if (!fit) { toast(t('cAutoNone')); return; }
@@ -658,13 +826,34 @@ function init() {
     toast(t('cAutoDone', { cols: fit.cols, rows: fit.rows }));
   });
   $('calibrate').addEventListener('click', printCalibration);
+  $('c-roll').addEventListener('change', (e) => {
+    const [w, h, unit] = e.target.value.split(',');
+    e.target.value = '';
+    if (unit) oneLabelPerPage(Number(w), Number(h), unit);
+  });
+  $('c-fill').addEventListener('click', () => { readCustomFields(); oneLabelPerPage(state.custom.pw, state.custom.ph, state.custom.unit); });
+
+  // the quantity column, the rows to print, saved lists, the logo
+  $('qty-col').addEventListener('change', (e) => { state.qty = { col: e.target.value, touched: true }; refreshData(); });
+  $('rows-box').addEventListener('toggle', renderRows);
+  $('rows-find').addEventListener('input', renderRows);
+  $('rows-all').addEventListener('click', () => { for (const [r] of rowsFound()) state.off.delete(rowKey(r)); refreshData(); });
+  $('rows-none').addEventListener('click', () => { for (const [r] of rowsFound()) state.off.add(rowKey(r)); refreshData(); });
+  $('dedupe').addEventListener('change', (e) => { state.dedupe = e.target.checked; refreshData(); });
+  wireLists({ $, t, toast, getData: () => $('data').value, setData: (text) => { $('data').value = text; state.headerTouched = false; state.off.clear(); if (state.mode !== 'list') setMode('list'); onDataInput(); } });
+  $('logo-file').addEventListener('change', (e) => { if (e.target.files[0]) loadLogo(e.target.files[0]); e.target.value = ''; });
+  $('logo-remove').addEventListener('click', () => { state.logoImg = null; state.logoUrl = ''; storeLogo(); syncLogo(); refreshData(); });
+  $('logo-place').addEventListener('change', (e) => { state.logoOpt.place = e.target.value; storeLogo(); update(); });
+  $('logo-size').addEventListener('input', (e) => { state.logoOpt.size = Math.min(Math.max(parseInt(e.target.value, 10) || 80, 20), 100); storeLogo(); update(); });
+  restoreLogo();
+  syncLogo();
 
   for (const b of document.querySelectorAll('[data-mode-tab]')) b.addEventListener('click', () => setMode(b.dataset.modeTab));
   $('data').addEventListener('input', onDataInput);
   $('header').addEventListener('change', (e) => { state.hasHeader = e.target.checked; state.headerTouched = true; refreshData(); });
   $('sample').addEventListener('click', () => { $('data').value = boot.sample; state.headerTouched = false; sampleTitle(); onDataInput(); });
   $('empty-sample').addEventListener('click', () => $('sample').click());
-  $('clear').addEventListener('click', () => { $('data').value = ''; state.headerTouched = false; onDataInput(); $('data').focus(); });
+  $('clear').addEventListener('click', () => { $('data').value = ''; state.headerTouched = false; state.off.clear(); $('rows-find').value = ''; onDataInput(); $('data').focus(); });
   $('file').addEventListener('change', (e) => { if (e.target.files[0]) loadFile(e.target.files[0]); e.target.value = ''; });
   const drop = $('data');
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('drag'); });

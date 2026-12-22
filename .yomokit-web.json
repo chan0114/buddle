@@ -13,6 +13,8 @@
  "assets/app/envelope.js",
  "assets/app/layout.js",
  "assets/app/link.js",
+ "assets/app/lists.js",
+ "assets/app/logo.js",
  "assets/app/pdf.js",
  "assets/app/photo-layout.js",
  "assets/app/photo.js",

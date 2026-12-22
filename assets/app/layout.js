@@ -10,7 +10,8 @@ const UNIT = { in: 72, mm: 72 / 25.4 };
 /** Turns a catalog entry (inches or millimetres) into a sheet description in points. */
 export function toPoints(spec) {
   const u = UNIT[spec.unit];
-  const paper = PAPER[spec.paper];
+  // a roll label printer has no A4 or Letter: the paper is whatever the label is
+  const paper = spec.paper === 'custom' ? { w: (Number(spec.pageW) || 0) * (u || 0), h: (Number(spec.pageH) || 0) * (u || 0) } : PAPER[spec.paper];
   if (!u || !paper) throw new Error('Unknown unit or paper: ' + spec.unit + ' / ' + spec.paper);
   return {
     id: spec.id,
@@ -27,12 +28,25 @@ export function toPoints(spec) {
     vPitch: (spec.vPitch ?? spec.h) * u,
     round: spec.shape === 'round',
     cut: !!spec.cut, // not a label sheet: cards printed on plain paper and cut out along the printed lines
+    // how close to the paper's edge text may go: an office printer leaves about 4 mm, a roll label printer hardly anything
+    safe: spec.paper === 'custom' && Math.min(paper.w, paper.h) < 340 ? 4 : 12,
   };
 }
 
 /** Builds a catalog-style entry from the numbers a person types for a sheet that is not listed. */
-export function customSpec({ paper, unit, cols, rows, w, h, top, left, gapX = 0, gapY = 0 }) {
-  return { id: 'custom', paper, unit, cols, rows, w, h, top, left, hPitch: w + gapX, vPitch: h + gapY };
+export function customSpec({ paper, unit, cols, rows, w, h, top, left, gapX = 0, gapY = 0, pw = 0, ph = 0 }) {
+  return { id: 'custom', paper, unit, cols, rows, w, h, top, left, hPitch: w + gapX, vPitch: h + gapY, ...(paper === 'custom' ? { pageW: pw, pageH: ph } : {}) };
+}
+
+/** The paper size the way CSS writes it, for @page and for the printed image. */
+export function pageCss(spec) {
+  if (spec.paper === 'custom') {
+    const unit = spec.unit === 'in' ? 'in' : 'mm';
+    const n = (v) => String(Math.round((Number(v) || 0) * 1000) / 1000) + unit;
+    return { size: `${n(spec.pageW)} ${n(spec.pageH)}`, w: n(spec.pageW), h: n(spec.pageH) };
+  }
+  const [w, h] = PAPER[spec.paper].css.split(' ');
+  return { size: PAPER[spec.paper].css, w, h };
 }
 
 export const perSheet = (s) => s.cols * s.rows;
@@ -64,6 +78,8 @@ export function slotsForPage(page, total, per, skip) {
 export function checkSpec(s) {
   const problems = [];
   const eps = 0.05;
+  // from 10 mm to about 450 mm a side: smaller is no paper, larger no browser can draw at print quality
+  if (!(s.pageW >= 28 && s.pageH >= 28 && s.pageW <= 1280 && s.pageH <= 1280)) problems.push('page');
   if (!(s.cols >= 1 && s.rows >= 1 && Number.isInteger(s.cols) && Number.isInteger(s.rows))) problems.push('grid');
   if (!(s.w > 0 && s.h > 0)) problems.push('size');
   if (s.left < -eps || s.top < -eps) problems.push('margin');

@@ -10,14 +10,19 @@
 - Printing barcode labels (Code 128, EAN-13, UPC-A) and QR code labels from a column of a list, one code per label.
 - Printing name badge inserts and other cards on plain paper with cutting lines, the name large and the other lines smaller.
 - Reusing a partly used sheet: printing can start at any label position.
+- A different number of labels for each row: a column titled Qty, Quantity or Copies (수량 in Korean) is read as the count, and a row with 0 is skipped.
+- Printing only some rows of a list: rows can be unticked, found by a search, or printed once when the list repeats them.
+- Keeping a list for next time: a list can be saved under a name in the person's own browser and opened again in the label printer or the envelope printer. Nothing is uploaded.
+- A company logo or picture on every label, left or right of the text or above it; on envelopes, beside the return address.
+- Roll label printers with an ordinary printer driver (4 × 6 in shipping labels, 100 × 150 mm, 60 × 40 mm and other sizes): the label size is set as the paper size and each label prints as one page.
 - Fixing misaligned prints: a ruler test sheet shows by how many millimetres to move the print, and the setting is remembered for each sheet.
 - Label sheets it knows (59): Avery-compatible US Letter sheets such as 5160, 5163 and 5167, Avery A4 sheets such as L7160 and L7163, plain A4 sheets divided edge to edge, and Formtec sheets sold in Korea. Any other sheet works by typing its measurements.
 - Languages: English (https://yomokit.com/labels/) and Korean (https://yomokit.com/ko/labels/).
 
 ## What it does not do
 
-- No pictures or logos. Barcodes and QR codes are black only, and a QR code holds up to about 210 characters.
-- Sheet labels on US Letter or A4 paper only: not label rolls for thermal printers (Dymo, Brother QL, Zebra).
+- One logo or picture for the whole run, not a different picture for each row. Barcodes and QR codes are black only, and a QR code holds up to about 210 characters.
+- Roll label printers only when the printer has an ordinary driver and appears in the browser's print dialog; printers that print only from their own app are not supported.
 - It does not buy or print postage.
 - Old .xls files are not read; .xlsx, .csv and pasted cells are.
 

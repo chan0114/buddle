@@ -170,6 +170,20 @@ details.more summary { cursor: pointer; font-size: 14.5px; font-weight: 600; min
 details.more summary::-webkit-details-marker { display: none; }
 details.more summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); margin: 0 4px 0 2px; }
 details.more[open] summary::before { transform: rotate(45deg); }
+details.more summary .count { font-weight: 400; color: var(--muted); font-size: 13px; }
+.rows-list, .saved { list-style: none; margin: 8px 0 0; padding: 0; max-height: 264px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.rows-list:empty, .saved:empty { display: none; }
+.rows-list li, .saved li { border-bottom: 1px solid var(--line); }
+.rows-list li:last-child, .saved li:last-child { border-bottom: 0; }
+.rows-list .check { margin: 0; padding: 7px 10px; min-height: 36px; font-size: 14px; }
+.rows-list .check span { overflow-wrap: anywhere; min-width: 0; }
+.saved li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+.saved .what { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.saved .what strong { font-size: 14.5px; overflow-wrap: anywhere; }
+.saved .what small { color: var(--muted); font-size: 12.5px; }
+#list-name, #rows-find { flex: 1 1 150px; min-width: 0; }
+#logo-block { margin-top: 12px; }
+input[type="range"] { width: 100%; accent-color: var(--brand); min-height: 40px; }
 .tip { background: var(--warn-soft); color: var(--warn); border-radius: var(--radius-s); padding: 10px 12px; font-size: 14px; margin: 12px 0 0; }
 .tip a { color: inherit; font-weight: 600; }
 
@@ -332,3 +346,4 @@ details.more[open] summary::before { transform: rotate(45deg); }
 .photo-tool input[readonly] { background: var(--surface-2); color: var(--muted); }
 #sheet-wrap { margin-top: 14px; display: grid; justify-items: center; gap: 4px; }
 #sheet-preview { width: min(100%, 220px); height: auto; background: #fff; box-shadow: 0 0 0 1px var(--line-strong); border-radius: 3px; }
+#custom-fields > label:first-child, #qty-wrap > label, #c-page { margin-top: 12px; }

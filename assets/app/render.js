@@ -1,9 +1,9 @@
 // Draws one sheet of labels on a canvas. The same drawing is used for the on-screen preview,
 // for printing and for the PDF, so what you see is what gets printed.
-import { labelRect, perSheet } from './layout.js?v=4ff40e94';
-import { fitText } from './text.js?v=4ff40e94';
-import { encode } from './barcode.js?v=4ff40e94';
-import { drawBadge, badgeFits, badgeParts } from './badge.js?v=4ff40e94';
+import { labelRect, perSheet } from './layout.js?v=00888b27';
+import { fitText } from './text.js?v=00888b27';
+import { encode } from './barcode.js?v=00888b27';
+import { drawBadge, badgeFits, badgeParts } from './badge.js?v=00888b27';
 
 export const FONTS = {
   sans: 'Arial, "Helvetica Neue", Helvetica, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans", sans-serif',
@@ -46,6 +46,8 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
   let overflow = 0;
   let badCodes = 0;
   let smallCodes = 0;
+  const safe = sheet.safe ?? SAFE;
+  const logo = opts.logo && opts.logo.src ? opts.logo : null;
 
   for (let i = 0; i < perSheet(sheet); i++) {
     const r = labelRect(sheet, i);
@@ -59,16 +61,16 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
     }
     const lines = slots[i];
     const code = lines && lines.code && String(lines.code.value ?? '').trim() ? lines.code : null;
-    if (!lines || (!lines.length && !code)) continue;
+    if (!lines || (!lines.length && !code && !logo)) continue;
 
     const pad = Math.min(style.pad, r.w / 4, r.h / 4);
     const inset = sheet.round ? Math.min(r.w, r.h) * 0.146 : 0; // keeps text inside the circle
     // labels that touch the paper's edge get extra room on that side, so nothing lands where the printer cannot print
     const base = pad + inset;
-    const li = Math.max(base, SAFE - r.x);
-    const ri = Math.max(base, SAFE - (sheet.pageW - r.x - r.w));
-    const ti = Math.max(base, SAFE - r.y);
-    const bi = Math.max(base, SAFE - (sheet.pageH - r.y - r.h));
+    const li = Math.max(base, safe - r.x);
+    const ri = Math.max(base, safe - (sheet.pageW - r.x - r.w));
+    const ti = Math.max(base, safe - r.y);
+    const bi = Math.max(base, safe - (sheet.pageH - r.y - r.h));
     let box = { x: r.x + li, y: r.y + ti, w: r.w - li - ri, h: r.h - ti - bi };
 
     ctx.save();
@@ -79,6 +81,15 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
       const b = drawBadge(ctx, r, style.badge, lines.foot || '', lines.footColor, fontOf);
       box = b.box;
       if (b.align) align = b.align;
+    }
+    if (logo) { // a logo or picture, the same on every label
+      const p = placeLogo(box, logo.aspect, { place: logo.place, size: logo.size, align, alone: !lines.length && !code });
+      if (p.w > 1 && p.h > 1) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(logo.src, p.x, p.y, p.w, p.h);
+        box = p.text;
+      }
     }
     ctx.fillStyle = '#000';
     if (code) {
@@ -137,6 +148,30 @@ export function drawSheet(ctx, sheet, slots, style, opts) {
   }
   ctx.restore();
   return { overflow, badCodes, smallCodes };
+}
+
+/**
+ * Where a picture goes in the text box of a label, and the box that is left for the text.
+ * `aspect` is the picture's width divided by its height; `size` is a percentage of the room it may take.
+ * Beside the text it takes at most 45% of the width; above the text at most half the height.
+ * With `alone` (nothing else on the label) it sits in the middle.
+ */
+export function placeLogo(box, aspect, { place = 'left', size = 80, align = 'left', alone = false } = {}) {
+  const k = Math.min(Math.max(Number(size) || 0, 10), 100) / 100;
+  const a = aspect > 0 ? aspect : 1;
+  const gap = Math.min(6, box.w * 0.04);
+  const within = (maxW, maxH) => { let h = maxH; let w = h * a; if (w > maxW) { w = maxW; h = w / a; } return { w, h }; };
+  if (alone) {
+    const { w, h } = within(box.w * k, box.h * k);
+    return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h, text: { x: box.x, y: box.y, w: 0, h: 0 } };
+  }
+  if (place === 'top') {
+    const { w, h } = within(box.w, box.h * 0.5 * k);
+    return { x: align === 'center' ? box.x + (box.w - w) / 2 : box.x, y: box.y, w, h, text: { x: box.x, y: box.y + h + gap, w: box.w, h: Math.max(0, box.h - h - gap) } };
+  }
+  const { w, h } = within(box.w * 0.45, box.h * k);
+  const right = place === 'right';
+  return { x: right ? box.x + box.w - w : box.x, y: box.y + (box.h - h) / 2, w, h, text: { x: right ? box.x : box.x + w + gap, y: box.y, w: Math.max(0, box.w - w - gap), h: box.h } };
 }
 
 /**

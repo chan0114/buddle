@@ -212,6 +212,19 @@ export function sequenceRows({ from = 1, to = 30, prefix = '', suffix = '', digi
   return rows;
 }
 
+/** The column that says how many labels its row gets ("수량", "Qty"): its index in `headers`, or -1. */
+export function qtyColumn(headers) {
+  return headers.findIndex((h) => /^(수량|매수|개수|부수|장수|인쇄 ?수량|라벨 ?수|qty|quantity|copies|count|pcs|pieces)\.?$/i.test(String(h ?? '').trim()));
+}
+
+/** How many labels a quantity cell asks for. An empty or unreadable cell counts as one; "3장" is three. */
+export function qtyOf(value, max = 999) {
+  const s = String(value ?? '').replace(/[,\s]/g, '');
+  const n = parseInt(s, 10);
+  if (s === '' || !Number.isFinite(n)) return 1;
+  return Math.min(Math.max(n, 0), max);
+}
+
 /** The column most likely to hold the value for a barcode or QR code: its index in `headers`. */
 export function codeColumn(headers, type) {
   const find = (re) => headers.findIndex((h) => re.test(String(h)));
