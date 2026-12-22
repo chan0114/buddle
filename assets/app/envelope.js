@@ -1,13 +1,13 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=c2f73f65';
-import { letterHere } from './region.js?v=c2f73f65';
-import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=c2f73f65';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=c2f73f65';
-import { readXlsx, decodeText } from './xlsx.js?v=c2f73f65';
-import { grayPixels } from './render.js?v=c2f73f65';
-import { PdfWriter } from './pdf.js?v=c2f73f65';
-import { parseLink, buildLink } from './link.js?v=c2f73f65';
-import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=c2f73f65';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=4ff40e94';
+import { letterHere } from './region.js?v=4ff40e94';
+import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=4ff40e94';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=4ff40e94';
+import { readXlsx, decodeText } from './xlsx.js?v=4ff40e94';
+import { grayPixels } from './render.js?v=4ff40e94';
+import { PdfWriter } from './pdf.js?v=4ff40e94';
+import { parseLink, buildLink } from './link.js?v=4ff40e94';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=4ff40e94';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;

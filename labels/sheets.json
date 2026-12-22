@@ -2,7 +2,7 @@
  "about": "Label sheets supported by the Yomokit label printer. Lengths are in the unit given for each sheet. Margins run from the paper edge to the first label; pitch is the distance from the start of one label to the start of the next.",
  "tool": "https://yomokit.com/labels/",
  "linkFormat": "https://yomokit.com/labels/open-with-a-link/",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "sheets": [
   {
    "id": "avery-5160",

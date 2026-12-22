@@ -1,0 +1,463 @@
+{
+ "about": "Photo sizes supported by the Yomokit ID photo tool. Lengths are in millimetres; headChinToTop is the head length the issuing office asks for. A size with no source is a common size, not an official rule.",
+ "tool": "https://yomokit.com/photo/",
+ "updated": "2026-12-22",
+ "photos": [
+  {
+   "id": "kr-passport",
+   "name": "South Korea passport",
+   "nameKorean": "여권",
+   "alsoCalled": [
+    "여권사진",
+    "여권 사진",
+    "korea passport",
+    "korean passport"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": [
+    32,
+    36
+   ],
+   "background": "white background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": {
+    "widthPx": 413,
+    "heightPx": 531,
+    "minKb": null,
+    "maxKb": 500,
+    "format": "JPG",
+    "note": "recommended; only files 395–431 wide and 507–550 high are accepted"
+   },
+   "note": "The head is measured from the top of the skull (not the hair) to the chin. The official page says paper photos must be on photo paper, not plain paper, and that edited photos, including a removed or replaced background, are refused.",
+   "source": "https://www.passport.go.kr/home/kor/contents.do?menuPos=32",
+   "sourceName": "외교부 여권안내",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/kr-passport/",
+   "open": "https://yomokit.com/photo/#for=kr-passport"
+  },
+  {
+   "id": "kr-driver",
+   "name": "South Korea driver's licence",
+   "nameKorean": "운전면허증",
+   "alsoCalled": [
+    "운전면허",
+    "면허증",
+    "운전면허 사진",
+    "korea driver license"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": [
+    32,
+    36
+   ],
+   "background": "white background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": {
+    "widthPx": 413,
+    "heightPx": 531,
+    "minKb": null,
+    "maxKb": 500,
+    "format": "JPG",
+    "note": "recommended; only files 395–431 wide and 507–550 high are accepted"
+   },
+   "note": "The same rules as the Korean passport photo. The official page says edited photos, including a removed or replaced background, are refused.",
+   "source": "https://www.safedriving.or.kr/commonManage/selectCommonPhotoRulePop.do",
+   "sourceName": "한국도로교통공단 안전운전 통합민원",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/kr-driver/",
+   "open": "https://yomokit.com/photo/#for=kr-driver"
+  },
+  {
+   "id": "kr-resident",
+   "name": "South Korea resident ID card",
+   "nameKorean": "주민등록증",
+   "alsoCalled": [
+    "주민등록증 사진",
+    "주민증",
+    "민증"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": null,
+   "background": "white background recommended (a pale plain colour is allowed)",
+   "takenWithinMonths": 6,
+   "digitalPhoto": null,
+   "note": "A head-and-shoulders photo without a hat. No head size is given in figures. The pixel and file-size rules of the online application are not published, so none are set here.",
+   "source": "https://www.mois.go.kr/frt/sub/a06/b06/IDCard_5/screen.do",
+   "sourceName": "행정안전부 주민등록증 안내",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/kr-resident/",
+   "open": "https://yomokit.com/photo/#for=kr-resident"
+  },
+  {
+   "id": "kr-alien",
+   "name": "South Korea residence card (ARC)",
+   "nameKorean": "외국인등록증",
+   "alsoCalled": [
+    "외국인등록",
+    "외국인등록 사진",
+    "alien registration card",
+    "arc",
+    "residence card korea"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": [
+    25,
+    35
+   ],
+   "background": "white background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": null,
+   "note": "The head size, 25–35 mm, is not the same as the Korean passport rule (32–36 mm).",
+   "source": "https://www.moj.go.kr/sites/immigration/file/photo-size.html",
+   "sourceName": "출입국·외국인정책본부 사진규격 안내",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/kr-alien/",
+   "open": "https://yomokit.com/photo/#for=kr-alien"
+  },
+  {
+   "id": "kr-suneung",
+   "name": "South Korea CSAT (Suneung) application",
+   "nameKorean": "수능 원서",
+   "alsoCalled": [
+    "수능",
+    "수능 원서 사진",
+    "대학수학능력시험",
+    "csat"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": [
+    32,
+    36
+   ],
+   "background": "white background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": {
+    "widthPx": 413,
+    "heightPx": 531,
+    "minKb": null,
+    "maxKb": 500,
+    "format": "JPG",
+    "note": "recommended for online pre-entry; only 395–431 wide and 507–550 high"
+   },
+   "note": "Two passport-size prints are handed in. The plan is published again every year; check the notice for the year of your exam.",
+   "source": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/07/4a580487-f61a-43df-8675-ab378e391777.pdf",
+   "sourceName": "한국교육과정평가원 2027학년도 수능 시행세부계획",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/ko/photo/kr-suneung/",
+   "open": "https://yomokit.com/photo/#for=kr-suneung"
+  },
+  {
+   "id": "kr-gongmuwon",
+   "name": "South Korea national civil service exam",
+   "nameKorean": "국가공무원 시험 원서",
+   "alsoCalled": [
+    "국가공무원",
+    "공무원 시험",
+    "공무원 원서 사진",
+    "국가직"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": null,
+   "background": null,
+   "takenWithinMonths": null,
+   "digitalPhoto": {
+    "widthPx": 137,
+    "heightPx": 177,
+    "minKb": null,
+    "maxKb": 349,
+    "format": "JPG",
+    "note": "reference size; under 350 KB"
+   },
+   "note": "JPG or PNG is accepted. Applications moved from gosi.kr to the national civil service recruitment system in 2026.",
+   "source": "https://gongmuwon.gosi.kr/oprut/AppApAplfSbmsnAplfRcptGd.do",
+   "sourceName": "국가공무원 채용시스템 원서접수 안내",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/ko/photo/kr-gongmuwon/",
+   "open": "https://yomokit.com/photo/#for=kr-gongmuwon"
+  },
+  {
+   "id": "kr-local-gongmuwon",
+   "name": "South Korea local civil service exam",
+   "nameKorean": "지방공무원 시험 원서",
+   "alsoCalled": [
+    "지방공무원",
+    "지방직",
+    "지방공무원 원서 사진"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": null,
+   "background": null,
+   "takenWithinMonths": null,
+   "digitalPhoto": null,
+   "note": "The official page asks only for a 3.5 × 4.5 cm photo of 100 dpi or more. The tool saves 413 × 531 pixels, which is 300 dpi.",
+   "source": "https://local.gosi.go.kr/klid/regs/photoExample.do",
+   "sourceName": "지방자치단체 인터넷원서접수센터",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/ko/photo/kr-local-gongmuwon/",
+   "open": "https://yomokit.com/photo/#for=kr-local-gongmuwon"
+  },
+  {
+   "id": "kr-qnet",
+   "name": "South Korea Q-Net qualification exams",
+   "nameKorean": "큐넷 자격증 시험 원서",
+   "alsoCalled": [
+    "큐넷",
+    "q-net",
+    "qnet",
+    "국가기술자격",
+    "자격증 원서 사진",
+    "기사 시험"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": null,
+   "background": null,
+   "takenWithinMonths": 6,
+   "digitalPhoto": {
+    "widthPx": 350,
+    "heightPx": 450,
+    "minKb": null,
+    "maxKb": 200,
+    "format": "JPG",
+    "note": "300 × 400 pixels or more is required"
+   },
+   "note": "Q-Net's own pages differ slightly (300 × 400 pixels or more, 200 KB or less, JPG). The tool saves 350 × 450 pixels under 200 KB, which satisfies all of them.",
+   "source": "https://www.q-net.or.kr/rcv002.do?id=rcv002_licenseInfo&gSite=Q&gId=",
+   "sourceName": "큐넷 원서접수 안내",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/ko/photo/kr-qnet/",
+   "open": "https://yomokit.com/photo/#for=kr-qnet"
+  },
+  {
+   "id": "size-35x45",
+   "name": "35 × 45 mm (common passport size)",
+   "nameKorean": "3.5 × 4.5 cm (여권용 크기)",
+   "alsoCalled": [
+    "35x45",
+    "3.5x4.5",
+    "passport size",
+    "여권용"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": null,
+   "background": null,
+   "takenWithinMonths": null,
+   "digitalPhoto": null,
+   "note": "The size ICAO recommends for portraits submitted with a passport application. Head size and background differ from country to country, so only the size is set here.",
+   "source": "https://icao.int/sites/default/files/publications/DocSeries/9303_p3_cons_en.pdf",
+   "sourceName": "ICAO Doc 9303 Part 3",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/size-35x45/",
+   "open": "https://yomokit.com/photo/#for=size-35x45"
+  },
+  {
+   "id": "size-30x40",
+   "name": "30 × 40 mm",
+   "nameKorean": "3 × 4 cm (반명함판)",
+   "alsoCalled": [
+    "반명함",
+    "반명함판",
+    "3x4",
+    "30x40"
+   ],
+   "widthMm": 30,
+   "heightMm": 40,
+   "headChinToTopMm": null,
+   "background": null,
+   "takenWithinMonths": null,
+   "digitalPhoto": null,
+   "note": null,
+   "source": null,
+   "sourceName": null,
+   "checked": null,
+   "page": "https://yomokit.com/photo/size-30x40/",
+   "open": "https://yomokit.com/photo/#for=size-30x40"
+  },
+  {
+   "id": "size-51x51",
+   "name": "2 × 2 in (51 × 51 mm)",
+   "nameKorean": "2 × 2 인치 (5.1 × 5.1 cm)",
+   "alsoCalled": [
+    "2x2",
+    "2x2 inch",
+    "51x51",
+    "2인치"
+   ],
+   "widthMm": 50.8,
+   "heightMm": 50.8,
+   "headChinToTopMm": null,
+   "background": null,
+   "takenWithinMonths": null,
+   "digitalPhoto": null,
+   "note": null,
+   "source": null,
+   "sourceName": null,
+   "checked": null,
+   "page": "https://yomokit.com/photo/size-51x51/",
+   "open": "https://yomokit.com/photo/#for=size-51x51"
+  },
+  {
+   "id": "uk-passport",
+   "name": "UK passport",
+   "nameKorean": "영국 여권",
+   "alsoCalled": [
+    "british passport",
+    "united kingdom passport",
+    "영국"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": [
+    29,
+    34
+   ],
+   "background": "cream or light grey background",
+   "takenWithinMonths": 1,
+   "digitalPhoto": {
+    "widthPx": 700,
+    "heightPx": 900,
+    "minKb": 50,
+    "maxKb": 10000,
+    "format": "JPG",
+    "note": "at least 600 × 750 pixels is required"
+   },
+   "note": "A printed photo needs a plain cream or light grey background; a digital photo needs a plain light-coloured one. The photo must have been taken in the last month.",
+   "source": "https://www.gov.uk/photos-for-passports/photo-requirements",
+   "sourceName": "GOV.UK: Get a passport photo",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/uk-passport/",
+   "open": "https://yomokit.com/photo/#for=uk-passport"
+  },
+  {
+   "id": "ca-passport",
+   "name": "Canada passport",
+   "nameKorean": "캐나다 여권",
+   "alsoCalled": [
+    "canadian passport",
+    "캐나다"
+   ],
+   "widthMm": 50,
+   "heightMm": 70,
+   "headChinToTopMm": [
+    31,
+    36
+   ],
+   "background": "plain light background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": null,
+   "note": "These are the rules for a printed photo. The digital photo for online renewal has a different shape (at least 1,200 × 1,800 pixels) and is not made by this setting.",
+   "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html",
+   "sourceName": "Canada.ca: Passport photos",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/ca-passport/",
+   "open": "https://yomokit.com/photo/#for=ca-passport"
+  },
+  {
+   "id": "au-passport",
+   "name": "Australia passport",
+   "nameKorean": "호주 여권",
+   "alsoCalled": [
+    "australian passport",
+    "호주"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": [
+    32,
+    36
+   ],
+   "background": "plain light background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": null,
+   "note": "The head is measured from the top of the head (not the hair) to the bottom of the chin. Read from an Australian embassy page.",
+   "source": "https://china.embassy.gov.au/bjng/consular2_3.html",
+   "sourceName": "Australian Embassy: passport photo guidelines",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/au-passport/",
+   "open": "https://yomokit.com/photo/#for=au-passport"
+  },
+  {
+   "id": "jp-passport",
+   "name": "Japan passport",
+   "nameKorean": "일본 여권",
+   "alsoCalled": [
+    "japanese passport",
+    "일본",
+    "パスポート"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": [
+    32,
+    36
+   ],
+   "background": "white background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": null,
+   "note": "Top of head to chin is 34 mm ± 2 mm. A white background is recommended. Read from the Osaka Prefecture passport office.",
+   "source": "https://www.pref.osaka.lg.jp/o070140/passport/top/shashin.html",
+   "sourceName": "大阪府パスポートセンター",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/jp-passport/",
+   "open": "https://yomokit.com/photo/#for=jp-passport"
+  },
+  {
+   "id": "nl-passport",
+   "name": "Netherlands passport and ID card",
+   "nameKorean": "네덜란드 여권·신분증",
+   "alsoCalled": [
+    "dutch passport",
+    "netherlands passport",
+    "네덜란드"
+   ],
+   "widthMm": 35,
+   "heightMm": 45,
+   "headChinToTopMm": [
+    26,
+    30
+   ],
+   "background": "plain light background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": null,
+   "note": "The head size is the rule for age 11 and over. The background is light grey, light blue or white.",
+   "source": "https://www.netherlandsworldwide.nl/passport-id-card/photo-requirements",
+   "sourceName": "Netherlands Worldwide: photo requirements",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/nl-passport/",
+   "open": "https://yomokit.com/photo/#for=nl-passport"
+  },
+  {
+   "id": "cn-visa",
+   "name": "China visa",
+   "nameKorean": "중국 비자",
+   "alsoCalled": [
+    "chinese visa",
+    "중국",
+    "중국비자"
+   ],
+   "widthMm": 33,
+   "heightMm": 48,
+   "headChinToTopMm": [
+    28,
+    33
+   ],
+   "background": "white background",
+   "takenWithinMonths": 6,
+   "digitalPhoto": null,
+   "note": "The head must also be 15–22 mm wide. The file rules of the online form could not be read on an official page, so none are set here.",
+   "source": "https://tl.china-embassy.gov.cn/eng/lsfw/vep/202607/t20260723_11990209.htm",
+   "sourceName": "Embassy of China: visa photo requirements",
+   "checked": "2026-12-22",
+   "page": "https://yomokit.com/photo/cn-visa/",
+   "open": "https://yomokit.com/photo/#for=cn-visa"
+  }
+ ]
+}

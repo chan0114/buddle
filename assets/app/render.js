@@ -1,9 +1,9 @@
 // Draws one sheet of labels on a canvas. The same drawing is used for the on-screen preview,
 // for printing and for the PDF, so what you see is what gets printed.
-import { labelRect, perSheet } from './layout.js?v=c2f73f65';
-import { fitText } from './text.js?v=c2f73f65';
-import { encode } from './barcode.js?v=c2f73f65';
-import { drawBadge, badgeFits, badgeParts } from './badge.js?v=c2f73f65';
+import { labelRect, perSheet } from './layout.js?v=4ff40e94';
+import { fitText } from './text.js?v=4ff40e94';
+import { encode } from './barcode.js?v=4ff40e94';
+import { drawBadge, badgeFits, badgeParts } from './badge.js?v=4ff40e94';
 
 export const FONTS = {
   sans: 'Arial, "Helvetica Neue", Helvetica, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans", sans-serif',

@@ -1,6 +1,6 @@
 # Yomokit: every page, with its questions and answers
 
-> Yomokit (https://yomokit.com) is a free website of printing tools that run in the browser: labels from a list, barcode and QR code labels, name badges and envelopes. No account, nothing uploaded. This file repeats the description and the questions and answers of every page. The short guide is https://yomokit.com/llms.txt.
+> Yomokit (https://yomokit.com) is a free website of printing tools that run in the browser: labels from a list, barcode and QR code labels, name badges, envelopes, and passport and ID photos cropped to official sizes. No account, nothing uploaded. This file repeats the description and the questions and answers of every page. The short guide is https://yomokit.com/llms.txt.
 
 # English pages
 
@@ -8,7 +8,7 @@
 
 URL: https://yomokit.com/
 
-Free printing tools that run in your browser: print labels from Excel, barcode and QR code labels, name badges and envelopes. No sign-up, and your list is never uploaded.
+Free printing tools that run in your browser: print labels from Excel, barcode and QR code labels, name badges and envelopes, and crop ID photos to official sizes. No sign-up, and nothing is uploaded.
 
 ## Free Label Printer: Print Labels From Excel or a List, No Sign-Up
 
@@ -1537,13 +1537,313 @@ A: The size chosen in the print dialog does not match what the printer thinks is
 Q: Can every printer print envelopes?
 A: Most can print the common sizes such as #10 and DL. Very small, very large or very thick envelopes may not feed; labels are the fallback.
 
+## Passport and ID Photo Maker: Exact Size, Nothing Uploaded
+
+URL: https://yomokit.com/photo/
+
+Open a photo, pick the document, and save it at the official size: a JPG of the exact pixels and file size, or a 4 × 6 print sheet. Free, and the photo never leaves your device.
+
+Q: Is my photo uploaded?
+A: No. The photo is opened, cropped and saved by your browser on your own device. There is no server that receives it, so nothing is stored or seen by anyone else.
+
+Q: Will my photo be accepted?
+A: The tool makes the size, the head size and the file weight match the published rules. Whether a photo is accepted also depends on the background, lighting, expression and how recent it is, which a person or the application system judges. Check the official page linked beside each size.
+
+Q: Can I use a photo taken with a phone?
+A: Yes. Stand a little away from a plain, light wall, in even light with no shadow on the face, and have someone else take the picture from about 1.5 m. Open the picture here and place the head on the guide lines.
+
+Q: The application says my file is too large. What do I do?
+A: Choose the document, or type the limit under “Size limit (KB)”. The file is saved at the highest quality that stays under that limit. If the limit cannot be reached, lower the width in pixels.
+
+Q: Does it remove the background?
+A: No. The tool never changes what is in the picture. Take the photo in front of a plain wall of the colour the document asks for.
+
+Q: Why does the page say it cannot open my photo?
+A: iPhone photos in HEIC format open in Safari but not in every browser. Save or export the photo as JPG first, or open this page in Safari.
+
+## South Korea passport Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/kr-passport/
+
+Crop a photo to the South Korea passport size (35 × 45 mm, 413 × 531 pixels) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a South Korea passport photo?
+A: 35 × 45 mm (1.38 × 1.77 in), with the head 32–36 mm from chin to the top of the head. For an online application the picture is 413 × 531 pixels, 500 KB or less. Source: 외교부 여권안내, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## South Korea driver's licence Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/kr-driver/
+
+Crop a photo to the South Korea driver's licence size (35 × 45 mm, 413 × 531 pixels) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a South Korea driver's licence photo?
+A: 35 × 45 mm (1.38 × 1.77 in), with the head 32–36 mm from chin to the top of the head. For an online application the picture is 413 × 531 pixels, 500 KB or less. Source: 한국도로교통공단 안전운전 통합민원, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## South Korea resident ID card Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/kr-resident/
+
+Crop a photo to the South Korea resident ID card size (35 × 45 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a South Korea resident ID card photo?
+A: 35 × 45 mm (1.38 × 1.77 in). Source: 행정안전부 주민등록증 안내, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## South Korea residence card (ARC) Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/kr-alien/
+
+Crop a photo to the South Korea residence card (ARC) size (35 × 45 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a South Korea residence card (ARC) photo?
+A: 35 × 45 mm (1.38 × 1.77 in), with the head 25–35 mm from chin to the top of the head. Source: 출입국·외국인정책본부 사진규격 안내, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## 35 × 45 mm (common passport size) Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/size-35x45/
+
+Crop a photo to the 35 × 45 mm (common passport size) size (35 × 45 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a 35 × 45 mm (common passport size) photo?
+A: 35 × 45 mm (1.38 × 1.77 in). Source: ICAO Doc 9303 Part 3, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## 30 × 40 mm Photo: Crop to 30 × 40 mm
+
+URL: https://yomokit.com/photo/size-30x40/
+
+Crop a photo to the 30 × 40 mm size (30 × 40 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a 30 × 40 mm photo?
+A: 30 × 40 mm (1.18 × 1.57 in). It is a common size, not an official rule.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## 2 × 2 in (51 × 51 mm) Photo: Crop to 50.8 × 50.8 mm
+
+URL: https://yomokit.com/photo/size-51x51/
+
+Crop a photo to the 2 × 2 in (51 × 51 mm) size (50.8 × 50.8 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a 2 × 2 in (51 × 51 mm) photo?
+A: 50.8 × 50.8 mm (2 × 2 in). It is a common size, not an official rule.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## UK passport Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/uk-passport/
+
+Crop a photo to the UK passport size (35 × 45 mm, 700 × 900 pixels) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a UK passport photo?
+A: 35 × 45 mm (1.38 × 1.77 in), with the head 29–34 mm from chin to the top of the head. For an online application the picture is 700 × 900 pixels, 10 MB or less. Source: GOV.UK: Get a passport photo, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## Canada passport Photo: Crop to 50 × 70 mm
+
+URL: https://yomokit.com/photo/ca-passport/
+
+Crop a photo to the Canada passport size (50 × 70 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a Canada passport photo?
+A: 50 × 70 mm (1.97 × 2.76 in), with the head 31–36 mm from chin to the top of the head. Source: Canada.ca: Passport photos, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## Australia passport Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/au-passport/
+
+Crop a photo to the Australia passport size (35 × 45 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a Australia passport photo?
+A: 35 × 45 mm (1.38 × 1.77 in), with the head 32–36 mm from chin to the top of the head. Source: Australian Embassy: passport photo guidelines, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## Japan passport Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/jp-passport/
+
+Crop a photo to the Japan passport size (35 × 45 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a Japan passport photo?
+A: 35 × 45 mm (1.38 × 1.77 in), with the head 32–36 mm from chin to the top of the head. Source: 大阪府パスポートセンター, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## Netherlands passport and ID card Photo: Crop to 35 × 45 mm
+
+URL: https://yomokit.com/photo/nl-passport/
+
+Crop a photo to the Netherlands passport and ID card size (35 × 45 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a Netherlands passport and ID card photo?
+A: 35 × 45 mm (1.38 × 1.77 in), with the head 26–30 mm from chin to the top of the head. Source: Netherlands Worldwide: photo requirements, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## China visa Photo: Crop to 33 × 48 mm
+
+URL: https://yomokit.com/photo/cn-visa/
+
+Crop a photo to the China visa size (33 × 48 mm) with guide lines for the head. Save a JPG or a 4 × 6 print sheet. Free, nothing uploaded.
+
+Q: What size is a China visa photo?
+A: 33 × 48 mm (1.3 × 1.89 in), with the head 28–33 mm from chin to the top of the head. Source: Embassy of China: visa photo requirements, checked 2026-12-22.
+
+Q: Is my photo uploaded?
+A: No. Everything happens in your browser, on your own device.
+
+Q: Does this guarantee the photo is accepted?
+A: No. Size and file weight are matched to the published rules; background, lighting and expression are judged by the issuing office.
+
+Q: How do I print it?
+A: Save the print sheet and order it as a 4 × 6 in (10 × 15 cm) photo at its real size, with no cropping. Printing on a 4 × 6 explains the steps.
+
+## Compress a Photo to a KB Limit (Free, Nothing Uploaded)
+
+URL: https://yomokit.com/photo/compress-to-kb/
+
+Make a photo smaller than 100 KB, 200 KB or any limit a form asks for. Set the pixels and the KB limit and save a JPG. The photo never leaves your device.
+
+Q: What if the limit cannot be reached at the full size?
+A: The picture is made smaller in pixels until it fits, and the saved size is shown under the boxes. If you typed a width yourself, that width is kept and a warning appears instead; halving the width makes the file about four times lighter.
+
+Q: Does the form need exact pixels as well?
+A: If it does, pick the document in the list instead. Each one sets the pixels and the limit published by the issuing office.
+
+Q: Is the photo uploaded?
+A: No. It is compressed by your browser on your own device.
+
+## Print Passport Photos on a 4 × 6: Free Sheet Maker
+
+URL: https://yomokit.com/photo/print-4x6/
+
+Put several passport or ID photos on one 4 × 6 in print with cutting lines, and pay for a single photo print. Free, nothing uploaded.
+
+Q: How many photos fit on a 4 × 6?
+A: It depends on the size: six 35 × 45 mm photos, or two 2 × 2 in photos. The number is shown under “Paper”.
+
+Q: Why is there a margin around the photos?
+A: Photo printers often enlarge a picture slightly and trim its edges. The margin keeps the photos away from the trimmed part.
+
+Q: Can I print fewer copies?
+A: Yes. Type a number under “Copies”.
+
+## Passport and ID Photo Size Chart: mm, Inches, Pixels
+
+URL: https://yomokit.com/photo/sizes/
+
+Photo sizes for passports, visas and ID cards in millimetres, inches and pixels, each with the official page it was read from and the date it was checked.
+
+Q: Why do some rows have no pixel size?
+A: Not every office accepts a photo online, and some publish only the printed size. For those the tool saves a file at the printed size at 300 dots per inch.
+
+Q: How current are these sizes?
+A: Each row shows the date it was checked against the official page. Open the source before you apply; offices change their rules without notice.
+
 # Korean pages (한국어 페이지)
 
 ## Yomokit: 무료 라벨·봉투·바코드·이름표 인쇄 도구
 
 URL: https://yomokit.com/ko/
 
-엑셀 목록으로 라벨, 바코드·QR 코드 라벨, 이름표, 봉투를 인쇄하는 무료 도구 모음입니다. 설치와 가입이 필요 없고 목록은 전송되지 않습니다.
+엑셀 목록으로 라벨, 바코드·QR 코드 라벨, 이름표, 봉투를 인쇄하고 증명사진을 규격에 맞추는 무료 도구 모음입니다. 설치와 가입이 필요 없고 내용은 전송되지 않습니다.
 
 ## 라벨지 인쇄: 엑셀 주소록을 라벨 용지에 바로 인쇄 (무료, 설치 없음)
 
@@ -2117,3 +2417,267 @@ A: 인쇄 창에서 고른 크기와 프린터가 알고 있는 용지가 다를
 
 Q: 모든 프린터가 봉투를 인쇄할 수 있나요?
 A: 소봉투 같은 흔한 규격은 대부분 됩니다. 아주 작거나 크거나 두꺼운 봉투는 급지가 안 될 수 있으며, 그럴 때는 라벨이 대안입니다.
+
+## 증명사진·여권사진 규격 맞추기: 크기·용량 한 번에 (무료)
+
+URL: https://yomokit.com/ko/photo/
+
+사진을 열고 용도만 고르면 여권, 신분증, 원서 접수 규격의 크기와 용량으로 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 사진은 사용 중인 기기의 브라우저 안에서 열고, 자르고, 저장합니다. 사진을 받는 서버가 없어서 저장되거나 다른 사람이 볼 수 없습니다.
+
+Q: 이렇게 만든 사진이 통과되나요?
+A: 사진 크기, 머리 길이, 파일 용량은 공개된 규격에 맞춰 드립니다. 통과 여부는 배경, 조명, 표정, 촬영 시기에도 달려 있고 이는 접수처가 판단합니다. 각 규격 옆의 공식 안내를 확인하세요.
+
+Q: 휴대폰으로 찍은 사진도 되나요?
+A: 네. 밝은 단색 벽에서 조금 떨어져 서고, 얼굴에 그림자가 지지 않는 곳에서 다른 사람이 1.5 m쯤 떨어져 찍어 주면 좋습니다. 그 사진을 여기서 열어 안내선에 맞추세요.
+
+Q: 접수 화면에서 용량 초과라고 나옵니다.
+A: 용도를 고르거나 “용량 한도 (KB)”에 한도를 적으세요. 그 한도를 넘지 않는 가장 좋은 화질로 저장합니다. 한도에 맞출 수 없으면 가로 픽셀을 줄이라는 안내가 나옵니다.
+
+Q: 배경을 지워 주나요?
+A: 아니요. 이 도구는 사진 내용을 바꾸지 않습니다. 규격에서 요구하는 색의 단색 벽 앞에서 찍어 주세요.
+
+Q: 사진을 열 수 없다고 나옵니다.
+A: 아이폰의 HEIC 사진은 사파리에서는 열리지만 일부 브라우저에서는 열리지 않습니다. JPG로 저장한 뒤 다시 열거나, 사파리에서 이 페이지를 여세요.
+
+## 여권 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/kr-passport/
+
+사진을 열면 여권 사진 규격(3.5 × 4.5 cm, 413 × 531 픽셀, 500 KB 이하)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 여권 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 머리 길이(턱부터 정수리)는 3.2~3.6 cm입니다. 온라인 제출 파일은 413 × 531 픽셀, 500 KB 이하입니다. 출처: 외교부 여권안내 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 운전면허증 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/kr-driver/
+
+사진을 열면 운전면허증 사진 규격(3.5 × 4.5 cm, 413 × 531 픽셀, 500 KB 이하)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 운전면허증 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 머리 길이(턱부터 정수리)는 3.2~3.6 cm입니다. 온라인 제출 파일은 413 × 531 픽셀, 500 KB 이하입니다. 출처: 한국도로교통공단 안전운전 통합민원 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 주민등록증 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/kr-resident/
+
+사진을 열면 주민등록증 사진 규격(3.5 × 4.5 cm)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 주민등록증 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 출처: 행정안전부 주민등록증 안내 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 외국인등록증 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/kr-alien/
+
+사진을 열면 외국인등록증 사진 규격(3.5 × 4.5 cm)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 외국인등록증 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 머리 길이(턱부터 정수리)는 2.5~3.5 cm입니다. 출처: 출입국·외국인정책본부 사진규격 안내 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 수능 원서 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/kr-suneung/
+
+사진을 열면 수능 원서 사진 규격(3.5 × 4.5 cm, 413 × 531 픽셀, 500 KB 이하)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 수능 원서 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 머리 길이(턱부터 정수리)는 3.2~3.6 cm입니다. 온라인 제출 파일은 413 × 531 픽셀, 500 KB 이하입니다. 출처: 한국교육과정평가원 2027학년도 수능 시행세부계획 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 국가공무원 시험 원서 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/kr-gongmuwon/
+
+사진을 열면 국가공무원 시험 원서 사진 규격(3.5 × 4.5 cm, 137 × 177 픽셀, 349 KB 이하)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 국가공무원 시험 원서 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 온라인 제출 파일은 137 × 177 픽셀, 349 KB 이하입니다. 출처: 국가공무원 채용시스템 원서접수 안내 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 지방공무원 시험 원서 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/kr-local-gongmuwon/
+
+사진을 열면 지방공무원 시험 원서 사진 규격(3.5 × 4.5 cm)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 지방공무원 시험 원서 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 출처: 지방자치단체 인터넷원서접수센터 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 큐넷 자격증 시험 원서 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/kr-qnet/
+
+사진을 열면 큐넷 자격증 시험 원서 사진 규격(3.5 × 4.5 cm, 350 × 450 픽셀, 200 KB 이하)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 큐넷 자격증 시험 원서 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 온라인 제출 파일은 350 × 450 픽셀, 200 KB 이하입니다. 출처: 큐넷 원서접수 안내 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 3.5 × 4.5 cm (여권용 크기) 사진 규격 맞추기 (3.5 × 4.5 cm) 무료
+
+URL: https://yomokit.com/ko/photo/size-35x45/
+
+사진을 열면 3.5 × 4.5 cm (여권용 크기) 사진 규격(3.5 × 4.5 cm)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 3.5 × 4.5 cm (여권용 크기) 사진 크기는 얼마인가요?
+A: 3.5 × 4.5 cm입니다. 출처: ICAO Doc 9303 Part 3 (2026-12-22 확인).
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 3 × 4 cm (반명함판) 사진 규격 맞추기 (3 × 4 cm) 무료
+
+URL: https://yomokit.com/ko/photo/size-30x40/
+
+사진을 열면 3 × 4 cm (반명함판) 사진 규격(3 × 4 cm)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 3 × 4 cm (반명함판) 사진 크기는 얼마인가요?
+A: 3 × 4 cm입니다. 사진관에서 널리 쓰는 크기이며 공식 규격은 아닙니다.
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 2 × 2 인치 (5.1 × 5.1 cm) 사진 규격 맞추기 (5.08 × 5.08 cm) 무료
+
+URL: https://yomokit.com/ko/photo/size-51x51/
+
+사진을 열면 2 × 2 인치 (5.1 × 5.1 cm) 사진 규격(5.08 × 5.08 cm)에 맞게 자르고 저장합니다. 4×6 인화용 한 장도 만듭니다. 무료이고 사진은 전송되지 않습니다.
+
+Q: 2 × 2 인치 (5.1 × 5.1 cm) 사진 크기는 얼마인가요?
+A: 5.08 × 5.08 cm입니다. 사진관에서 널리 쓰는 크기이며 공식 규격은 아닙니다.
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 모든 처리가 사용 중인 기기의 브라우저 안에서 이루어집니다.
+
+Q: 이렇게 만들면 통과가 보장되나요?
+A: 아니요. 크기와 용량은 공개된 규격에 맞추지만, 배경·조명·표정은 접수처가 판단합니다.
+
+Q: 종이 사진은 어떻게 뽑나요?
+A: 인화용 한 장을 저장해서 4×6(10×15 cm) 사진으로, 늘리거나 자르지 않고 원본 크기대로 인화하세요. 자세한 순서는 4×6 인화용 만들기에 있습니다.
+
+## 사진 용량 줄이기: 원하는 KB 이하로 맞추기 (무료)
+
+URL: https://yomokit.com/ko/photo/reduce-size/
+
+사진을 100KB, 200KB, 500KB처럼 접수처가 요구하는 용량 이하로 줄입니다. 픽셀과 용량 한도를 적고 JPG로 저장하세요. 사진은 전송되지 않습니다.
+
+Q: 원래 크기로는 한도에 맞출 수 없으면 어떻게 되나요?
+A: 한도에 들어올 때까지 픽셀 크기를 자동으로 줄이고, 저장될 크기를 입력 칸 아래에 보여 줍니다. 가로 픽셀을 직접 적었다면 그 크기를 지키고 대신 경고를 보여 줍니다. 가로를 절반으로 줄이면 용량은 약 4분의 1이 됩니다.
+
+Q: 용량을 줄이면 화질이 나빠지나요?
+A: 한도를 넘지 않는 범위에서 가장 좋은 화질로 저장합니다. 한도가 아주 작으면 화질이 떨어질 수 있으므로, 저장 전에 아래에 표시되는 파일 크기를 확인하세요.
+
+Q: 사진이 서버로 전송되나요?
+A: 아니요. 사용 중인 기기의 브라우저 안에서 줄입니다.
+
+## 증명사진 4×6 인화용 한 장 만들기 (무료)
+
+URL: https://yomokit.com/ko/photo/print-4x6/
+
+증명사진·여권사진 여러 장을 4×6 사진 한 장에 모아 자르는 선과 함께 만듭니다. 사진 한 장 값으로 여러 장을 뽑으세요. 무료이고 사진은 전송되지 않습니다.
+
+Q: 4×6 한 장에 몇 장 들어가나요?
+A: 크기에 따라 다릅니다. 3.5 × 4.5 cm 여권 사진은 6장, 3 × 4 cm 반명함판은 8장이 들어갑니다. 장 수는 “용지” 아래에 표시됩니다.
+
+Q: 사진 둘레에 여백이 있는 이유는요?
+A: 사진 인화기는 사진을 살짝 키워 가장자리를 잘라 내는 경우가 많습니다. 여백이 있어야 잘리는 부분이 사진에 닿지 않습니다.
+
+Q: 몇 장만 뽑을 수 있나요?
+A: 네. “장 수”에 숫자를 적으세요.
+
+## 증명사진·여권사진 규격표: 크기, 픽셀, 용량
+
+URL: https://yomokit.com/ko/photo/sizes/
+
+여권, 신분증, 원서 접수에 쓰는 사진의 크기(cm), 머리 길이, 온라인 제출 픽셀과 용량을 출처, 확인 날짜와 함께 정리한 표입니다.
+
+Q: 픽셀 크기가 없는 항목은 왜 그런가요?
+A: 온라인으로 사진을 받지 않거나 종이 사진 크기만 공개한 곳입니다. 그런 경우 도구는 인쇄 크기를 300dpi로 환산한 픽셀로 저장합니다.
+
+Q: 이 규격은 최신인가요?
+A: 줄마다 공식 안내에서 확인한 날짜를 적었습니다. 규격은 예고 없이 바뀔 수 있으니 제출 전에 출처를 확인하세요.
