@@ -1,7 +1,9 @@
 {
  "about": "Photo sizes supported by the Yomokit ID photo tool. Lengths are in millimetres; headChinToTop is the head length the issuing office asks for. A size with no source is a common size, not an official rule.",
  "tool": "https://yomokit.com/photo/",
- "updated": "2026-12-22",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Yomokit, https://yomokit.com/",
+ "updated": "2026-12-23",
  "photos": [
   {
    "id": "kr-passport",

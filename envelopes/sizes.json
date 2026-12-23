@@ -1,7 +1,9 @@
 {
  "about": "Envelope sizes supported by the Yomokit envelope printer. longSide and shortSide are in the unit given for each envelope.",
  "tool": "https://yomokit.com/envelopes/",
- "updated": "2026-12-22",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Yomokit, https://yomokit.com/",
+ "updated": "2026-12-23",
  "envelopes": [
   {
    "id": "number-10",

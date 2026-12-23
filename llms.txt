@@ -60,7 +60,7 @@ A link can open the tool already set up, so the person only has to check the pre
 - [Label sizes chart](https://yomokit.com/labels/sizes/): size, count and margins of every supported sheet.
 - [Fix label alignment](https://yomokit.com/labels/fix-alignment/): what to check when printed labels do not line up.
 - [Open the tool with a link](https://yomokit.com/labels/open-with-a-link/): the link format in full.
-- [Supported sheets as JSON](https://yomokit.com/labels/sheets.json): the same measurements as data.
+- [Supported sheets as JSON](https://yomokit.com/labels/sheets.json): the same measurements as data. Free to reuse with credit to Yomokit (CC BY 4.0).
 - [Privacy](https://yomokit.com/privacy/): what is and is not stored.
 - [라벨 인쇄, the Korean tool](https://yomokit.com/ko/labels/) and [라벨지 규격표, the Korean size chart](https://yomokit.com/ko/labels/sizes/).
 
@@ -203,7 +203,7 @@ The person then checks the preview and presses Print. The fragment is not sent t
 - [Korean large envelope](https://yomokit.com/ko/envelopes/kr-large/): 12.99 × 9.65 in (330 × 245 mm). Link value: `kr-large`
 
 - [Envelope sizes chart](https://yomokit.com/envelopes/sizes/)
-- [Envelope sizes as JSON](https://yomokit.com/envelopes/sizes.json)
+- [Envelope sizes as JSON](https://yomokit.com/envelopes/sizes.json): the same sizes as data. Free to reuse with credit to Yomokit (CC BY 4.0).
 - [How to load envelopes in a printer](https://yomokit.com/envelopes/how-to-load-envelopes/)
 - [Print envelopes from Excel](https://yomokit.com/envelopes/from-excel/)
 - [Wedding invitation envelopes](https://yomokit.com/envelopes/wedding-invitations/)
@@ -213,7 +213,7 @@ The person then checks the preview and presses Print. The fragment is not sent t
 - [Passport and ID photo maker](https://yomokit.com/photo/): crops a photo to an official size in the browser; saves a JPG of exact pixels under a file-size limit, or a sheet of photos on a 4 × 6 in print. The photo is never uploaded. Korean: https://yomokit.com/ko/photo/
 - [Compress a photo to a KB limit](https://yomokit.com/photo/compress-to-kb/): keeps the shape of the picture and makes the file fit a limit such as 200 KB.
 - [Print passport photos on a 4 × 6](https://yomokit.com/photo/print-4x6/)
-- [Photo size chart](https://yomokit.com/photo/sizes/) and the same data as JSON: https://yomokit.com/photo/sizes.json
+- [Photo size chart](https://yomokit.com/photo/sizes/) and the same data as JSON: https://yomokit.com/photo/sizes.json (free to reuse with credit to Yomokit, CC BY 4.0)
 
 A photo cannot be passed in a link (it never leaves the visitor's device), but the document can: `https://yomokit.com/photo/#for=ID`, with an ID from the list below. Other link settings: `w` and `h` (a custom size in mm), `px` (file pixels, for example `413x531`), `kb` (file-size limit), `paper` (`photo4x6`, `a4` or `letter`).
 
