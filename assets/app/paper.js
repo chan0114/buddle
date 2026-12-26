@@ -5,7 +5,7 @@
 //   { k: 'line', x1, y1, x2, y2, w, color, dash }
 //   { k: 'img', x, y, w, h, key }                         a picture, cut to fill the box
 // `measure(text, size, bold)` returns the width of a text in points.
-import { wrapLine } from './text.js?v=41c4e230';
+import { wrapLine } from './text.js?v=ea27baa3';
 
 export const A4 = { w: 595.28, h: 841.89 };
 export const LETTER = { w: 612, h: 792 };

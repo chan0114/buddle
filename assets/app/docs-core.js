@@ -1,8 +1,8 @@
 // The paper-form tool: reads the form, draws the page, prints it or saves it as a PDF.
 // The forms themselves (what to ask, how the page is set) come from the page that starts it: docs.js (Korean) or docs-en.js (English).
-import { $, toast, busy, pageCanvas, printPages, savePdf, fitPreview, measurer, pictureFile, debounced } from './out.js?v=41c4e230';
-import { A4, FACES, PAPERS, layoutDoc, paintOps } from './paper.js?v=41c4e230';
-import { letterHere } from './region.js?v=41c4e230';
+import { $, toast, busy, pageCanvas, printPages, savePdf, fitPreview, measurer, pictureFile, debounced } from './out.js?v=ea27baa3';
+import { A4, FACES, PAPERS, layoutDoc, paintOps } from './paper.js?v=ea27baa3';
+import { letterHere } from './region.js?v=ea27baa3';
 
 /**
  * Starts the tool. `DOCS` are the form definitions; `read(text, values)` spells out an amount of money under its field;

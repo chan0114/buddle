@@ -1,7 +1,7 @@
 // Draws one envelope on a canvas. The same drawing is used for the preview, for printing and for the PDF.
-import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=41c4e230';
-import { fitText } from './text.js?v=41c4e230';
-import { FONTS } from './render.js?v=41c4e230';
+import { layoutEnvelope, pageSize, returnSizeFor, KR, postalAreas } from './envelope-layout.js?v=ea27baa3';
+import { fitText } from './text.js?v=ea27baa3';
+import { FONTS } from './render.js?v=ea27baa3';
 
 /**
  * @param ctx    2D canvas context; the canvas must already have the size of pageSize() times scale

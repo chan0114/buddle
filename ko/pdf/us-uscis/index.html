@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미국 이민국(USCIS) 온라인 신청: 12MB 이하 제출 파일 만들기</title>
+<meta name="description" content="미국 이민국(USCIS) 온라인 신청에 올릴 파일을 규칙(파일당 12MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://yomokit.com/ko/pdf/us-uscis/">
+<link rel="alternate" hreflang="ko" href="https://yomokit.com/ko/pdf/us-uscis/">
+<link rel="alternate" hreflang="en" href="https://yomokit.com/pdf/us-uscis/">
+<link rel="alternate" hreflang="x-default" href="https://yomokit.com/pdf/us-uscis/">
+<meta property="og:title" content="미국 이민국(USCIS) 온라인 신청: 12MB 이하 제출 파일 만들기">
+<meta property="og:description" content="미국 이민국(USCIS) 온라인 신청에 올릴 파일을 규칙(파일당 12MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yomokit.com/ko/pdf/us-uscis/">
+<meta property="og:site_name" content="Yomokit">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="naver-site-verification" content="f47c9822e6a9a9c288bf80df5474aa2a76eb5db2">
+<meta property="og:image" content="https://yomokit.com/assets/og-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미국 이민국(USCIS) 온라인 신청: 12MB 이하 제출 파일 만들기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="미국 이민국(USCIS) 온라인 신청: 12MB 이하 제출 파일 만들기">
+<meta name="twitter:description" content="미국 이민국(USCIS) 온라인 신청에 올릴 파일을 규칙(파일당 12MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.">
+<meta name="twitter:image" content="https://yomokit.com/assets/og-ko.png">
+<link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/styles.css?v=829229ce">
+<link rel="modulepreload" href="../../../assets/app/submit.js?v=ea27baa3">
+<link rel="modulepreload" href="../../../assets/app/pdf-read.js?v=ea27baa3">
+<link rel="modulepreload" href="../../../assets/app/pdf-build.js?v=ea27baa3">
+<link rel="modulepreload" href="../../../assets/app/submit-core.js?v=ea27baa3">
+<link rel="modulepreload" href="../../../assets/app/photo-layout.js?v=ea27baa3">
+<link rel="modulepreload" href="../../../assets/app/link.js?v=ea27baa3">
+<link rel="modulepreload" href="../../../assets/app/region.js?v=ea27baa3">
+<script>try{var t=localStorage.getItem('yomokit-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://yomokit.com/ko/pdf/us-uscis/#page","url":"https://yomokit.com/ko/pdf/us-uscis/","name":"미국 이민국(USCIS) 온라인 신청: 12MB 이하 제출 파일 만들기","description":"미국 이민국(USCIS) 온라인 신청에 올릴 파일을 규칙(파일당 12MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.","inLanguage":"ko","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","@id":"https://yomokit.com/ko/#website","name":"Yomokit","url":"https://yomokit.com/ko/"},"publisher":{"@type":"Organization","@id":"https://yomokit.com/#org","name":"Yomokit","url":"https://yomokit.com/","logo":"https://yomokit.com/assets/logo.svg"},"primaryImageOfPage":"https://yomokit.com/assets/og-ko.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"미국 이민국(USCIS) 온라인 신청: 용량·형식 맞추기","url":"https://yomokit.com/ko/pdf/us-uscis/","description":"미국 이민국(USCIS) 온라인 신청에 올릴 파일을 규칙(파일당 12MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"ko","featureList":["PDF 여러 개를 한 파일로 합치기","정해진 용량 이하로 PDF 줄이기","사진(JPG·PNG)을 A4 PDF로 만들기","쪽 순서 바꾸기와 돌리기","흑백 문서처럼 바꾸기","제출처 규칙에 맞는지 바로 확인","파일을 서버에 올리지 않음"],"image":"https://yomokit.com/assets/og-ko.png","publisher":{"@type":"Organization","@id":"https://yomokit.com/#org","name":"Yomokit","url":"https://yomokit.com/","logo":"https://yomokit.com/assets/logo.svg"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-26"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"미국 이민국(USCIS) 온라인 신청에 올리는 파일의 규칙은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"파일 하나는 12MB 이하, PDF 또는 JPG여야 하며 암호를 걸면 안 됩니다. 파일 수에는 제한이 없습니다. (출처: USCIS: Tips for filing forms online, 2026-12-26 확인)"}},{"@type":"Question","name":"파일이 한도보다 크면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다."}},{"@type":"Question","name":"파일이 어딘가에 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PDF 합치기·용량 줄이기","item":"https://yomokit.com/ko/pdf/"},{"@type":"ListItem","position":2,"name":"미국 이민국(USCIS) 온라인 신청","item":"https://yomokit.com/ko/pdf/us-uscis/"}]}</script>
+
+</head>
+<body class="has-tool">
+<a class="skip" href="#tool">도구로 바로 가기</a>
+<div class="lang-hint" id="lang-hint" data-for="en" hidden><div class="wrap"><span lang="en">This page is also available in English.</span><a href="../../../pdf/us-uscis/" lang="en" hreflang="en">View in English</a><button type="button" aria-label="Close">×</button></div></div><script>(function(){var h=document.getElementById('lang-hint');try{if(localStorage.getItem('yomokit-lang-hint'))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0};if(h.dataset.for==='ko'?ko(l[0]):!l.some(ko))h.hidden=false})()</script>
+<header class="site-head"><div class="wrap">
+<a class="logo" href="../../../ko/"><img src="../../../assets/logo.svg" alt="" width="26" height="26">Yomokit</a>
+<nav aria-label="Main">
+<a href="../../../ko/labels/">라벨</a>
+<a href="../../../ko/envelopes/">봉투</a>
+<a href="../../../ko/photo/">사진</a>
+<a href="../../../ko/pdf/" aria-current="true">PDF</a>
+<a href="../../../ko/events/">경조사</a>
+<a href="../../../ko/forms/">서류</a>
+<a href="../../../ko/calendar/">달력</a>
+</nav>
+<span class="head-tools"><button type="button" class="theme" id="theme" aria-label="밝은 화면 / 어두운 화면 전환" title="밝은 화면 / 어두운 화면 전환"><svg class="icon moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button><span class="lang"><a href="../../../pdf/us-uscis/" lang="en" hreflang="en">English</a></span></span>
+</div></header>
+<main>
+<div class="wrap hero"><p class="crumbs"><a href="../../../ko/">홈</a> › <a href="../../../ko/pdf/">PDF 합치기·용량 줄이기</a> › 미국 이민국(USCIS) 온라인 신청</p><h1>미국 이민국(USCIS) 온라인 신청: <span class="nb">용량·형식</span> 맞추기</h1><p>미국 이민국(USCIS) 온라인 신청 규칙(파일당 12MB 이하)에 맞는 파일을 만들고 통과 여부를 바로 보여 줍니다. 파일은 이 기기 밖으로 나가지 않습니다.</p></div>
+<div class="wrap"><nav class="subnav" aria-label="PDF 합치기·용량 줄이기"><a href="../../../ko/pdf/">제출 파일 맞추기</a><a href="../../../ko/pdf/merge/">PDF 합치기</a><a href="../../../ko/pdf/compress/">PDF 용량 줄이기</a><a href="../../../ko/pdf/jpg-to-pdf/">JPG를 PDF로</a></nav></div>
+<div class="wrap">
+<div class="tool submit-tool" id="tool" data-dest="us-uscis">
+<div class="panel">
+ <section class="step" aria-labelledby="s1"><h2 id="s1"><span class="n">1</span>어디에 내나요</h2>
+  <label for="dest">제출처 또는 할 일</label>
+  <select id="dest"></select>
+  <p class="rule-line" id="rule-line"></p>
+  <p class="hint" id="rule-note"></p>
+  <p class="hint" id="rule-source" hidden>출처: <a href="#" target="_blank" rel="noopener"></a> <span></span></p>
+  <div id="size-block" hidden>
+   <label for="size-num">용량 제한</label>
+   <div class="row tight size-row"><input type="number" id="size-num" min="0" step="any" inputmode="decimal"><select id="size-unit" aria-label="용량 제한"><option>MB</option><option>KB</option></select></div>
+   <div class="chips" style="margin-top:8px"><button type="button" class="chip" data-size="500KB">500 KB</button><button type="button" class="chip" data-size="1MB">1 MB</button><button type="button" class="chip" data-size="2MB">2 MB</button><button type="button" class="chip" data-size="5MB">5 MB</button><button type="button" class="chip" data-size="10MB">10 MB</button></div>
+   <p class="hint" id="size-hint"></p>
+  </div>
+  <div id="own-block" hidden>
+   <span class="label">만들 형식</span>
+   <label class="check"><input type="radio" name="out" id="out-pdf" checked>PDF</label>
+   <label class="check"><input type="radio" name="out" id="out-jpg">JPG 사진 (사진 한 장일 때)</label>
+   <label class="check" id="own-single-row"><input type="checkbox" id="own-single" checked>여러 파일을 한 파일로 합치기</label>
+  </div>
+ </section>
+
+ <section class="step work" aria-labelledby="s2"><h2 id="s2"><span class="n">2</span>파일 넣기</h2>
+  <div class="row tight">
+   <span class="btn primary file">파일 고르기<input type="file" id="files" multiple accept=".pdf,application/pdf,image/*,.heic,.heif" aria-label="파일 고르기"></span>
+   <button type="button" class="btn" id="sample">예시로 해보기</button>
+  </div>
+  <ul class="items" id="items"></ul>
+  <p class="hint">PDF와 사진(JPG·PNG)을 여러 개 넣을 수 있어요. 화면에 끌어다 놓거나 붙여 넣어도 됩니다.</p>
+  <p class="hint">파일은 이 기기 안에서만 처리되고 어디에도 올라가지 않습니다.</p>
+ </section>
+
+ <section class="step work" aria-labelledby="s3"><h2 id="s3"><span class="n">3</span>마무리</h2>
+  <div class="row">
+   <div><label for="paper">사진을 놓을 용지</label><select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">사진 모양 그대로</option></select></div>
+   <div><label for="mode">색</label><select id="mode"><option value="color">컬러 그대로</option><option value="gray">흑백</option><option value="doc">흑백 문서처럼 (배경을 하얗게)</option></select></div>
+  </div>
+  <label for="name">파일 이름</label>
+  <input type="text" id="name" autocomplete="off" spellcheck="false">
+  <p class="hint"><button type="button" class="btn link" id="copy-link">이 설정을 링크로 복사</button></p>
+ </section>
+</div>
+<section class="preview" aria-labelledby="pv">
+ <div class="preview-head work"><div class="preview-title"><strong id="pv">결과</strong><span id="summary" role="status"></span></div>
+  <div class="actions"><button type="button" class="btn primary" id="save" disabled>저장하기</button></div></div>
+ <div class="work">
+  <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+  <ul class="checks" id="checks"></ul>
+  <div class="notes" id="notes"></div>
+  <button type="button" class="btn" id="split" hidden></button>
+  <div class="parts" id="parts" hidden></div>
+  <div class="paper pages-box"><div class="pages" id="pages"></div>
+   <div class="empty" id="empty"><p>여기에 PDF나 사진을 끌어다 놓으세요</p><button type="button" class="btn primary" id="empty-open">파일 고르기</button><button type="button" class="btn" id="empty-sample">예시로 해보기</button></div></div>
+ </div>
+ <div id="photo-card" class="photo-card" hidden><strong>증명사진 파일은 사진 도구에서 만듭니다</strong><p>증명사진은 얼굴 위치와 픽셀 크기까지 맞춰야 해서, 규격이 들어 있는 사진 도구에서 만드는 것이 정확합니다.</p><a class="btn primary" id="photo-open" href="../../../ko/photo/">사진 도구에서 열기</a></div>
+</section>
+</div>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="boot">{"locale":"ko","strings":{"photoLine":"{w} × {h} 픽셀 · {size} 이하 · JPG","photoWhy":"사진 도구에 이 규격이 미리 들어 있습니다. 사진을 넣고 얼굴만 맞추면 픽셀과 용량에 맞는 파일로 저장됩니다.","fmtPdf":"PDF로 만들기","fmtPdfOnly":"PDF만 받음","fmtJpg":"JPG로 만들기","limitOne":"{size} 이하","limitEach":"파일 하나 {size} 이하","limitSmall":"읽을 수 있는 선에서 최대한 작게","limitNone":"용량 제한 없음","singleYes":"한 파일로 합치기","singleNo":"여러 파일 가능","nameRules":{"plain":"파일 이름은 한글·영문·숫자만","alnum":"파일 이름은 영문·숫자만","ascii":"파일 이름은 영문·숫자·빈칸·- _ 만"},"source":"공식 안내","checked":"{date} 확인","sizeHintCompress":"목표 용량을 적으세요. 비우면 읽을 수 있는 선에서 최대한 줄입니다.","sizeHintOwn":"제출 화면에 적힌 용량을 적으세요. 비우면 용량은 따지지 않습니다.","sizeHintAsk":"제출처마다 다르거나 공개되지 않은 값입니다. 제출 화면에 적힌 용량으로 바꾸세요.","errors":{"notpdf":"PDF 파일이 아니거나 내용이 비어 있어요.","encrypted":"암호나 편집 제한이 걸린 PDF는 열 수 없어요. 원래 프로그램에서 암호 없이 다시 저장해 주세요.","damaged":"파일이 손상돼서 읽을 수 없어요.","filter":"이 PDF는 지원하지 않는 방식으로 저장돼 있어요. 다른 프로그램에서 PDF로 다시 저장해 보세요.","heic":"아이폰 HEIC 사진은 이 브라우저에서 열 수 없어요. 아이폰 설정 > 카메라 > 포맷에서 ‘높은 호환성’을 고르거나, 사진을 JPG로 내보내 주세요.","image":"이 사진은 열 수 없어요. JPG나 PNG로 다시 저장해 보세요.","type":"PDF와 사진만 넣을 수 있어요. 워드·한글 문서는 그 프로그램에서 ‘PDF로 저장’한 뒤 넣어 주세요."},"defaultName":"제출서류","loading":"읽는 중…","itemPages":"{n}쪽","itemPhoto":"사진","up":"위로","down":"아래로","rotate":"돌리기","remove":"빼기","vEmpty":"파일을 넣으면 여기에서 통과 여부를 바로 보여 줍니다.","working":"만드는 중…","problems":{"empty":"넣은 파일 중 쓸 수 있는 것이 없어요.","jpgFromPdf":"JPG로 만들려면 사진을 넣어 주세요. PDF 쪽을 사진으로 바꾸는 기능은 없습니다.","jpgOne":"JPG는 사진 한 장만 됩니다. 사진을 하나만 남기거나 형식을 PDF로 바꾸세요.","failed":"파일을 만드는 중에 문제가 생겼어요. 파일을 하나씩 넣어 보면 어느 파일이 문제인지 알 수 있어요."},"vPass":"통과 ✓ 이대로 내면 됩니다","vFail":"아직 안 맞는 곳이 있어요","checks":{"format":"형식: {format}","size":"용량: {size} (한도 {max})","sizeFree":"용량: {size}","minSize":"최소 용량: {size} (최소 {min})","single":"한 파일: {pages}쪽","pages":"쪽수: {pages}쪽","name":"파일 이름 규칙에 맞음","noPassword":"암호 없음"},"checksBad":{"format":"형식: {format}은(는) 받지 않습니다","size":"용량: {size}, 한도 {max}를 넘습니다","minSize":"용량: {size}, 최소 {min}보다 작습니다","name":"파일 이름에 쓸 수 없는 글자가 있습니다"},"noteBefore":"원래 {from} → 지금 {to}","noteLevel":"용량을 맞추려고 사진과 스캔한 쪽을 {dpi}dpi 정도로 줄였어요. 글자로 들어 있는 글은 그대로입니다.","noteSmall":"읽을 수 있는 선(100dpi 정도)까지 줄였어요. 더 줄이려면 용량을 적어 주세요.","adviceText":"이 PDF는 대부분이 글자와 선이라 더 줄일 수 있는 부분이 거의 없어요. 파일을 나누어 내는 것이 방법입니다.","adviceSingle":"이곳은 한 파일만 받기 때문에 나눌 수 없어요. 꼭 필요한 쪽만 남기거나, 원본을 더 낮은 해상도로 다시 스캔해 보세요.","adviceName":"파일 이름을 ‘{name}’처럼 바꾸면 됩니다.","splitBtn":"{size} 이하 파일 여러 개로 나누기","splitDone":"{n}개로 나누었어요. 하나씩 저장하세요.","savePart":"{n}번 저장 ({pages}쪽, {size})","partOver":"{n}번은 한 쪽만으로도 한도를 넘어요. 그 쪽은 더 낮은 해상도로 다시 스캔해 보세요.","morePages":"외 {n}쪽","needFiles":"먼저 파일을 넣어 주세요.","saved":"{name} 저장됨 ({size})","sampleTitle1":"재직증명서","sampleTitle2":"통장사본","linkCopied":"링크를 복사했어요. 파일은 링크에 들어가지 않습니다.","copyLink":"이 링크를 복사하세요","linkApplied":"링크에 담긴 설정을 불러왔어요."},"toolUrl":"https://yomokit.com/ko/pdf/","photoUrl":"../../../ko/photo/","groups":[["quick","바로 하기"],["kr","국내 제출처"],["world","해외 제출처"],["photo","증명사진 파일 (사진 도구로 이동)"]],"dests":[{"id":"merge","group":"quick","name":"PDF 하나로 합치기","nameEn":"Merge into one PDF","single":true},{"id":"compress","group":"quick","name":"PDF 용량 줄이기","nameEn":"Make a PDF smaller","single":true,"askSize":true,"defaultMb":2},{"id":"jpg-to-pdf","group":"quick","name":"사진을 PDF로 만들기","nameEn":"Photos to PDF","single":true},{"id":"custom","group":"quick","name":"직접 정하기 (형식·용량)","nameEn":"Set my own rule (format, size)"},{"id":"kr-ecfs","group":"kr","name":"전자소송 (법원)","nameEn":"Korea e-court (전자소송) filing","maxMb":20,"single":false,"accept":["pdf","jpg","png"],"source":"https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2200000108157","sourceName":"민사소송 등에서의 전자문서 이용 등에 관한 업무처리지침 제3조","checked":"2026-12-26","note":{"ko":"파일 하나는 20MB 이하, 한 번에 내는 파일을 모두 합쳐 100MB 이하여야 합니다. 20MB가 넘으면 20MB 이하 파일로 나누어 내라고 정해져 있습니다. 문서는 A4 크기로 작성합니다.","en":"Each file must be 20 MB or less and all files filed together 100 MB or less; a larger document must be split into files of 20 MB or less. Documents are A4."}},{"id":"kr-saramin-resume","group":"kr","name":"사람인 이력서 파일 등록","nameEn":"Saramin resume file","maxMb":10,"single":true,"accept":["pdf","png","jpg"],"source":"https://www.saramin.co.kr/zf_user/help/help-word/view?idx=871","sourceName":"사람인 고객센터: 파일로 이력서 등록 기준","checked":"2026-12-26","note":{"ko":"파일은 1개, 10MB까지, PDF 또는 PNG·JPG·GIF만 받습니다. 워드·한글 문서는 PDF로 바꿔서 올려야 합니다.","en":"One file, up to 10 MB, PDF or PNG, JPG, GIF only. Word or Hangul documents have to be turned into PDF first."}},{"id":"kr-saramin-portfolio","group":"kr","name":"사람인 포트폴리오·기타 문서","nameEn":"Saramin portfolio and other documents","maxMb":50,"single":false,"source":"https://www.saramin.co.kr/zf_user/help/help-word/view?idx=301","sourceName":"사람인 고객센터: 포트폴리오 및 기타문서 등록","checked":"2026-12-26","note":{"ko":"파일 하나에 50MB까지, 모두 합쳐 200MB까지 올릴 수 있습니다.","en":"Up to 50 MB per file and 200 MB in all."}},{"id":"kr-jobkorea","group":"kr","name":"잡코리아 이력서 첨부파일","nameEn":"JobKorea resume attachments","maxMb":5,"single":false,"accept":["pdf","jpg","png"],"source":"https://www.jobkorea.co.kr/help/faq/user?searchWord=%EC%9D%B4%EB%A0%A5%EC%84%9C","sourceName":"잡코리아 고객센터 자주 묻는 질문","checked":"2026-12-26","note":{"ko":"파일 하나는 5MB 이내, 최대 30개, 모두 합쳐 100MB 이하입니다.","en":"Each file within 5 MB, up to 30 files, 100 MB in all."}},{"id":"kr-uwayapply","group":"kr","name":"유웨이어플라이 원서 서류 업로드","nameEn":"UWAY Apply (Korean university applications)","single":true,"askSize":true,"nameRule":{"chars":"plain"},"source":"https://www.uwayapply.com/board/faq.htm","sourceName":"유웨이어플라이 자주 묻는 질문","checked":"2026-12-26","note":{"ko":"파일 크기와 형식은 대학마다 모집요강에서 정하므로, 모집요강에 적힌 용량을 넣으세요. 공통으로 파일 이름에 특수문자나 띄어쓰기가 있으면 올라가지 않으니 영문이나 한글로만 지으라고 안내합니다.","en":"Size and format are set by each university in its admission guide, so type the limit from that guide. The portal's own help says a file name with special characters or spaces will not upload: use only Korean or English letters."}},{"id":"us-uscis","group":"world","name":"미국 이민국(USCIS) 온라인 신청","nameEn":"USCIS online filing (US immigration)","maxMb":12,"single":false,"accept":["pdf","jpg"],"source":"https://www.uscis.gov/file-online/tips-for-filing-forms-online","sourceName":"USCIS: Tips for filing forms online","checked":"2026-12-26","note":{"ko":"파일 하나는 12MB 이하, PDF 또는 JPG여야 하며 암호를 걸면 안 됩니다. 파일 수에는 제한이 없습니다.","en":"Each file 12 MB or less, PDF or JPG, and not password-protected. There is no limit on the number of files."}},{"id":"ca-ircc","group":"world","name":"캐나다 이민국(IRCC) 온라인 신청","nameEn":"Canada IRCC online application","maxMb":4,"single":true,"askSize":true,"accept":["pdf","jpg","png"],"source":"https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123","sourceName":"IRCC Help Centre: file size limits","checked":"2026-12-26","note":{"ko":"칸 하나에 파일 1개만 올릴 수 있어서 여러 장은 한 파일로 합쳐야 합니다. 용량 제한은 신청 경로마다 달라서 보안 계정 4MB, IRCC 포털 5MB이고, 신청 종류에 따라 2MB까지 낮습니다. 신청 화면에 적힌 값으로 바꾸세요.","en":"Each field takes one file, so several pages must be combined into one. The limit depends on the portal: 4 MB in the secure account, 5 MB in the IRCC Portal, and as low as 2 MB for some applications. Change it to the figure your form shows."}},{"id":"uk-visa","group":"world","name":"영국 비자 신청 증빙서류","nameEn":"UK visa application evidence (GOV.UK)","single":false,"askSize":true,"accept":["pdf","png","jpg"],"source":"https://www.gov.uk/guidance/uploading-evidence-as-part-of-your-visa-application","sourceName":"GOV.UK: Uploading evidence as part of your visa application","checked":"2026-12-26","note":{"ko":"스캔한 서류는 PDF·PNG·JPG로 올립니다. 공식 안내에 용량 제한은 적혀 있지 않습니다. 파일 이름은 ‘bank statement 2019’처럼 내용을 알 수 있게 지으라고 안내합니다.","en":"Scans may be PDF, PNG or JPG. The guidance states no size limit. It asks for descriptive file names, such as “bank statement 2019”."}},{"id":"uk-euss","group":"world","name":"영국 EU 정착 제도(EUSS) 거주 증빙","nameEn":"UK EU Settlement Scheme evidence","maxMb":6,"single":false,"source":"https://www.gov.uk/guidance/eu-settlement-scheme-evidence-of-uk-residence","sourceName":"GOV.UK: EU Settlement Scheme, evidence of UK residence","checked":"2026-12-26","note":{"ko":"서류 하나는 6MB 이하, 최대 10개까지 올릴 수 있습니다.","en":"Each document no more than 6 MB, and up to 10 documents."}},{"id":"nz-immigration","group":"world","name":"뉴질랜드 이민국 온라인 신청","nameEn":"Immigration New Zealand online","single":true,"askSize":true,"accept":["pdf"],"source":"https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/applying-online/uploading-documents-and-photos/file-formats-for-uploading-documents-and-photos/","sourceName":"Immigration New Zealand: file formats for uploading","checked":"2026-12-26","note":{"ko":"서류는 모두 PDF여야 하고, 여러 쪽짜리 서류(예: 4쪽 은행 거래내역)는 파일 4개가 아니라 한 파일로 올려야 합니다. 암호가 걸린 파일은 거절됩니다. 용량 제한은 서식마다 달라 신청 화면에 적힌 값을 넣으세요.","en":"Every document must be a PDF, and a document of several pages (such as a 4-page bank statement) must be one file, not four. Password-protected files are rejected. Size limits differ by form; type the one your form shows."}},{"id":"uk-ucas","group":"world","name":"영국 대학 지원(UCAS) 서류","nameEn":"UCAS application documents","maxMb":5,"single":false,"accept":["pdf","jpg","png"],"nameRule":{"chars":"alnum"},"source":"https://www.ucas.com/applying/applying-to-university/uploading-documents-to-your-application","sourceName":"UCAS: Uploading documents to your application","checked":"2026-12-26","note":{"ko":"서류 하나에 5MB까지, 모두 30개까지 올릴 수 있습니다. 파일 이름은 이름과 서류 이름을 영문 글자와 숫자로만 지으라고 안내합니다. 암호가 걸린 파일과 아이폰 HEIC 사진은 받지 않습니다.","en":"Up to 5 MB per document and 30 documents in all. Name files with your name and the document's name, in letters and numbers only. Password-protected files and HEIC photos are not accepted."}}],"photos":[{"id":"kr-passport","name":"여권","nameEn":"South Korea passport","file":{"w":413,"h":531,"maxKb":500},"source":"https://www.passport.go.kr/home/kor/contents.do?menuPos=32","sourceName":"외교부 여권안내","checked":"2026-12-22"},{"id":"kr-driver","name":"운전면허증","nameEn":"South Korea driver's licence","file":{"w":413,"h":531,"maxKb":500},"source":"https://www.safedriving.or.kr/commonManage/selectCommonPhotoRulePop.do","sourceName":"한국도로교통공단 안전운전 통합민원","checked":"2026-12-22"},{"id":"kr-suneung","name":"수능 원서","nameEn":"South Korea CSAT (Suneung) application","file":{"w":413,"h":531,"maxKb":500},"source":"https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/07/4a580487-f61a-43df-8675-ab378e391777.pdf","sourceName":"한국교육과정평가원 2027학년도 수능 시행세부계획","checked":"2026-12-22"},{"id":"kr-gongmuwon","name":"국가공무원 시험 원서","nameEn":"South Korea national civil service exam","file":{"w":137,"h":177,"maxKb":349},"source":"https://gongmuwon.gosi.kr/oprut/AppApAplfSbmsnAplfRcptGd.do","sourceName":"국가공무원 채용시스템 원서접수 안내","checked":"2026-12-22"},{"id":"kr-qnet","name":"큐넷 자격증 시험 원서","nameEn":"South Korea Q-Net qualification exams","file":{"w":350,"h":450,"maxKb":200},"source":"https://www.q-net.or.kr/rcv002.do?id=rcv002_licenseInfo&gSite=Q&gId=","sourceName":"큐넷 원서접수 안내","checked":"2026-12-22"},{"id":"uk-passport","name":"영국 여권","nameEn":"UK passport","file":{"w":700,"h":900,"maxKb":10000},"source":"https://www.gov.uk/photos-for-passports/photo-requirements","sourceName":"GOV.UK: Get a passport photo","checked":"2026-12-22"}]}</script></div>
+<div class="wrap prose">
+
+<h2>제출처별 규칙: 미국 이민국(USCIS) 온라인 신청</h2>
+<div class="table-scroll"><table class="chart rules"><tbody><tr><th scope="row">받는 형식</th><td>PDF, JPG</td></tr><tr><th scope="row">용량</th><td>파일 하나 12MB 이하</td></tr><tr><th scope="row">파일 수</th><td>여러 파일 가능</td></tr><tr><th scope="row">출처</th><td><a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" rel="noopener">USCIS: Tips for filing forms online</a> (2026-12-26 확인)</td></tr></tbody></table></div>
+<p class="hint">규칙은 바뀔 수 있습니다. 내기 전에 제출 화면의 안내를 한 번 더 확인하세요.</p>
+<h2>자주 묻는 질문</h2>
+<div class="faq"><details><summary><h3>미국 이민국(USCIS) 온라인 신청에 올리는 파일의 규칙은 무엇인가요?</h3></summary>
+<p>파일 하나는 12MB 이하, PDF 또는 JPG여야 하며 암호를 걸면 안 됩니다. 파일 수에는 제한이 없습니다. (출처: <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" rel="noopener">USCIS: Tips for filing forms online</a>, 2026-12-26 확인)</p></details>
+<details><summary><h3>파일이 한도보다 크면 어떻게 하나요?</h3></summary>
+<p>이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.</p></details>
+<details><summary><h3>파일이 어딘가에 올라가나요?</h3></summary>
+<p>아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.</p></details></div>
+<h2>다른 제출처</h2><ul class="cards"><li><a href="../../../ko/pdf/ca-ircc/"><strong>캐나다 이민국(IRCC) 온라인 신청</strong><span>4MB · 한 파일로 합치기</span></a></li><li><a href="../../../ko/pdf/uk-visa/"><strong>영국 비자 신청 증빙서류</strong><span>제출처마다 다르거나 공개되지 않은 값입니다</span></a></li><li><a href="../../../ko/pdf/uk-euss/"><strong>영국 EU 정착 제도(EUSS) 거주 증빙</strong><span>6MB</span></a></li><li><a href="../../../ko/pdf/nz-immigration/"><strong>뉴질랜드 이민국 온라인 신청</strong><span>한 파일로 합치기</span></a></li><li><a href="../../../ko/pdf/uk-ucas/"><strong>영국 대학 지원(UCAS) 서류</strong><span>5MB</span></a></li><li><a href="../../../ko/pdf/kr-ecfs/"><strong>전자소송 (법원)</strong><span>20MB</span></a></li></ul>
+<h2>다른 도구</h2><ul class="cards"><li><a href="../../../ko/photo/"><strong>증명사진·여권사진</strong><span>규격 크기와 용량에 맞춰 사진을 저장합니다.</span></a></li><li><a href="../../../ko/photo/reduce-size/"><strong>사진 용량 줄이기</strong><span>사진 한 장을 정해진 KB 이하로 줄입니다.</span></a></li><li><a href="../../../ko/forms/"><strong>서류 양식</strong><span>이력서·사직서·위임장을 채워 PDF로 저장합니다.</span></a></li></ul>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">
+<nav aria-label="Footer"><a href="../../../ko/">홈</a><a href="../../../ko/labels/">라벨 인쇄</a><a href="../../../ko/envelopes/">봉투 인쇄</a><a href="../../../ko/photo/">증명사진</a><a href="../../../ko/pdf/">PDF 합치기·용량 줄이기</a><a href="../../../ko/events/">경조사</a><a href="../../../ko/forms/">서류 양식</a><a href="../../../ko/calendar/">달력</a><a href="../../../ko/labels/alignment/">인쇄 밀림 해결</a><a href="../../../ko/labels/sizes/">라벨지 규격표</a><a href="../../../ko/about/">소개</a><a href="../../../ko/privacy/">개인정보</a></nav>
+<p>문의: <a href="mailto:agent0114chan@gmail.com">agent0114chan@gmail.com</a> · 수정 <time datetime="2026-12-26">2026-12-26</time></p>
+</div></footer>
+<script>(function(){var b=document.getElementById('theme');if(!b)return;b.addEventListener('click',function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('yomokit-theme',n)}catch(e){}})})();</script>
+<script>(function(){var h=document.getElementById('lang-hint');if(!h)return;var K='yomokit-lang-hint',off=function(){try{localStorage.setItem(K,'1')}catch(e){}};try{if(localStorage.getItem(K))return}catch(e){}var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(x){return String(x).toLowerCase()}),ko=function(x){return x.indexOf('ko')===0},want=h.dataset.for==='ko'?ko(l[0]):!l.some(ko);var a=document.querySelector('.lang a');if(a)a.addEventListener('click',off);if(!want)return;h.querySelector('a').addEventListener('click',off);h.querySelector('button').addEventListener('click',function(){off();h.hidden=true})})()</script>
+<div id="print-root" aria-hidden="true"></div><style id="print-style"></style>
+<script type="module" src="../../../assets/app/submit.js?v=ea27baa3"></script>
+</body>
+</html>

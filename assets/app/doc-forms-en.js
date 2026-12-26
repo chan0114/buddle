@@ -1,7 +1,7 @@
 // The paper forms (English): what to ask for each one and how the page is set.
 // Used by the site builder (to write the form) and by the tool (to draw the page), so it must not touch the page itself.
 // `v._dates` is 'mdy' (January 15, 2027) or 'dmy' (15 January 2027); day-first also switches to British spelling.
-import { CURRENCIES, amountWords, dateLong, formatMoney, parseAmount } from './money-en.js?v=41c4e230';
+import { CURRENCIES, amountWords, dateLong, formatMoney, parseAmount } from './money-en.js?v=ea27baa3';
 
 const s = (x) => String(x ?? '').trim();
 const linesOf = (x) => s(x).split('\n').map((l) => l.trim()).filter(Boolean);

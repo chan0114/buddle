@@ -1849,6 +1849,159 @@ A: Not every office accepts a photo online, and some publish only the printed si
 Q: How current are these sizes?
 A: Each row shows the date it was checked against the official page. Open the source before you apply; offices change their rules without notice.
 
+## Merge and Compress PDFs to Fit an Upload Limit, Free
+
+URL: https://yomokit.com/pdf/
+
+Merge PDFs, compress a PDF under 1, 2 or 5 MB, and turn photos into a PDF. Pick a portal such as USCIS, IRCC or UCAS and see whether your file passes its rules. Nothing is uploaded.
+
+Q: Are my PDFs uploaded anywhere?
+A: No. Reading, merging and compressing all happen inside the browser you are using. It keeps working with the internet switched off.
+
+Q: Does merging turn text into pictures?
+A: No. Pages are carried over as they are, so text stays text and can still be searched and copied.
+
+Q: The file will not go under the limit.
+A: A PDF that is mostly text has little to shrink. If the portal accepts several files, the Split button makes files under the limit.
+
+Q: Is 1 MB 1,000 KB or 1,024 KB?
+A: Sites count it differently. This tool uses the stricter reading, 1 MB = 1,000,000 bytes, so the file is under the limit whichever way it is measured.
+
+Q: Do iPhone photos (HEIC) work?
+A: They open in Safari but may not in Chrome or Edge. On the iPhone, Settings > Camera > Formats > Most Compatible makes the camera save JPG.
+
+## Merge PDF Files Free, Without Uploading
+
+URL: https://yomokit.com/pdf/merge/
+
+Combine several PDFs and photos into one PDF in the order you choose. Reorder and rotate; text stays text. Files are processed in your browser, never uploaded.
+
+Q: How many files can I merge?
+A: There is no set number. It is limited only by your device’s memory; a few hundred pages usually take seconds.
+
+Q: Is the merged file bigger than the originals?
+A: Usually a little smaller than their total, because unused thumbnails and old editing history are left out.
+
+Q: Can I leave out single pages?
+A: For now files can be added, removed, reordered and rotated as a whole. Removing a single page is not available.
+
+## Compress PDF to 1 MB, 2 MB or Any Size, Free
+
+URL: https://yomokit.com/pdf/compress/
+
+Make a PDF smaller than a size you choose. Text is kept sharp; only photos and scans are reduced. Shows the size before and after. Nothing is uploaded.
+
+Q: Does compressing make text blurry?
+A: No. Text and lines stay as they are; only photos and scanned images lose resolution. In a scan the text is part of the image, so the tool goes below 100 dpi only when it has to.
+
+Q: How much smaller will it get?
+A: PDFs made of scans or photos often shrink to between half and a tenth of their size. Text-only PDFs barely change.
+
+Q: Can I compress a password-protected PDF?
+A: No. PDFs with a password or editing restrictions are not opened. Save it again without a password first.
+
+## JPG to PDF Free: Several Photos into One PDF
+
+URL: https://yomokit.com/pdf/jpg-to-pdf/
+
+Turn JPG and PNG photos, such as phone photos of documents, into one PDF with a page per photo. Photos are turned upright automatically and can be cleaned up to look scanned.
+
+Q: My photo comes out sideways.
+A: The tool reads the direction the phone stored in the photo and turns it upright. If it is still sideways, use the ↻ button.
+
+Q: I want a smaller JPG, not a PDF.
+A: Choose “Set my own rule”, pick JPG and type the size. For an ID photo, use the photo tool, which knows the official sizes.
+
+## USCIS online filing (US immigration): Fit Files Under 12 MB
+
+URL: https://yomokit.com/pdf/us-uscis/
+
+Make files that meet the USCIS online filing (US immigration) upload rules (up to 12 MB per file) and see whether they pass. Merge and compress PDFs in your browser; nothing is uploaded.
+
+Q: What are the USCIS online filing (US immigration) file rules?
+A: Each file 12 MB or less, PDF or JPG, and not password-protected. There is no limit on the number of files. (Source: USCIS: Tips for filing forms online, checked 2026-12-26)
+
+Q: What if my file is over the limit?
+A: The tool lowers the quality of photos and scans until the file fits. If it is still too big, the Split button makes several files under the limit.
+
+Q: Are my files uploaded anywhere?
+A: No. Everything happens in this browser; you upload the saved file to the portal yourself.
+
+## Canada IRCC online application: Fit Files Under 4 MB
+
+URL: https://yomokit.com/pdf/ca-ircc/
+
+Make files that meet the Canada IRCC online application upload rules (up to 4 MB, one file) and see whether they pass. Merge and compress PDFs in your browser; nothing is uploaded.
+
+Q: What are the Canada IRCC online application file rules?
+A: Each field takes one file, so several pages must be combined into one. The limit depends on the portal: 4 MB in the secure account, 5 MB in the IRCC Portal, and as low as 2 MB for some applications. Change it to the figure your form shows. (Source: IRCC Help Centre: file size limits, checked 2026-12-26)
+
+Q: What if my file is over the limit?
+A: The tool lowers the quality of photos and scans until the file fits. If it is mostly text and will not shrink, keep only the pages needed.
+
+Q: Are my files uploaded anywhere?
+A: No. Everything happens in this browser; you upload the saved file to the portal yourself.
+
+## UK visa application evidence (GOV.UK): Fit Files
+
+URL: https://yomokit.com/pdf/uk-visa/
+
+Make files that meet the UK visa application evidence (GOV.UK) upload rules and see whether they pass. Merge and compress PDFs in your browser; nothing is uploaded.
+
+Q: What are the UK visa application evidence (GOV.UK) file rules?
+A: Scans may be PDF, PNG or JPG. The guidance states no size limit. It asks for descriptive file names, such as “bank statement 2019”. (Source: GOV.UK: Uploading evidence as part of your visa application, checked 2026-12-26)
+
+Q: What if my file is over the limit?
+A: The tool lowers the quality of photos and scans until the file fits. If it is still too big, the Split button makes several files under the limit.
+
+Q: Are my files uploaded anywhere?
+A: No. Everything happens in this browser; you upload the saved file to the portal yourself.
+
+## UK EU Settlement Scheme evidence: Fit Files Under 6 MB
+
+URL: https://yomokit.com/pdf/uk-euss/
+
+Make files that meet the UK EU Settlement Scheme evidence upload rules (up to 6 MB per file) and see whether they pass. Merge and compress PDFs in your browser; nothing is uploaded.
+
+Q: What are the UK EU Settlement Scheme evidence file rules?
+A: Each document no more than 6 MB, and up to 10 documents. (Source: GOV.UK: EU Settlement Scheme, evidence of UK residence, checked 2026-12-26)
+
+Q: What if my file is over the limit?
+A: The tool lowers the quality of photos and scans until the file fits. If it is still too big, the Split button makes several files under the limit.
+
+Q: Are my files uploaded anywhere?
+A: No. Everything happens in this browser; you upload the saved file to the portal yourself.
+
+## Immigration New Zealand online: Fit Files
+
+URL: https://yomokit.com/pdf/nz-immigration/
+
+Make files that meet the Immigration New Zealand online upload rules (PDF only, one file) and see whether they pass. Merge and compress PDFs in your browser; nothing is uploaded.
+
+Q: What are the Immigration New Zealand online file rules?
+A: Every document must be a PDF, and a document of several pages (such as a 4-page bank statement) must be one file, not four. Password-protected files are rejected. Size limits differ by form; type the one your form shows. (Source: Immigration New Zealand: file formats for uploading, checked 2026-12-26)
+
+Q: What if my file is over the limit?
+A: The tool lowers the quality of photos and scans until the file fits. If it is mostly text and will not shrink, keep only the pages needed.
+
+Q: Are my files uploaded anywhere?
+A: No. Everything happens in this browser; you upload the saved file to the portal yourself.
+
+## UCAS application documents: Fit Files Under 5 MB
+
+URL: https://yomokit.com/pdf/uk-ucas/
+
+Make files that meet the UCAS application documents upload rules (up to 5 MB per file, file-name rule) and see whether they pass. Merge and compress PDFs in your browser; nothing is uploaded.
+
+Q: What are the UCAS application documents file rules?
+A: Up to 5 MB per document and 30 documents in all. Name files with your name and the document's name, in letters and numbers only. Password-protected files and HEIC photos are not accepted. (Source: UCAS: Uploading documents to your application, checked 2026-12-26)
+
+Q: What if my file is over the limit?
+A: The tool lowers the quality of photos and scans until the file fits. If it is still too big, the Split button makes several files under the limit.
+
+Q: Are my files uploaded anywhere?
+A: No. Everything happens in this browser; you upload the saved file to the portal yourself.
+
 ## Free Printable Forms: Resume, Invoice, Resignation Letter
 
 URL: https://yomokit.com/forms/
@@ -2897,6 +3050,234 @@ A: 온라인으로 사진을 받지 않거나 종이 사진 크기만 공개한 
 
 Q: 이 규격은 최신인가요?
 A: 줄마다 공식 안내에서 확인한 날짜를 적었습니다. 규격은 예고 없이 바뀔 수 있으니 제출 전에 출처를 확인하세요.
+
+## PDF 합치기·용량 줄이기 무료, 제출처 규칙에 맞춰 한 번에
+
+URL: https://yomokit.com/ko/pdf/
+
+PDF 여러 개를 합치고, 정해진 용량 이하로 줄이고, 사진을 A4 PDF로 만듭니다. 전자소송·사람인·잡코리아·미국 이민국 등 제출처를 고르면 그 규칙에 맞는지 바로 보여 줍니다. 파일은 올라가지 않습니다.
+
+Q: PDF 파일이 어딘가에 올라가나요?
+A: 아니요. 파일을 읽고 합치고 줄이는 일은 모두 지금 보고 있는 브라우저 안에서 일어납니다. 인터넷을 끊어도 동작합니다.
+
+Q: PDF를 합치면 글자가 그림으로 바뀌나요?
+A: 아니요. 원래 PDF의 쪽을 그대로 옮겨 붙이므로 글자는 글자로 남고, 검색과 복사도 그대로 됩니다.
+
+Q: 용량이 한도 아래로 안 내려가요.
+A: 글자 위주의 PDF는 줄일 부분이 거의 없습니다. 여러 파일을 받는 제출처라면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.
+
+Q: 1MB는 1,000KB인가요, 1,024KB인가요?
+A: 사이트마다 다르게 셉니다. 이 도구는 더 엄격한 쪽인 1MB = 1,000,000바이트로 계산해서, 어느 방식으로 재도 한도를 넘지 않게 합니다.
+
+Q: 아이폰 사진(HEIC)도 되나요?
+A: 사파리에서는 열리지만 크롬 등에서는 열리지 않을 수 있습니다. 아이폰 설정 > 카메라 > 포맷에서 ‘높은 호환성’을 고르면 JPG로 찍힙니다.
+
+## PDF 합치기 무료, 설치 없이 여러 파일을 하나로
+
+URL: https://yomokit.com/ko/pdf/merge/
+
+PDF 여러 개와 사진을 순서대로 한 파일로 합칩니다. 쪽 순서 바꾸기와 돌리기가 되고, 글자는 그대로 남습니다. 파일은 올라가지 않고 브라우저에서 처리됩니다.
+
+Q: 몇 개까지 합칠 수 있나요?
+A: 정해진 개수는 없습니다. 기기의 메모리가 허락하는 만큼 넣을 수 있고, 보통 수백 쪽도 몇 초면 끝납니다.
+
+Q: 합치면 원래 파일보다 커지나요?
+A: 대개 합친 파일들의 합보다 조금 작습니다. 쓰지 않는 미리보기 그림과 예전 편집 기록이 빠지기 때문입니다.
+
+Q: 특정 쪽만 빼고 합칠 수 있나요?
+A: 지금은 파일 단위로 넣고 빼고 돌릴 수 있습니다. 쪽 하나만 빼는 기능은 없습니다.
+
+## PDF 용량 줄이기 무료, 원하는 MB 이하로 맞추기
+
+URL: https://yomokit.com/ko/pdf/compress/
+
+PDF를 1MB, 2MB, 5MB처럼 정한 용량 이하로 줄입니다. 글자는 그대로 두고 사진과 스캔 그림만 줄여서 선명함을 지킵니다. 파일은 올라가지 않습니다.
+
+Q: 용량을 줄이면 글자가 흐려지나요?
+A: 아니요. 글자와 선은 원래대로 두고 사진과 스캔 그림의 해상도만 낮춥니다. 스캔 문서는 글자도 그림이라, 100dpi 아래로 내려가면 작은 글자가 흐려질 수 있어 그 아래로는 꼭 필요할 때만 내려갑니다.
+
+Q: 얼마나 줄어드나요?
+A: 스캔·사진 위주의 PDF는 보통 절반에서 10분의 1까지 줄어듭니다. 글자 위주의 PDF는 거의 줄지 않습니다.
+
+Q: 암호가 걸린 PDF도 줄일 수 있나요?
+A: 아니요. 암호나 편집 제한이 걸린 PDF는 열지 않습니다. 만든 프로그램에서 암호 없이 다시 저장한 뒤 넣어 주세요.
+
+## JPG PDF 변환 무료, 사진 여러 장을 A4 PDF 하나로
+
+URL: https://yomokit.com/ko/pdf/jpg-to-pdf/
+
+휴대폰으로 찍은 서류 사진, JPG·PNG 여러 장을 A4 PDF 한 파일로 만듭니다. 사진 방향은 자동으로 맞추고, 흑백 문서처럼 깔끔하게 바꿀 수도 있습니다.
+
+Q: 사진이 옆으로 누워서 들어가요.
+A: 휴대폰이 사진에 적어 둔 방향을 읽어서 자동으로 세웁니다. 그래도 누워 있으면 ↻ 버튼으로 돌리세요.
+
+Q: 사진 한 장을 JPG 그대로 용량만 줄이고 싶어요.
+A: ‘직접 정하기’에서 형식을 JPG로 고르고 용량을 적으면 됩니다. 증명사진이라면 사진 도구에서 규격에 맞춰 만드세요.
+
+## 전자소송 (법원): 20MB 이하 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/kr-ecfs/
+
+전자소송 (법원)에 올릴 파일을 규칙(파일당 20MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 전자소송 (법원)에 올리는 파일의 규칙은 무엇인가요?
+A: 파일 하나는 20MB 이하, 한 번에 내는 파일을 모두 합쳐 100MB 이하여야 합니다. 20MB가 넘으면 20MB 이하 파일로 나누어 내라고 정해져 있습니다. 문서는 A4 크기로 작성합니다. (출처: 민사소송 등에서의 전자문서 이용 등에 관한 업무처리지침 제3조, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 사람인 이력서 파일 등록: 10MB 이하 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/kr-saramin-resume/
+
+사람인 이력서 파일 등록에 올릴 파일을 규칙(10MB 이하, 한 파일로)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 사람인 이력서 파일 등록에 올리는 파일의 규칙은 무엇인가요?
+A: 파일은 1개, 10MB까지, PDF 또는 PNG·JPG·GIF만 받습니다. 워드·한글 문서는 PDF로 바꿔서 올려야 합니다. (출처: 사람인 고객센터: 파일로 이력서 등록 기준, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 글자 위주의 PDF라 더 줄지 않으면, 꼭 필요한 쪽만 남겨 주세요.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 사람인 포트폴리오·기타 문서: 50MB 이하 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/kr-saramin-portfolio/
+
+사람인 포트폴리오·기타 문서에 올릴 파일을 규칙(파일당 50MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 사람인 포트폴리오·기타 문서에 올리는 파일의 규칙은 무엇인가요?
+A: 파일 하나에 50MB까지, 모두 합쳐 200MB까지 올릴 수 있습니다. (출처: 사람인 고객센터: 포트폴리오 및 기타문서 등록, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 잡코리아 이력서 첨부파일: 5MB 이하 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/kr-jobkorea/
+
+잡코리아 이력서 첨부파일에 올릴 파일을 규칙(파일당 5MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 잡코리아 이력서 첨부파일에 올리는 파일의 규칙은 무엇인가요?
+A: 파일 하나는 5MB 이내, 최대 30개, 모두 합쳐 100MB 이하입니다. (출처: 잡코리아 고객센터 자주 묻는 질문, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 유웨이어플라이 원서 서류 업로드: 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/kr-uwayapply/
+
+유웨이어플라이 원서 서류 업로드에 올릴 파일을 규칙(한 파일로, 파일 이름 규칙)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 유웨이어플라이 원서 서류 업로드에 올리는 파일의 규칙은 무엇인가요?
+A: 파일 크기와 형식은 대학마다 모집요강에서 정하므로, 모집요강에 적힌 용량을 넣으세요. 공통으로 파일 이름에 특수문자나 띄어쓰기가 있으면 올라가지 않으니 영문이나 한글로만 지으라고 안내합니다. (출처: 유웨이어플라이 자주 묻는 질문, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 글자 위주의 PDF라 더 줄지 않으면, 꼭 필요한 쪽만 남겨 주세요.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 미국 이민국(USCIS) 온라인 신청: 12MB 이하 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/us-uscis/
+
+미국 이민국(USCIS) 온라인 신청에 올릴 파일을 규칙(파일당 12MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 미국 이민국(USCIS) 온라인 신청에 올리는 파일의 규칙은 무엇인가요?
+A: 파일 하나는 12MB 이하, PDF 또는 JPG여야 하며 암호를 걸면 안 됩니다. 파일 수에는 제한이 없습니다. (출처: USCIS: Tips for filing forms online, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 캐나다 이민국(IRCC) 온라인 신청: 4MB 이하 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/ca-ircc/
+
+캐나다 이민국(IRCC) 온라인 신청에 올릴 파일을 규칙(4MB 이하, 한 파일로)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 캐나다 이민국(IRCC) 온라인 신청에 올리는 파일의 규칙은 무엇인가요?
+A: 칸 하나에 파일 1개만 올릴 수 있어서 여러 장은 한 파일로 합쳐야 합니다. 용량 제한은 신청 경로마다 달라서 보안 계정 4MB, IRCC 포털 5MB이고, 신청 종류에 따라 2MB까지 낮습니다. 신청 화면에 적힌 값으로 바꾸세요. (출처: IRCC Help Centre: file size limits, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 글자 위주의 PDF라 더 줄지 않으면, 꼭 필요한 쪽만 남겨 주세요.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 영국 비자 신청 증빙서류: 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/uk-visa/
+
+영국 비자 신청 증빙서류에 올릴 파일을 규칙에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 영국 비자 신청 증빙서류에 올리는 파일의 규칙은 무엇인가요?
+A: 스캔한 서류는 PDF·PNG·JPG로 올립니다. 공식 안내에 용량 제한은 적혀 있지 않습니다. 파일 이름은 ‘bank statement 2019’처럼 내용을 알 수 있게 지으라고 안내합니다. (출처: GOV.UK: Uploading evidence as part of your visa application, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 영국 EU 정착 제도(EUSS) 거주 증빙: 6MB 이하 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/uk-euss/
+
+영국 EU 정착 제도(EUSS) 거주 증빙에 올릴 파일을 규칙(파일당 6MB 이하)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 영국 EU 정착 제도(EUSS) 거주 증빙에 올리는 파일의 규칙은 무엇인가요?
+A: 서류 하나는 6MB 이하, 최대 10개까지 올릴 수 있습니다. (출처: GOV.UK: EU Settlement Scheme, evidence of UK residence, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 뉴질랜드 이민국 온라인 신청: 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/nz-immigration/
+
+뉴질랜드 이민국 온라인 신청에 올릴 파일을 규칙(PDF만, 한 파일로)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 뉴질랜드 이민국 온라인 신청에 올리는 파일의 규칙은 무엇인가요?
+A: 서류는 모두 PDF여야 하고, 여러 쪽짜리 서류(예: 4쪽 은행 거래내역)는 파일 4개가 아니라 한 파일로 올려야 합니다. 암호가 걸린 파일은 거절됩니다. 용량 제한은 서식마다 달라 신청 화면에 적힌 값을 넣으세요. (출처: Immigration New Zealand: file formats for uploading, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 글자 위주의 PDF라 더 줄지 않으면, 꼭 필요한 쪽만 남겨 주세요.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
+
+## 영국 대학 지원(UCAS) 서류: 5MB 이하 제출 파일 만들기
+
+URL: https://yomokit.com/ko/pdf/uk-ucas/
+
+영국 대학 지원(UCAS) 서류에 올릴 파일을 규칙(파일당 5MB 이하, 파일 이름 규칙)에 맞게 만들고 통과 여부를 보여 줍니다. PDF 합치기와 용량 줄이기가 되고, 파일은 올라가지 않습니다.
+
+Q: 영국 대학 지원(UCAS) 서류에 올리는 파일의 규칙은 무엇인가요?
+A: 서류 하나에 5MB까지, 모두 30개까지 올릴 수 있습니다. 파일 이름은 이름과 서류 이름을 영문 글자와 숫자로만 지으라고 안내합니다. 암호가 걸린 파일과 아이폰 HEIC 사진은 받지 않습니다. (출처: UCAS: Uploading documents to your application, 2026-12-26 확인)
+
+Q: 파일이 한도보다 크면 어떻게 하나요?
+A: 이 도구가 사진과 스캔 그림의 화질을 한도에 맞게 낮춥니다. 그래도 크면 ‘나누기’ 버튼으로 한도 이하 파일 여러 개로 나눌 수 있습니다.
+
+Q: 파일이 어딘가에 올라가나요?
+A: 아니요. 모든 처리는 이 브라우저 안에서 일어나며, 저장한 파일을 직접 제출처에 올리면 됩니다.
 
 ## 경조사 봉투 쓰는 법과 지방 만들기 (무료)
 

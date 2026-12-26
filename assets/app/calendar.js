@@ -1,8 +1,8 @@
 // The calendar maker: choose a year and month, see the page, print it or save it as a PDF.
-import { $, toast, busy, pageCanvas, printPages, savePdf, fitPreview, measurer, debounced } from './out.js?v=41c4e230';
-import { A4, FACES, PAPERS, paintOps } from './paper.js?v=41c4e230';
-import { countryHere, letterHere } from './region.js?v=41c4e230';
-import { holidayLines, marksOf, monthPage, parseEvents, yearPage } from './calendar-core.js?v=41c4e230';
+import { $, toast, busy, pageCanvas, printPages, savePdf, fitPreview, measurer, debounced } from './out.js?v=ea27baa3';
+import { A4, FACES, PAPERS, paintOps } from './paper.js?v=ea27baa3';
+import { countryHere, letterHere } from './region.js?v=ea27baa3';
+import { holidayLines, marksOf, monthPage, parseEvents, yearPage } from './calendar-core.js?v=ea27baa3';
 
 const boot = JSON.parse($('boot').textContent);
 const t = (k) => boot.strings[k] || k;

@@ -1,15 +1,15 @@
 // The envelope tool's screen: reads the form, keeps a preview up to date, prints and makes the PDF.
-import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=41c4e230';
-import { letterHere } from './region.js?v=41c4e230';
-import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=41c4e230';
-import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=41c4e230';
-import { readXlsx, decodeText } from './xlsx.js?v=41c4e230';
-import { grayPixels, rgbPixels } from './render.js?v=41c4e230';
-import { wireLists } from './lists.js?v=41c4e230';
-import { pictureFromFile, keptLogo, keepLogo, loadKept } from './logo.js?v=41c4e230';
-import { PdfWriter } from './pdf.js?v=41c4e230';
-import { parseLink, buildLink } from './link.js?v=41c4e230';
-import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=41c4e230';
+import { envelopePoints, checkEnvelope, defaultAddressSize, pageSize, foldSheet, PAPERS } from './envelope-layout.js?v=ea27baa3';
+import { letterHere } from './region.js?v=ea27baa3';
+import { drawEnvelope, drawFoldSheet } from './envelope-draw.js?v=ea27baa3';
+import { parseTable, guessHeader, columnNames, autoTemplate, fillTemplate, restoreZipZeros, roleOf } from './data.js?v=ea27baa3';
+import { readXlsx, decodeText } from './xlsx.js?v=ea27baa3';
+import { grayPixels, rgbPixels } from './render.js?v=ea27baa3';
+import { wireLists } from './lists.js?v=ea27baa3';
+import { pictureFromFile, keptLogo, keepLogo, loadKept } from './logo.js?v=ea27baa3';
+import { PdfWriter } from './pdf.js?v=ea27baa3';
+import { parseLink, buildLink } from './link.js?v=ea27baa3';
+import { carryOnLanguageSwitch, takeCarried } from './carry.js?v=ea27baa3';
 
 const boot = JSON.parse(document.getElementById('boot').textContent);
 const T = boot.strings;

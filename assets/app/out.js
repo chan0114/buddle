@@ -1,6 +1,6 @@
 // What the newer tools share: finding elements, a short message, printing pages and saving them as a PDF.
-import { PdfWriter } from './pdf.js?v=41c4e230';
-import { grayPixels, rgbPixels } from './render.js?v=41c4e230';
+import { PdfWriter } from './pdf.js?v=ea27baa3';
+import { grayPixels, rgbPixels } from './render.js?v=ea27baa3';
 
 export const $ = (id) => document.getElementById(id);
 export const PRINT_DPI = 300;

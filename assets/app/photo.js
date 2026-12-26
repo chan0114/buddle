@@ -1,7 +1,7 @@
 // The ID photo tool: open a picture, place the face inside the frame of the chosen document, then save a file of the
 // exact pixel size and weight, or a sheet of copies to print. The picture is read and drawn in this browser only.
-import { PAPERS, PRINT_DPI, MM_PER_IN, MAX_ZOOM, pxOf, baseScale, minZoom, clampView, startView, panView, sourceAcross, drawPlan, guideOf, sheetLayout, filePixels, parsePixels, kbToBytes, fitBytes, setJpegDpi, resolvePurpose, customPhoto } from './photo-layout.js?v=41c4e230';
-import { parseLink, buildLink } from './link.js?v=41c4e230';
+import { PAPERS, PRINT_DPI, MM_PER_IN, MAX_ZOOM, pxOf, baseScale, minZoom, clampView, startView, panView, sourceAcross, drawPlan, guideOf, sheetLayout, filePixels, parsePixels, kbToBytes, fitBytes, setJpegDpi, resolvePurpose, customPhoto } from './photo-layout.js?v=ea27baa3';
+import { parseLink, buildLink } from './link.js?v=ea27baa3';
 
 const $ = (id) => document.getElementById(id);
 const root = $('tool');

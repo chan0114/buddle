@@ -1,0 +1,214 @@
+{
+ "about": "Upload rules of the portals built into the Yomokit upload helper. maxBytesPerFile counts 1 MB as 1,000,000 bytes. A portal whose limit differs by form, or is not published, has maxBytesPerFile null. Every rule was read on the source page on the date given.",
+ "tool": "https://yomokit.com/pdf/",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Yomokit, https://yomokit.com/",
+ "updated": "2026-12-26",
+ "portals": [
+  {
+   "id": "kr-ecfs",
+   "name": "Korea e-court (전자소송) filing",
+   "nameKorean": "전자소송 (법원)",
+   "maxBytesPerFile": 20000000,
+   "typicalMaxBytes": null,
+   "accepts": [
+    "pdf",
+    "jpg",
+    "png"
+   ],
+   "oneFile": false,
+   "fileName": null,
+   "rule": "Each file must be 20 MB or less and all files filed together 100 MB or less; a larger document must be split into files of 20 MB or less. Documents are A4.",
+   "source": "https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2200000108157",
+   "sourceName": "민사소송 등에서의 전자문서 이용 등에 관한 업무처리지침 제3조",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/ko/pdf/kr-ecfs/",
+   "open": "https://yomokit.com/pdf/#for=kr-ecfs"
+  },
+  {
+   "id": "kr-saramin-resume",
+   "name": "Saramin resume file",
+   "nameKorean": "사람인 이력서 파일 등록",
+   "maxBytesPerFile": 10000000,
+   "typicalMaxBytes": null,
+   "accepts": [
+    "pdf",
+    "png",
+    "jpg"
+   ],
+   "oneFile": true,
+   "fileName": null,
+   "rule": "One file, up to 10 MB, PDF or PNG, JPG, GIF only. Word or Hangul documents have to be turned into PDF first.",
+   "source": "https://www.saramin.co.kr/zf_user/help/help-word/view?idx=871",
+   "sourceName": "사람인 고객센터: 파일로 이력서 등록 기준",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/ko/pdf/kr-saramin-resume/",
+   "open": "https://yomokit.com/pdf/#for=kr-saramin-resume"
+  },
+  {
+   "id": "kr-saramin-portfolio",
+   "name": "Saramin portfolio and other documents",
+   "nameKorean": "사람인 포트폴리오·기타 문서",
+   "maxBytesPerFile": 50000000,
+   "typicalMaxBytes": null,
+   "accepts": null,
+   "oneFile": false,
+   "fileName": null,
+   "rule": "Up to 50 MB per file and 200 MB in all.",
+   "source": "https://www.saramin.co.kr/zf_user/help/help-word/view?idx=301",
+   "sourceName": "사람인 고객센터: 포트폴리오 및 기타문서 등록",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/ko/pdf/kr-saramin-portfolio/",
+   "open": "https://yomokit.com/pdf/#for=kr-saramin-portfolio"
+  },
+  {
+   "id": "kr-jobkorea",
+   "name": "JobKorea resume attachments",
+   "nameKorean": "잡코리아 이력서 첨부파일",
+   "maxBytesPerFile": 5000000,
+   "typicalMaxBytes": null,
+   "accepts": [
+    "pdf",
+    "jpg",
+    "png"
+   ],
+   "oneFile": false,
+   "fileName": null,
+   "rule": "Each file within 5 MB, up to 30 files, 100 MB in all.",
+   "source": "https://www.jobkorea.co.kr/help/faq/user?searchWord=%EC%9D%B4%EB%A0%A5%EC%84%9C",
+   "sourceName": "잡코리아 고객센터 자주 묻는 질문",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/ko/pdf/kr-jobkorea/",
+   "open": "https://yomokit.com/pdf/#for=kr-jobkorea"
+  },
+  {
+   "id": "kr-uwayapply",
+   "name": "UWAY Apply (Korean university applications)",
+   "nameKorean": "유웨이어플라이 원서 서류 업로드",
+   "maxBytesPerFile": null,
+   "typicalMaxBytes": null,
+   "accepts": null,
+   "oneFile": true,
+   "fileName": "file name in letters and digits only",
+   "rule": "Size and format are set by each university in its admission guide, so type the limit from that guide. The portal's own help says a file name with special characters or spaces will not upload: use only Korean or English letters.",
+   "source": "https://www.uwayapply.com/board/faq.htm",
+   "sourceName": "유웨이어플라이 자주 묻는 질문",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/ko/pdf/kr-uwayapply/",
+   "open": "https://yomokit.com/pdf/#for=kr-uwayapply"
+  },
+  {
+   "id": "us-uscis",
+   "name": "USCIS online filing (US immigration)",
+   "nameKorean": "미국 이민국(USCIS) 온라인 신청",
+   "maxBytesPerFile": 12000000,
+   "typicalMaxBytes": null,
+   "accepts": [
+    "pdf",
+    "jpg"
+   ],
+   "oneFile": false,
+   "fileName": null,
+   "rule": "Each file 12 MB or less, PDF or JPG, and not password-protected. There is no limit on the number of files.",
+   "source": "https://www.uscis.gov/file-online/tips-for-filing-forms-online",
+   "sourceName": "USCIS: Tips for filing forms online",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/pdf/us-uscis/",
+   "open": "https://yomokit.com/pdf/#for=us-uscis"
+  },
+  {
+   "id": "ca-ircc",
+   "name": "Canada IRCC online application",
+   "nameKorean": "캐나다 이민국(IRCC) 온라인 신청",
+   "maxBytesPerFile": null,
+   "typicalMaxBytes": 4000000,
+   "accepts": [
+    "pdf",
+    "jpg",
+    "png"
+   ],
+   "oneFile": true,
+   "fileName": null,
+   "rule": "Each field takes one file, so several pages must be combined into one. The limit depends on the portal: 4 MB in the secure account, 5 MB in the IRCC Portal, and as low as 2 MB for some applications. Change it to the figure your form shows.",
+   "source": "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123",
+   "sourceName": "IRCC Help Centre: file size limits",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/pdf/ca-ircc/",
+   "open": "https://yomokit.com/pdf/#for=ca-ircc"
+  },
+  {
+   "id": "uk-visa",
+   "name": "UK visa application evidence (GOV.UK)",
+   "nameKorean": "영국 비자 신청 증빙서류",
+   "maxBytesPerFile": null,
+   "typicalMaxBytes": null,
+   "accepts": [
+    "pdf",
+    "png",
+    "jpg"
+   ],
+   "oneFile": false,
+   "fileName": null,
+   "rule": "Scans may be PDF, PNG or JPG. The guidance states no size limit. It asks for descriptive file names, such as “bank statement 2019”.",
+   "source": "https://www.gov.uk/guidance/uploading-evidence-as-part-of-your-visa-application",
+   "sourceName": "GOV.UK: Uploading evidence as part of your visa application",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/pdf/uk-visa/",
+   "open": "https://yomokit.com/pdf/#for=uk-visa"
+  },
+  {
+   "id": "uk-euss",
+   "name": "UK EU Settlement Scheme evidence",
+   "nameKorean": "영국 EU 정착 제도(EUSS) 거주 증빙",
+   "maxBytesPerFile": 6000000,
+   "typicalMaxBytes": null,
+   "accepts": null,
+   "oneFile": false,
+   "fileName": null,
+   "rule": "Each document no more than 6 MB, and up to 10 documents.",
+   "source": "https://www.gov.uk/guidance/eu-settlement-scheme-evidence-of-uk-residence",
+   "sourceName": "GOV.UK: EU Settlement Scheme, evidence of UK residence",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/pdf/uk-euss/",
+   "open": "https://yomokit.com/pdf/#for=uk-euss"
+  },
+  {
+   "id": "nz-immigration",
+   "name": "Immigration New Zealand online",
+   "nameKorean": "뉴질랜드 이민국 온라인 신청",
+   "maxBytesPerFile": null,
+   "typicalMaxBytes": null,
+   "accepts": [
+    "pdf"
+   ],
+   "oneFile": true,
+   "fileName": null,
+   "rule": "Every document must be a PDF, and a document of several pages (such as a 4-page bank statement) must be one file, not four. Password-protected files are rejected. Size limits differ by form; type the one your form shows.",
+   "source": "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/applying-online/uploading-documents-and-photos/file-formats-for-uploading-documents-and-photos/",
+   "sourceName": "Immigration New Zealand: file formats for uploading",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/pdf/nz-immigration/",
+   "open": "https://yomokit.com/pdf/#for=nz-immigration"
+  },
+  {
+   "id": "uk-ucas",
+   "name": "UCAS application documents",
+   "nameKorean": "영국 대학 지원(UCAS) 서류",
+   "maxBytesPerFile": 5000000,
+   "typicalMaxBytes": null,
+   "accepts": [
+    "pdf",
+    "jpg",
+    "png"
+   ],
+   "oneFile": false,
+   "fileName": "file name in English letters and digits only",
+   "rule": "Up to 5 MB per document and 30 documents in all. Name files with your name and the document's name, in letters and numbers only. Password-protected files and HEIC photos are not accepted.",
+   "source": "https://www.ucas.com/applying/applying-to-university/uploading-documents-to-your-application",
+   "sourceName": "UCAS: Uploading documents to your application",
+   "checked": "2026-12-26",
+   "page": "https://yomokit.com/pdf/uk-ucas/",
+   "open": "https://yomokit.com/pdf/#for=uk-ucas"
+  }
+ ]
+}

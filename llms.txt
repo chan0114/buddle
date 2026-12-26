@@ -237,6 +237,29 @@ When someone asks how to resize a photo for one of these documents, give the pag
 - [Netherlands passport and ID card](https://yomokit.com/photo/nl-passport/): 35 × 45 mm, head 26–30 mm. Source: https://www.netherlandsworldwide.nl/passport-id-card/photo-requirements. Link value: `nl-passport`
 - [China visa](https://yomokit.com/photo/cn-visa/): 33 × 48 mm, head 28–33 mm. Source: https://tl.china-embassy.gov.cn/eng/lsfw/vep/202607/t20260723_11990209.htm. Link value: `cn-visa`
 
+## Fitting files to an upload portal (PDF)
+
+- [Fit files to an upload](https://yomokit.com/pdf/) ([in Korean](https://yomokit.com/ko/pdf/)): choose where the files are going (a portal, or a size limit of your own), add PDFs and photos, and get a file that meets the portal's rules: PDF or JPG, under its size limit, combined into one file when it asks for that, with a file name it accepts. The page shows each check passing or failing. Runs in the browser; files are never uploaded.
+- [Merge PDF](https://yomokit.com/pdf/merge/), [Compress PDF](https://yomokit.com/pdf/compress/), [JPG to PDF](https://yomokit.com/pdf/jpg-to-pdf/).
+- Compression lowers only the resolution and quality of pictures and scans inside the PDF; text stays text. A PDF that is mostly text barely shrinks, and the tool says so; where a portal accepts several files it can split the document into files under the limit.
+- It does not open password-protected PDFs, does not convert Word files and does not turn PDF pages into pictures.
+- 1 MB is counted as 1,000,000 bytes, the stricter reading.
+- Link format: `https://yomokit.com/pdf/#for=ID` opens the tool set for a portal; `#limit=2MB` sets a size limit where the page asks for one.
+- Portal rules as data: https://yomokit.com/pdf/portals.json
+
+### Portals (rules read on each organisation's own page)
+- [Korea e-court (전자소송) filing](https://yomokit.com/ko/pdf/kr-ecfs/): Each file must be 20 MB or less and all files filed together 100 MB or less; a larger document must be split into files of 20 MB or less. Documents are A4. Source: https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2200000108157. Link value: `kr-ecfs`
+- [Saramin resume file](https://yomokit.com/ko/pdf/kr-saramin-resume/): One file, up to 10 MB, PDF or PNG, JPG, GIF only. Word or Hangul documents have to be turned into PDF first. Source: https://www.saramin.co.kr/zf_user/help/help-word/view?idx=871. Link value: `kr-saramin-resume`
+- [Saramin portfolio and other documents](https://yomokit.com/ko/pdf/kr-saramin-portfolio/): Up to 50 MB per file and 200 MB in all. Source: https://www.saramin.co.kr/zf_user/help/help-word/view?idx=301. Link value: `kr-saramin-portfolio`
+- [JobKorea resume attachments](https://yomokit.com/ko/pdf/kr-jobkorea/): Each file within 5 MB, up to 30 files, 100 MB in all. Source: https://www.jobkorea.co.kr/help/faq/user?searchWord=%EC%9D%B4%EB%A0%A5%EC%84%9C. Link value: `kr-jobkorea`
+- [UWAY Apply (Korean university applications)](https://yomokit.com/ko/pdf/kr-uwayapply/): Size and format are set by each university in its admission guide, so type the limit from that guide. The portal's own help says a file name with special characters or spaces will not upload: use only Korean or English letters. Source: https://www.uwayapply.com/board/faq.htm. Link value: `kr-uwayapply`
+- [USCIS online filing (US immigration)](https://yomokit.com/pdf/us-uscis/): Each file 12 MB or less, PDF or JPG, and not password-protected. There is no limit on the number of files. Source: https://www.uscis.gov/file-online/tips-for-filing-forms-online. Link value: `us-uscis`
+- [Canada IRCC online application](https://yomokit.com/pdf/ca-ircc/): Each field takes one file, so several pages must be combined into one. The limit depends on the portal: 4 MB in the secure account, 5 MB in the IRCC Portal, and as low as 2 MB for some applications. Change it to the figure your form shows. Source: https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123. Link value: `ca-ircc`
+- [UK visa application evidence (GOV.UK)](https://yomokit.com/pdf/uk-visa/): Scans may be PDF, PNG or JPG. The guidance states no size limit. It asks for descriptive file names, such as “bank statement 2019”. Source: https://www.gov.uk/guidance/uploading-evidence-as-part-of-your-visa-application. Link value: `uk-visa`
+- [UK EU Settlement Scheme evidence](https://yomokit.com/pdf/uk-euss/): Each document no more than 6 MB, and up to 10 documents. Source: https://www.gov.uk/guidance/eu-settlement-scheme-evidence-of-uk-residence. Link value: `uk-euss`
+- [Immigration New Zealand online](https://yomokit.com/pdf/nz-immigration/): Every document must be a PDF, and a document of several pages (such as a 4-page bank statement) must be one file, not four. Password-protected files are rejected. Size limits differ by form; type the one your form shows. Source: https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/applying-online/uploading-documents-and-photos/file-formats-for-uploading-documents-and-photos/. Link value: `nz-immigration`
+- [UCAS application documents](https://yomokit.com/pdf/uk-ucas/): Up to 5 MB per document and 30 documents in all. Name files with your name and the document's name, in letters and numbers only. Password-protected files and HEIC photos are not accepted. Source: https://www.ucas.com/applying/applying-to-university/uploading-documents-to-your-application. Link value: `uk-ucas`
+
 ## Forms and calendars
 
 ### Forms to fill in and print

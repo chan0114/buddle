@@ -1,7 +1,7 @@
 // The English paper forms.
-import { run } from './docs-core.js?v=41c4e230';
-import { DOCS } from './doc-forms-en.js?v=41c4e230';
-import { amountWords, formatMoney, parseAmount } from './money-en.js?v=41c4e230';
+import { run } from './docs-core.js?v=ea27baa3';
+import { DOCS } from './doc-forms-en.js?v=ea27baa3';
+import { amountWords, formatMoney, parseAmount } from './money-en.js?v=ea27baa3';
 
 run(DOCS, {
   textLayer: true,

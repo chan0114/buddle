@@ -1,6 +1,6 @@
 // Drawing steps for two Korean paper customs: the money envelope for a wedding or a funeral, and the 지방 (paper tablet) for a memorial rite.
 // Pure: sizes in points, results are ops for paper.js. Text runs from top to bottom.
-import { MM, verticalHeight, verticalText } from './paper.js?v=41c4e230';
+import { MM, verticalHeight, verticalText } from './paper.js?v=ea27baa3';
 
 const move = (ops, dx, dy) => ops.map((o) => (o.k === 'line' ? { ...o, x1: o.x1 + dx, y1: o.y1 + dy, x2: o.x2 + dx, y2: o.y2 + dy } : o.k === 'poly' ? { ...o, points: o.points.map(([x, y]) => [x + dx, y + dy]) } : { ...o, x: o.x + dx, y: o.y + dy }));
 export const shifted = move;
