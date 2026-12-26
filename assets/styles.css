@@ -398,3 +398,20 @@ input[type="date"] { min-width: 0; -webkit-appearance: none; appearance: none; }
 @media (max-width: 400px) { .site-head nav a { padding: 8px 6px; font-size: 14px; } }
 .row.pair { align-items: start; }
 @media (max-width: 480px) { .doc-tool .row.pair > * { flex-basis: 100%; } .doc-tool .row.pair { gap: 12px; } }
+
+/* "popular right now" under the home page buttons */
+.now { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0 !important; font-size: 15px !important; }
+.now span { color: var(--muted); font-weight: 600; margin-right: 2px; }
+.now a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; }
+.now a:hover { border-color: var(--brand); color: var(--brand); }
+.now a[hidden] { display: none; }
+
+/* the drawing of one label sheet, beside the table of how much fits */
+.sheet-facts { display: flex; gap: 24px; align-items: flex-start; margin: 0 0 1em; }
+.sheet-facts table { flex: 1; margin: 0; }
+.sheet-fig { flex: none; margin: 0; text-align: center; }
+.sheet-fig svg { display: block; margin: 0 auto; }
+.sheet-fig .page { fill: var(--surface); stroke: var(--line-strong); }
+.sheet-fig .cells > * { fill: var(--brand-soft); stroke: var(--brand); stroke-width: .6; }
+.sheet-fig figcaption { max-width: 170px; margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+@media (max-width: 640px) { .sheet-facts { flex-direction: column; align-items: stretch; } .sheet-fig svg { width: 120px; height: auto; } .sheet-fig figcaption { margin: 8px auto 0; } }

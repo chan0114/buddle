@@ -64,7 +64,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5160 label?
+Q: What fits on an Avery 5160 label?
 A: A 2-5/8 in (2.625) × 1 in label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -85,7 +85,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5163 label?
+Q: What fits on an Avery 5163 label?
 A: A 4 in × 2 in label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -106,7 +106,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5167 label?
+Q: What fits on an Avery 5167 label?
 A: A 1-3/4 in (1.75) × 1/2 in (0.5) label comfortably holds two or three short lines. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -127,7 +127,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5164 label?
+Q: What fits on an Avery 5164 label?
 A: A 4 in × 3-1/3 in (3.3333) label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -148,7 +148,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5161 label?
+Q: What fits on an Avery 5161 label?
 A: A 4 in × 1 in label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -169,7 +169,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5162 label?
+Q: What fits on an Avery 5162 label?
 A: A 4 in × 1-1/3 in (1.3333) label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -190,7 +190,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5159 label?
+Q: What fits on an Avery 5159 label?
 A: A 4 in × 1-1/2 in (1.5) label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -211,7 +211,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5168 label?
+Q: What fits on an Avery 5168 label?
 A: A 3-1/2 in (3.5) × 5 in label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -232,7 +232,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5366 label?
+Q: What fits on an Avery 5366 label?
 A: A 3-7/16 in (3.4375) × 2/3 in (0.6667) label comfortably holds one line, or two short ones. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -253,7 +253,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5395 label?
+Q: What fits on an Avery 5395 label?
 A: A 3-3/8 in (3.375) × 2-1/3 in (2.3333) label comfortably holds a large name with a second line such as a company or table. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -274,7 +274,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5165 label?
+Q: What fits on an Avery 5165 label?
 A: A 8-1/2 in (8.5) × 11 in label comfortably holds one large label per page. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -292,7 +292,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5195 label?
+Q: What fits on an Avery 5195 label?
 A: A 1-3/4 in (1.75) × 2/3 in (0.6667) label comfortably holds two or three short lines. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -313,7 +313,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5126 label?
+Q: What fits on an Avery 5126 label?
 A: A 8-1/2 in (8.5) × 5-1/2 in (5.5) label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -334,7 +334,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5663 label?
+Q: What fits on an Avery 5663 label?
 A: A 4-1/4 in (4.25) × 2 in label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -355,7 +355,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5371 label?
+Q: What fits on an Avery 5371 label?
 A: A 3-1/2 in (3.5) × 2 in label comfortably holds a name with two or three lines below it. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -376,7 +376,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5390 label?
+Q: What fits on an Avery 5390 label?
 A: A 3-1/2 in (3.5) × 2-1/4 in (2.25) label comfortably holds a large name with a second line such as a company or table. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -397,7 +397,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5392 label?
+Q: What fits on an Avery 5392 label?
 A: A 4 in × 3 in label comfortably holds a large name with a second line such as a company or table. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -418,7 +418,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery 5295 label?
+Q: What fits on an Avery 5295 label?
 A: A 3-1/3 in (3.3333) diameter label comfortably holds a few short lines, centred. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -439,7 +439,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7160 label?
+Q: What fits on an Avery L7160 label?
 A: A 63.5 mm × 38.1 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -460,7 +460,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7163 label?
+Q: What fits on an Avery L7163 label?
 A: A 99.1 mm × 38.1 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -481,7 +481,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7162 label?
+Q: What fits on an Avery L7162 label?
 A: A 99.1 mm × 33.9 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -502,7 +502,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7161 label?
+Q: What fits on an Avery L7161 label?
 A: A 63.5 mm × 46.6 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -523,7 +523,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7159 label?
+Q: What fits on an Avery L7159 label?
 A: A 63.5 mm × 33.9 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -544,7 +544,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7651 label?
+Q: What fits on an Avery L7651 label?
 A: A 38.1 mm × 21.2 mm label comfortably holds a few words, a price or a number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -565,7 +565,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7165 label?
+Q: What fits on an Avery L7165 label?
 A: A 99.1 mm × 67.7 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -586,7 +586,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7173 label?
+Q: What fits on an Avery L7173 label?
 A: A 99.1 mm × 57 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -607,7 +607,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7166 label?
+Q: What fits on an Avery L7166 label?
 A: A 99.1 mm × 93.1 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -628,7 +628,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7169 label?
+Q: What fits on an Avery L7169 label?
 A: A 99.1 mm × 139 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -649,7 +649,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7168 label?
+Q: What fits on an Avery L7168 label?
 A: A 199.6 mm × 143.5 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -670,7 +670,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7167 label?
+Q: What fits on an Avery L7167 label?
 A: A 199.6 mm × 289.1 mm label comfortably holds one large label per page. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -688,7 +688,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7164 label?
+Q: What fits on an Avery L7164 label?
 A: A 63.5 mm × 72 mm label comfortably holds a full address in large type, with room for a company name or an order number. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -709,7 +709,7 @@ A: Yes. There is no sign-up, no label limit and no watermark.
 Q: Is my address list uploaded anywhere?
 A: No. The list is read and laid out inside your browser, and the PDF is made on your device. Nothing you paste or open is sent to a server.
 
-Q: What fits on a Avery L7177 label?
+Q: What fits on an Avery L7177 label?
 A: A 99.1 mm × 42.3 mm label comfortably holds three or four lines: a name, a street and a city line. If a label has more text than that, the text is made smaller so it still fits.
 
 Q: The print is slightly off. What should I do?
@@ -2146,7 +2146,7 @@ Q: 인쇄가 조금 어긋납니다.
 A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
 
 Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
-A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3105은 한 장에 21칸입니다.
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3105는 한 장에 21칸입니다.
 
 ## 폼텍 3114 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
 
@@ -2167,7 +2167,7 @@ Q: 인쇄가 조금 어긋납니다.
 A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
 
 Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
-A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3114은 한 장에 8칸입니다.
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3114는 한 장에 8칸입니다.
 
 ## 폼텍 3116 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
 
@@ -2269,7 +2269,7 @@ Q: 인쇄가 조금 어긋납니다.
 A: 인쇄 창의 배율이 100%이고 용지가 A4인지 먼저 확인하세요. 그래도 1~2mm 어긋나면 “인쇄 위치 미세 조정”으로 전체를 옮기면 됩니다. 인쇄 밀림 해결 방법 보기.
 
 Q: 몇 칸 쓰고 남은 용지도 쓸 수 있나요?
-A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3112은 한 장에 12칸입니다.
+A: 네. “몇 번째 칸부터 인쇄”에 남아 있는 첫 칸 번호를 넣으세요. 왼쪽에서 오른쪽, 위에서 아래 순서로 세며 폼텍 3112는 한 장에 12칸입니다.
 
 ## 폼텍 3120 라벨 양식: 엑셀 목록으로 바로 인쇄 (무료)
 
